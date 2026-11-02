@@ -107,13 +107,13 @@ def verify_artifacts(client, report):
     return results
 
 
-def main():
+def main(manifest_path=None):
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--runs", type=int, default=3, choices=range(0, 4), help="业务独立重复次数；0 仅验证诊断"
     )
     args = parser.parse_args()
-    manifest = json.loads((ROOT / ".local/mvp2.json").read_text(encoding="utf-8"))
+    manifest = json.loads((manifest_path or ROOT / ".local/mvp2.json").read_text(encoding="utf-8"))
     data = (
         json.loads(EVIDENCE.read_text(encoding="utf-8"))
         if EVIDENCE.exists()

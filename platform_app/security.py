@@ -2,7 +2,6 @@ import base64
 import hashlib
 import os
 from functools import wraps
-from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -72,8 +71,9 @@ def safe_url(url):
 
 
 def safe_file(relative):
-    root = Path(current_app.config["STORAGE_ROOT"]).resolve()
-    path = (root / relative).resolve()
-    if not path.is_relative_to(root) or path == root:
-        raise AppError("INVALID_PATH", "文件路径不合法", 400)
-    return path
+    from .worker.adapters import EvidenceStorage
+
+    try:
+        return EvidenceStorage(current_app.config["STORAGE_ROOT"]).resolve(relative)
+    except ValueError:
+        raise AppError("INVALID_PATH", "文件路径不合法", 400) from None

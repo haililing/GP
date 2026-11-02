@@ -1,7 +1,7 @@
 import copy
 import secrets
 
-from flask import current_app
+from flask import current_app, g, has_request_context
 from sqlalchemy import func, text
 
 from .contracts import ExecutionInput, StepInput
@@ -37,6 +37,9 @@ def db_now():
 def log(task_id, event, message, case_result_id=None, step_result_id=None, level="INFO", details=None):
     db.session.add(
         RunLog(
+            source="API" if has_request_context() else "WORKER",
+            actor_id=getattr(getattr(g, "user", None), "id", None) if has_request_context() else None,
+            request_id=getattr(g, "request_id", None) if has_request_context() else None,
             task_id=task_id,
             case_result_id=case_result_id,
             step_result_id=step_result_id,
@@ -258,15 +261,53 @@ def close_unfinished(task, target, reason, when=None):
             running = result.status == "RUNNING"
             result.status = target if running else "SKIPPED"
             result.error_code = reason
-            result.message = "任务无法继续，已按实际执行进度收尾"
+            result.message = (
+                "管理员请求取消，后续操作已停止；已发生的业务动作不会撤销"
+                if reason == "TASK_CANCELLED"
+                else "任务无法继续，已按实际执行进度收尾"
+            )
             result.finished_at = when
             if result.started_at:
                 result.duration_ms = max(0, int((when - result.started_at).total_seconds() * 1000))
-            if isinstance(result, StepResult) and running:
+            if isinstance(result, StepResult) and running and result.screenshot_status == "NOT_REQUIRED":
                 result.screenshot_status = "UNAVAILABLE"
-                result.screenshot_reason = "执行进程或浏览器不可用，无法恢复中断现场截图"
+                result.screenshot_reason = (
+                    "结束时没有可用页面，无法还原现场"
+                    if reason == "TASK_CANCELLED"
+                    else "执行进程或浏览器不可用，无法恢复中断现场截图"
+                )
     if task.kind == "LOCATOR_CHECK" and task.probe_result is None:
         task.probe_result = unexecuted_probe(reason, "诊断未完成，任务已按故障规则收尾")
+
+
+def cancel_task(task_id, reason):
+    from .audit import record
+
+    if not reason.strip():
+        fail("取消原因不能为空白")
+    task = db.session.scalar(
+        db.select(Task).where(Task.id == task_id).with_for_update().execution_options(populate_existing=True)
+    )
+    if task.status in TERMINAL:
+        raise AppError("TASK_TERMINAL", "任务已终结，不能取消", 409)
+    if task.cancel_requested_at:
+        if task.cancel_reason != reason:
+            raise AppError("CANCEL_CONFLICT", "取消请求已存在，请保留原原因", 409)
+        db.session.commit()
+        return task
+    task.cancel_requested_at, task.cancel_reason = db_now(), reason
+    if task.status in {"CREATED", "QUEUED"}:
+        task.status, task.finished_at = "CANCELLED", db_now()
+        task.error_code, task.message = "TASK_CANCELLED", "管理员取消等待任务，未执行浏览器操作"
+        close_unfinished(task, "SKIPPED", "TASK_CANCELLED")
+    record(
+        "TASK_CANCEL_REQUESTED",
+        "管理员请求取消任务，已保存原因",
+        task_id=task.id,
+        details={"task_id": task.id, "status": task.status},
+    )
+    db.session.commit()
+    return task
 
 
 def unexecuted_probe(code, message):

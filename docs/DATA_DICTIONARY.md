@@ -1,6 +1,6 @@
 # 数据字段字典与 ER
 
-由 SQLAlchemy 元数据生成，与 Alembic 迁移 head e20261102_probe 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。
+由 SQLAlchemy 元数据生成，与 Alembic 迁移 head f20261102_p1 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。
 
 ```mermaid
 erDiagram
@@ -19,6 +19,7 @@ erDiagram
   page_state ||--o{ test_case_step : expected_state_id
   page_state ||--o{ test_case_step : precondition_state_id
   test_case ||--o{ test_case_step : case_id
+  project ||--o{ step_template : project_id
   project ||--o{ secret_config : project_id
   project ||--o{ task : project_id
   user ||--o{ task : created_by
@@ -35,6 +36,7 @@ erDiagram
   case_result ||--o{ run_log : case_result_id
   step_result ||--o{ run_log : step_result_id
   task ||--o{ run_log : task_id
+  user ||--o{ run_log : actor_id
 ```
 
 ## role
@@ -224,6 +226,22 @@ erDiagram
 
 复合唯一：case_id, step_no
 
+## step_template
+
+| 字段 | 类型 | 可空 | 主键/外键/唯一 | 默认 |
+| --- | --- | --- | --- | --- |
+| project_id | INTEGER | 否 | FK project.id | — |
+| name | VARCHAR(120) | 否 | — | — |
+| description | TEXT | 否 | — |  |
+| steps | JSON | 否 | — | — |
+| enabled | BOOL | 否 | — | True |
+| id | INTEGER | 否 | PK | — |
+| created_at | DATETIME(6) | 否 | — | 应用 UTC/JSON 默认 |
+
+索引：ix_step_template_created_at(created_at); ix_step_template_project_id(project_id)
+
+复合唯一：
+
 ## secret_config
 
 | 字段 | 类型 | 可空 | 主键/外键/唯一 | 默认 |
@@ -269,7 +287,7 @@ erDiagram
 | id | INTEGER | 否 | PK | — |
 | created_at | DATETIME(6) | 否 | — | 应用 UTC/JSON 默认 |
 
-索引：ix_task_created_at(created_at); ix_task_project_id(project_id); ix_task_status(status); ix_task_submitted_at(submitted_at); ix_task_worker_id(worker_id)
+索引：ix_task_created_at(created_at); ix_task_project_id(project_id); ix_task_status(status); ix_task_status_created(status, created_at); ix_task_submitted_at(submitted_at); ix_task_worker_id(worker_id)
 
 复合唯一：run_id; created_by, operation, idempotency_key
 
@@ -285,7 +303,7 @@ erDiagram
 | id | INTEGER | 否 | PK | — |
 | created_at | DATETIME(6) | 否 | — | 应用 UTC/JSON 默认 |
 
-索引：ix_task_case_created_at(created_at); ix_task_case_task_id(task_id)
+索引：ix_task_case_case_id(case_id); ix_task_case_created_at(created_at); ix_task_case_task_id(task_id)
 
 复合唯一：case_run_id; task_id, case_no
 
@@ -357,6 +375,8 @@ erDiagram
 
 | 字段 | 类型 | 可空 | 主键/外键/唯一 | 默认 |
 | --- | --- | --- | --- | --- |
+| source | VARCHAR(20) | 否 | — | WORKER |
+| actor_id | INTEGER | 是 | FK user.id | — |
 | task_id | INTEGER | 是 | FK task.id | — |
 | case_result_id | INTEGER | 是 | FK case_result.id | — |
 | step_result_id | INTEGER | 是 | FK step_result.id | — |
@@ -368,7 +388,7 @@ erDiagram
 | id | INTEGER | 否 | PK | — |
 | created_at | DATETIME(6) | 否 | — | 应用 UTC/JSON 默认 |
 
-索引：ix_run_log_created_at(created_at); ix_run_log_task_id(task_id)
+索引：ix_run_log_actor_id(actor_id); ix_run_log_created_at(created_at); ix_run_log_source(source); ix_run_log_task_id(task_id)
 
 复合唯一：
 
@@ -387,4 +407,4 @@ erDiagram
 
 秘密字段：user.password_hash 仅 Argon2id；auth_session.refresh_jti_hash 仅令牌标识哈希；secret_config.ciphertext 为 AES-256-GCM 密文且不出 API。task.snapshot/task_case.snapshot/step_result.snapshot 不保存秘密明文。
 
-软删除：project/page/page_state/element/test_case 使用 enabled=false；当前引用阻止删除。历史结果通过不可变快照显示，不从当前资产表回建。
+软删除：project/page/page_state/element/test_case/step_template 使用 enabled=false；当前引用阻止删除。模板展开为目标用例独立步骤。历史结果通过不可变快照显示，不从当前资产表回建。RunLog按source、actor_id、task_id和request_id追溯，不存请求密码/Token/头/查询串。

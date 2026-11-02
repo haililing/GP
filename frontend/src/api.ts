@@ -19,7 +19,7 @@ export function csrf() {
       ?.split("=")[1] || "",
   );
 }
-export async function restore() {
+export async function restore(notifyExpiration = true) {
   if (!refreshFlight) {
     refreshFlight = http
       .post("/auth/refresh", {}, { headers: { "X-CSRF-TOKEN": csrf() } })
@@ -29,7 +29,7 @@ export async function restore() {
       })
       .catch((error) => {
         setToken("");
-        onExpired();
+        if (notifyExpiration) onExpired();
         throw error;
       })
       .finally(() => {

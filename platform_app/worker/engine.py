@@ -8,6 +8,7 @@ from playwright.sync_api import Error as PlaywrightError, TimeoutError as Playwr
 
 from platform_app.contracts import KEYWORD_SCHEMAS, RULE_SCHEMA
 from platform_app.validation import allowed_url, check_schema, origin
+from .adapters import LocatorAdapter
 
 
 class Fault(Exception):
@@ -42,9 +43,10 @@ class Budget:
 
 
 class Engine:
-    def __init__(self, page, environment, guard, task_deadline, secret_resolver):
+    def __init__(self, page, environment, guard, task_deadline, secret_resolver, locator_adapter=None):
         self.page, self.env = page, environment
         self.guard, self.task_deadline, self.secret_resolver = guard, task_deadline, secret_resolver
+        self.locator_adapter = locator_adapter or LocatorAdapter(page)
         self.navigation_blocked = False
         self.evidence = {}
         page.context.route("**/*", self._route)
@@ -91,16 +93,10 @@ class Engine:
             route.abort("blockedbyclient")
 
     def locator(self, element):
-        kind, value = element["locator_type"], element["locator_value"]
-        if kind == "id":
-            return self.page.locator("[id=" + json.dumps(value) + "]")
-        if kind == "xpath":
-            return self.page.locator("xpath=" + value)
-        if kind == "text":
-            return self.page.get_by_text(value, exact=True).filter(visible=True)
-        if kind == "css":
-            return self.page.locator("css=" + value)
-        raise Fault("INVALID_SNAPSHOT", "不支持的定位类型")
+        try:
+            return self.locator_adapter.locate(element)
+        except ValueError:
+            raise Fault("INVALID_SNAPSHOT", "不支持的定位类型") from None
 
     def unique(self, element, budget, visible=True):
         loc = self.locator(element)

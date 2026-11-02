@@ -16,4 +16,7 @@ try {
     }
     Invoke-ProjectNpm audit
     if ($LASTEXITCODE -ne 0) { throw '依赖审计有未处理问题' }
+    Set-Location $projectRoot
+    & .venv\Scripts\python.exe -m scripts.check_secrets
+    if ($LASTEXITCODE -ne 0) { throw '待交付文件存在秘密或可恢复令牌，停止交付' }
 } finally { Pop-Location }

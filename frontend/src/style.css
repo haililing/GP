@@ -767,3 +767,37 @@ pre {
 .task-report .log-row details {
   grid-column: 1 / -1;
 }
+.filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.filter-grid > .el-input,
+.filter-grid > .el-select {
+  width: 180px;
+}
+.filter-grid .el-date-editor {
+  max-width: 410px;
+}
+.progress-line {
+  display: block;
+  margin-top: 6px;
+}
+.template-apply {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.template-apply > .el-input-number {
+  width: 170px;
+  flex-shrink: 0;
+}
+.el-pagination {
+  margin-top: 20px;
+}
+.keyword-card pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

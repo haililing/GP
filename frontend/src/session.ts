@@ -7,7 +7,7 @@ export const useSession = defineStore("session", {
     async initialize() {
       if (this.ready) return;
       try {
-        this.user = (await restore()).user;
+        this.user = (await restore(false)).user;
       } catch {
         this.user = null;
       }

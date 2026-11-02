@@ -1,6 +1,6 @@
 """Summaries of persisted execution facts; editable assets never enter a report."""
 
-from .models import CaseResult, StepResult, TaskCase, db, public
+from .models import CaseResult, StepResult, TaskCase, Task, db, public
 from .task_service import TERMINAL, db_now
 
 
@@ -33,6 +33,38 @@ def conclusion(values):
 
 def milliseconds(start, end):
     return max(0, int((end - start).total_seconds() * 1000)) if start and end else None
+
+
+def task_view(task):
+    task = db.session.scalar(
+        db.select(Task).where(Task.id == task.id).with_for_update().execution_options(populate_existing=True)
+    )
+    cases = db.session.scalars(
+        db.select(CaseResult).where(CaseResult.task_id == task.id).order_by(CaseResult.id)
+    ).all()
+    steps = db.session.scalars(
+        db.select(StepResult).where(StepResult.task_id == task.id).order_by(StepResult.id)
+    ).all()
+    current_case = next((r for r in cases if r.status == "RUNNING"), None)
+    current_step = next((r for r in steps if r.status == "RUNNING"), None)
+    return {
+        **public(task),
+        "progress": {
+            "cases_completed": sum(r.status not in {"PENDING", "RUNNING"} for r in cases),
+            "cases_total": len(cases) if task.snapshot else len(task.case_ids),
+            "steps_completed": sum(r.status not in {"PENDING", "RUNNING"} for r in steps),
+            "steps_total": len(steps),
+            "current_case": {"id": current_case.id, "name": current_case.case_name} if current_case else None,
+            "current_step": {
+                "id": current_step.id,
+                "step_no": current_step.step_no,
+                "keyword_code": current_step.keyword_code,
+            }
+            if current_step
+            else None,
+            "cancel_pending": task.status == "RUNNING" and task.cancel_requested_at is not None,
+        },
+    }
 
 
 def task_report(task):
@@ -89,7 +121,7 @@ def task_report(task):
         else "NOT_FINISHED",
     }
     report = {
-        "task": public(task),
+        "task": task_view(task),
         "summary": summary,
         "probe_result": task.probe_result,
         "cases": [

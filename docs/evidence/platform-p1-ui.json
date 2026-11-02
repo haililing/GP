@@ -1,0 +1,26 @@
+{
+  "origin": "http://127.0.0.1:5100",
+  "verified_at": "2026-11-02T09:34:22.168026+00:00",
+  "passed": true,
+  "login_destination": "http://127.0.0.1:5100/login?redirect=/users",
+  "copied_case_id": 21,
+  "template_id": 3,
+  "cancel_task_id": 56,
+  "checks": [
+    "用户UI新增",
+    "用户UI编辑名称",
+    "用户UI停用与启用",
+    "用户UI重置密码并验证新旧密码",
+    "两角色可读的完整六关键字帮助",
+    "UI复制为独立用例",
+    "UI从准备用例创建并编辑模板",
+    "UI展开为目标用例12条独立步骤",
+    "全局UI按任务筛选与实际当前步骤",
+    "管理员UI带原因取消实际Worker任务",
+    "取消报告保留原因和真实进度",
+    "系统日志UI关联取消审计与Worker真实事件",
+    "测试人员管理路由拦截及帮助访问"
+  ],
+  "browser_errors": [],
+  "managed_user_id": 5
+}

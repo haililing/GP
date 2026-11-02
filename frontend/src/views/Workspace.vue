@@ -9,6 +9,8 @@ import { api, all, errorMessage } from "../api";
 import StepEditor from "../components/StepEditor.vue";
 import ResultsPanel from "../components/ResultsPanel.vue";
 import LocatorCheck from "../components/LocatorCheck.vue";
+import TaskHistory from "../components/TaskHistory.vue";
+import TemplateManager from "../components/TemplateManager.vue";
 const route = useRoute(),
   router = useRouter();
 const diagnosticElement = ref<any>(null);
@@ -19,7 +21,6 @@ const projects = ref<any[]>([]),
   elements = ref<any[]>([]),
   states = ref<any[]>([]),
   cases = ref<any[]>([]),
-  tasks = ref<any[]>([]),
   secrets = ref<any[]>([]);
 const tab = ref("pages"),
   busy = ref(false),
@@ -75,16 +76,14 @@ async function load() {
   busy.value = true;
   try {
     const pid = selected.value.id;
-    const [p, c, t, s, env] = await Promise.all([
+    const [p, c, s, env] = await Promise.all([
       all(`/projects/${pid}/pages`),
       all(`/test-cases?project_id=${pid}`),
-      all(`/tasks?project_id=${pid}`),
       all(`/projects/${pid}/secrets`),
       api("get", `/projects/${pid}/environment`),
     ]);
     pages.value = p;
     cases.value = c;
-    tasks.value = t;
     secrets.value = s;
     const children = await Promise.all(
       p.map(async (page: any) => ({
@@ -322,6 +321,27 @@ async function diagnosticSubmitted(id: number) {
 function changedSelection() {
   creationKey.value = "";
 }
+async function copyCase(row: any) {
+  try {
+    const { value } = await ElMessageBox.prompt(
+      "输入独立副本名称；复制全部步骤，执行结果保留在原任务。",
+      "复制用例",
+      {
+        inputValue: `${row.name} 副本`,
+        inputValidator: (value: string) =>
+          (!!value?.trim() && value.length <= 120) || "请填写1–120字名称",
+      },
+    );
+    const duplicate = await api("post", `/test-cases/${row.id}/copy`, {
+      name: value,
+    });
+    await load();
+    stepCase.value = duplicate;
+    ElMessage.success("已创建独立副本");
+  } catch (e) {
+    if (e !== "cancel" && e !== "close") ElMessage.error(errorMessage(e));
+  }
+}
 </script>
 <template>
   <div class="page-heading">
@@ -397,6 +417,8 @@ function changedSelection() {
             name="states" /><el-tab-pane
             label="测试用例"
             name="cases" /><el-tab-pane
+            label="准备模板"
+            name="templates" /><el-tab-pane
             label="执行任务"
             name="tasks" /><el-tab-pane
             label="环境与凭据"
@@ -452,7 +474,7 @@ function changedSelection() {
                 ></el-table-column
               ><el-table-column
                 label="操作"
-                :width="['cases', 'elements'].includes(tab) ? 250 : 150"
+                :width="tab === 'cases' ? 310 : tab === 'elements' ? 250 : 150"
                 ><template #default="{ row }"
                   ><el-button
                     v-if="tab === 'cases'"
@@ -460,6 +482,8 @@ function changedSelection() {
                     type="primary"
                     @click="stepCase = row"
                     >编排步骤</el-button
+                  ><el-button v-if="tab === 'cases'" text @click="copyCase(row)"
+                    >复制用例</el-button
                   ><el-button
                     v-if="tab === 'elements'"
                     text
@@ -506,34 +530,16 @@ function changedSelection() {
             <h3>任务记录</h3>
             <el-button text @click="load">刷新</el-button>
           </div>
-          <el-table :data="tasks" empty-text="尚无执行任务"
-            ><el-table-column
-              prop="id"
-              label="任务"
-              width="80"
-            /><el-table-column
-              prop="status"
-              label="生命周期"
-              min-width="130"
-            /><el-table-column
-              prop="run_id"
-              label="运行标识"
-              min-width="150"
-            /><el-table-column label="提交时间" min-width="170"
-              ><template #default="{ row }">{{
-                row.submitted_at
-                  ? new Date(row.submitted_at).toLocaleString()
-                  : "待提交"
-              }}</template></el-table-column
-            ><el-table-column label="操作" width="130"
-              ><template #default="{ row }"
-                ><el-button text type="primary" @click="showResult(row.id)"
-                  >查看结果</el-button
-                ></template
-              ></el-table-column
-            ></el-table
-          ></template
-        ><template v-if="tab === 'environment'"
+          <TaskHistory :project-id="selected.id" /> </template
+        ><TemplateManager
+          v-if="tab === 'templates'"
+          :project-id="selected.id"
+          :cases="cases"
+          :elements="elements"
+          :states="states"
+          :secrets="secrets"
+        />
+        <template v-if="tab === 'environment'"
           ><div class="settings-block">
             <h3>默认访问环境</h3>
             <el-form label-position="top"

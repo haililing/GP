@@ -4,9 +4,11 @@ function clone<T>(value: T): T {
 }
 import { ref, watch } from "vue";
 import { ElMessage } from "element-plus";
-import { api, errorMessage } from "../api";
+import { api, all, errorMessage } from "../api";
+import KeywordHelp from "./KeywordHelp.vue";
 const props = defineProps<{
-  caseId: number;
+  caseId?: number;
+  template?: any;
   projectId: number;
   elements: any[];
   states: any[];
@@ -17,6 +19,10 @@ const steps = ref<any[]>([]),
   editing = ref(-1),
   dialog = ref(false);
 const model = ref<any>({});
+const templates = ref<any[]>([]),
+  chosenTemplate = ref<number>(),
+  insertAfter = ref<number | undefined>(),
+  helpOpen = ref(false);
 const codes = ["OPEN", "CLICK", "INPUT", "WAIT", "SELECT", "ASSERT"];
 const hints: Record<string, string> = {
   OPEN: "项目内路径。导航成功后可用后置状态确认业务结果。",
@@ -51,15 +57,26 @@ function defaults(code = "OPEN") {
 }
 async function load() {
   try {
-    const rows = (await api("get", `/test-cases/${props.caseId}/steps`)).steps;
+    const rows = (
+      await api(
+        "get",
+        props.template
+          ? `/step-templates/${props.template.id}`
+          : `/test-cases/${props.caseId}/steps`,
+      )
+    ).steps;
     steps.value = rows.map((row: any) =>
       Object.fromEntries(Object.keys(defaults()).map((k) => [k, row[k]])),
     );
+    if (!props.template)
+      templates.value = (
+        await all(`/step-templates?project_id=${props.projectId}`)
+      ).filter((t) => t.enabled);
   } catch (e) {
     ElMessage.error(errorMessage(e));
   }
 }
-watch(() => props.caseId, load, { immediate: true });
+watch(() => [props.caseId, props.template?.id], load, { immediate: true });
 function edit(index: number) {
   editing.value = index;
   model.value = index < 0 ? defaults() : clone(steps.value[index]);
@@ -129,7 +146,16 @@ async function save() {
       `/steps/generate?project_id=${props.projectId}`,
       { steps: steps.value },
     );
-    await api("put", `/test-cases/${props.caseId}/steps`, generated);
+    if (props.template) {
+      const latest = await api("get", `/step-templates/${props.template.id}`);
+      await api("patch", `/step-templates/${latest.id}`, {
+        project_id: props.projectId,
+        name: latest.name,
+        description: latest.description,
+        enabled: latest.enabled,
+        steps: generated.steps,
+      });
+    } else await api("put", `/test-cases/${props.caseId}/steps`, generated);
     ElMessage.success("步骤已校验并保存");
     await load();
   } catch (e) {
@@ -138,17 +164,68 @@ async function save() {
     busy.value = false;
   }
 }
+async function applyTemplate() {
+  if (!chosenTemplate.value) return ElMessage.warning("请选择准备模板");
+  busy.value = true;
+  try {
+    renumber();
+    const generated = await api(
+      "post",
+      `/steps/generate?project_id=${props.projectId}`,
+      { steps: steps.value },
+    );
+    await api("put", `/test-cases/${props.caseId}/steps`, generated);
+    await api("post", `/step-templates/${chosenTemplate.value}/apply`, {
+      case_id: props.caseId,
+      insert_after: insertAfter.value ?? null,
+    });
+    await load();
+    ElMessage.success("已保存当前步骤并独立展开模板");
+  } catch (e) {
+    ElMessage.error(errorMessage(e));
+  } finally {
+    busy.value = false;
+  }
+}
 </script>
 <template>
+  <div v-if="!template" class="section-toolbar template-apply">
+    <el-select
+      v-model="chosenTemplate"
+      placeholder="选择准备模板"
+      style="max-width: 260px"
+      ><el-option
+        v-for="t in templates"
+        :key="t.id"
+        :value="t.id"
+        :label="t.name"
+    /></el-select>
+    <el-input-number
+      v-model="insertAfter"
+      :min="0"
+      :max="steps.length"
+      placeholder="留空追加"
+    />
+    <span class="muted">插入到第几步之后；0 为开头，留空为末尾</span>
+    <el-button :loading="busy" @click="applyTemplate">保存并展开模板</el-button>
+  </div>
   <div class="section-toolbar">
     <span class="muted">每个用例独立执行，请包含自身登录与准备步骤。</span>
     <div>
+      <el-button text @click="helpOpen = true">关键字帮助</el-button>
       <el-button @click="edit(-1)">＋ 添加步骤</el-button
       ><el-button type="primary" :loading="busy" @click="save"
         >校验并保存步骤</el-button
       >
     </div>
   </div>
+  <el-dialog
+    v-model="helpOpen"
+    title="关键字帮助"
+    width="800px"
+    destroy-on-close
+    ><KeywordHelp v-if="helpOpen"
+  /></el-dialog>
   <el-empty v-if="!steps.length" description="添加第一个关键字步骤" />
   <div v-for="(step, index) in steps" :key="index" class="step-row">
     <span class="step-number">{{ index + 1 }}</span

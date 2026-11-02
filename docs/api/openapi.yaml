@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: GP WebAutoTest MVP-2
-  version: 0.2.0
-  description: A–E / MVP-2；P1/P2未开展。PATCH 使用完整表单；UTC ISO8601；秘密永不返回。
+  title: GP WebAutoTest
+  version: 0.3.0
+  description: A–F / MVP-1+MVP-2+P1；P2/OUT未纳入。PATCH完整表单；UTC ISO8601；秘密永不返回。
 servers:
 - url: http://127.0.0.1:5100/api/v1
 paths:
@@ -236,6 +236,286 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
       parameters: []
+  /users:
+    get:
+      summary: 仅管理员；分页用户管理
+      operationId: get_users
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      type: object
+                      properties:
+                        items:
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/User'
+                        total:
+                          type: integer
+                        page:
+                          type: integer
+                        page_size:
+                          type: integer
+                      required:
+                      - items
+                      - total
+                      - page
+                      - page_size
+                      additionalProperties: false
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          default: 1
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 100
+      - in: query
+        name: username
+        schema:
+          type: string
+          maxLength: 80
+    post:
+      summary: 仅管理员新增平台用户；密码12至256字符且永不返回
+      operationId: post_users
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/User'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+  /users/{id}:
+    patch:
+      summary: 仅管理员完整编辑；保护自己和最后管理员，身份/启停变化撤销会话
+      operationId: patch_users_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/User'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserEdit'
+  /users/{id}/reset-password:
+    post:
+      summary: 仅管理员重置并撤销全部会话；不返回密码
+      operationId: post_users_id_reset-password
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/User'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordReset'
   /elements/{id}/validate:
     post:
       summary: 同项目权限及准备流程校验；事务冻结目标/页面/步骤/环境后排入同一 Worker；重试复用幂等键
@@ -2834,6 +3114,471 @@ paths:
         schema:
           type: integer
           minimum: 1
+  /test-cases/{id}/copy:
+    post:
+      summary: 同项目独立复制全部步骤，不复制结果；原子校验
+      operationId: post_test-cases_id_copy
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/Case'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CopyInput'
+  /step-templates:
+    get:
+      summary: 必须project_id；项目内准备模板分页查询
+      operationId: get_step-templates
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      type: object
+                      properties:
+                        items:
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/StepTemplate'
+                        total:
+                          type: integer
+                        page:
+                          type: integer
+                        page_size:
+                          type: integer
+                      required:
+                      - items
+                      - total
+                      - page
+                      - page_size
+                      additionalProperties: false
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          default: 1
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 100
+      - in: query
+        name: project_id
+        schema:
+          type: integer
+          minimum: 1
+        required: true
+    post:
+      summary: 同普通步骤Schema及引用校验的独立模板
+      operationId: post_step-templates
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/StepTemplate'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TemplateInput'
+  /step-templates/{id}:
+    get:
+      summary: 项目隔离；PATCH完整表单；DELETE停用，已展开用例不改变
+      operationId: get_step-templates_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/StepTemplate'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    patch:
+      summary: 项目隔离；PATCH完整表单；DELETE停用，已展开用例不改变
+      operationId: patch_step-templates_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/StepTemplate'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TemplateInput'
+    delete:
+      summary: 项目隔离；PATCH完整表单；DELETE停用，已展开用例不改变
+      operationId: delete_step-templates_id
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/StepTemplate'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /step-templates/{id}/apply:
+    post:
+      summary: 原子复制展开到同项目用例；省略insert_after为追加，0为开头；最多500步
+      operationId: post_step-templates_id_apply
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/StepsResponse'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyTemplate'
   /tasks:
     get:
       summary: 查看本人项目任务；查询触发过期心跳恢复
@@ -2924,6 +3669,52 @@ paths:
         schema:
           type: integer
           minimum: 1
+      - in: query
+        name: task_id
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: case_id
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: status
+        schema: &id006
+          enum:
+          - CREATED
+          - QUEUED
+          - RUNNING
+          - COMPLETED
+          - FAILED
+          - INTERRUPTED
+          - CANCELLED
+      - in: query
+        name: result_status
+        schema:
+          enum:
+          - PENDING
+          - RUNNING
+          - PASS
+          - FAIL
+          - SKIPPED
+          - INTERRUPTED
+      - in: query
+        name: exceptional
+        schema:
+          type: boolean
+      - in: query
+        name: created_from
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: created_to
+        schema:
+          type: string
+          format: date-time
+      description: 所有过滤AND，创建时间边界含端点且必须含时区；起点不得晚于终点。result_status为用例结果，存在匹配即可；exceptional=true含任务故障、取消、失败/中断用例或定位诊断目标失败。先后端项目授权再过滤，管理员省略project_id可跨项目。列表/详情/报告均含progress。
     post:
       summary: CREATED；幂等键与规范化体同事务持久化，异体409
       operationId: post_tasks
@@ -3050,6 +3841,201 @@ paths:
         schema:
           type: integer
           minimum: 1
+  /tasks/{id}/cancel:
+    post:
+      summary: 仅管理员且原因非空；等待直接取消，运行保存请求；同请求幂等，终态409；不回滚业务动作
+      operationId: post_tasks_id_cancel
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      $ref: '#/components/schemas/Task'
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelInput'
+  /system-logs:
+    get:
+      summary: 仅管理员；平台/API/Worker与关键管理审计，不存请求秘密
+      operationId: get_system-logs
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - properties:
+                    data:
+                      type: object
+                      properties:
+                        items:
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/RunLog'
+                        total:
+                          type: integer
+                        page:
+                          type: integer
+                        page_size:
+                          type: integer
+                      required:
+                      - items
+                      - total
+                      - page
+                      - page_size
+                      additionalProperties: false
+        '400':
+          description: 格式、Schema、引用或参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未认证或会话过期/撤销
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 角色/CSRF/来源不允许
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 资源不存在或越权隐藏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 引用、状态或幂等冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 脱敏平台异常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+          default: 1
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 100
+      - in: query
+        name: source
+        schema:
+          enum:
+          - API
+          - PLATFORM
+          - WORKER
+          - AUDIT
+      - in: query
+        name: level
+        schema:
+          enum:
+          - INFO
+          - WARNING
+          - ERROR
+      - in: query
+        name: event
+        schema:
+          type: string
+          maxLength: 80
+      - in: query
+        name: task_id
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: actor_id
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: request_id
+        schema:
+          type: string
+          maxLength: 36
+      - in: query
+        name: created_from
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: created_to
+        schema:
+          type: string
+          format: date-time
   /tasks/{id}/submit:
     post:
       summary: 锁行原子校验、冻结、初始化结果并 QUEUED；重复提交返回原任务
@@ -3112,7 +4098,7 @@ paths:
           minimum: 1
   /tasks/{id}/results:
     get:
-      summary: 最小用例/步骤结果、异常、URL、证据状态；不提供 MVP-2 统计
+      summary: 冻结报告、真实统计、进度、用例/步骤/日志/证据追溯
       operationId: get_tasks_id_results
       security:
       - bearerAuth: []
@@ -3337,6 +4323,7 @@ components:
           minLength: 1
           title: Password
           type: string
+          writeOnly: true
       required:
       - username
       - password
@@ -3607,12 +4594,12 @@ components:
     StepInput:
       additionalProperties: false
       properties:
-        step_no: &id006
+        step_no: &id007
           exclusiveMinimum: 0
           maximum: 500
           title: Step No
           type: integer
-        keyword_code: &id007
+        keyword_code: &id008
           enum:
           - OPEN
           - CLICK
@@ -3622,32 +4609,32 @@ components:
           - ASSERT
           title: Keyword Code
           type: string
-        element_id: &id008
+        element_id: &id009
           anyOf:
           - exclusiveMinimum: 0
             type: integer
           - type: 'null'
           default: null
           title: Element Id
-        params: &id009
+        params: &id010
           additionalProperties: true
           title: Params
           type: object
-        precondition_state_id: &id010
+        precondition_state_id: &id011
           anyOf:
           - exclusiveMinimum: 0
             type: integer
           - type: 'null'
           default: null
           title: Precondition State Id
-        expected_state_id: &id011
+        expected_state_id: &id012
           anyOf:
           - exclusiveMinimum: 0
             type: integer
           - type: 'null'
           default: null
           title: Expected State Id
-        timeout_ms: &id012
+        timeout_ms: &id013
           anyOf:
           - maximum: 120000
             minimum: 100
@@ -3655,11 +4642,11 @@ components:
           - type: 'null'
           default: null
           title: Timeout Ms
-        enabled: &id013
+        enabled: &id014
           default: true
           title: Enabled
           type: boolean
-      required: &id014
+      required: &id015
       - step_no
       - keyword_code
       - params
@@ -3806,6 +4793,7 @@ components:
           minLength: 1
           title: Value
           type: string
+          writeOnly: true
         enabled:
           default: true
           title: Enabled
@@ -3815,6 +4803,156 @@ components:
       - value
       title: SecretInput
       type: object
+    UserCreate:
+      additionalProperties: false
+      properties:
+        username:
+          maxLength: 80
+          minLength: 1
+          pattern: ^[A-Za-z0-9_.-]+$
+          title: Username
+          type: string
+        password:
+          maxLength: 256
+          minLength: 12
+          title: Password
+          type: string
+          writeOnly: true
+        role:
+          default: tester
+          enum:
+          - admin
+          - tester
+          title: Role
+          type: string
+        enabled:
+          default: true
+          title: Enabled
+          type: boolean
+      required:
+      - username
+      - password
+      title: UserCreate
+      type: object
+    UserEdit:
+      additionalProperties: false
+      properties:
+        username:
+          maxLength: 80
+          minLength: 1
+          pattern: ^[A-Za-z0-9_.-]+$
+          title: Username
+          type: string
+        role:
+          enum:
+          - admin
+          - tester
+          title: Role
+          type: string
+        enabled:
+          title: Enabled
+          type: boolean
+      required:
+      - username
+      - role
+      - enabled
+      title: UserEdit
+      type: object
+    PasswordReset:
+      additionalProperties: false
+      properties:
+        password:
+          maxLength: 256
+          minLength: 12
+          title: Password
+          type: string
+          writeOnly: true
+      required:
+      - password
+      title: PasswordReset
+      type: object
+    CancelInput:
+      additionalProperties: false
+      properties:
+        reason:
+          maxLength: 500
+          minLength: 1
+          title: Reason
+          type: string
+      required:
+      - reason
+      title: CancelInput
+      type: object
+      examples:
+      - reason: 专用验证任务停止后续步骤
+    CopyInput:
+      additionalProperties: false
+      properties:
+        name:
+          maxLength: 120
+          minLength: 1
+          title: Name
+          type: string
+      required:
+      - name
+      title: CopyInput
+      type: object
+    TemplateInput:
+      additionalProperties: false
+      properties:
+        project_id:
+          exclusiveMinimum: 0
+          title: Project Id
+          type: integer
+        name:
+          maxLength: 120
+          minLength: 1
+          title: Name
+          type: string
+        description:
+          default: ''
+          maxLength: 2000
+          title: Description
+          type: string
+        enabled:
+          default: true
+          title: Enabled
+          type: boolean
+        steps:
+          items:
+            $ref: '#/components/schemas/StepInput'
+          maxItems: 500
+          minItems: 1
+          title: Steps
+          type: array
+      required:
+      - project_id
+      - name
+      - steps
+      title: TemplateInput
+      type: object
+    ApplyTemplate:
+      additionalProperties: false
+      properties:
+        case_id:
+          exclusiveMinimum: 0
+          title: Case Id
+          type: integer
+        insert_after:
+          anyOf:
+          - maximum: 500
+            minimum: 0
+            type: integer
+          - type: 'null'
+          default: null
+          title: Insert After
+      required:
+      - case_id
+      title: ApplyTemplate
+      type: object
+      examples:
+      - case_id: 1
+        insert_after: 0
     Envelope:
       type: object
       properties: &id004
@@ -4118,15 +5256,7 @@ components:
           type:
           - string
           - 'null'
-        status:
-          enum:
-          - CREATED
-          - QUEUED
-          - RUNNING
-          - COMPLETED
-          - FAILED
-          - INTERRUPTED
-          - CANCELLED
+        status: *id006
         case_ids:
           type:
           - array
@@ -4188,6 +5318,8 @@ components:
           anyOf:
           - $ref: '#/components/schemas/ProbeResult'
           - type: 'null'
+        progress:
+          $ref: '#/components/schemas/Progress'
       required:
       - id
       - project_id
@@ -4209,6 +5341,7 @@ components:
       - error_code
       - message
       - probe_result
+      - progress
     Secret:
       type: object
       properties:
@@ -4266,12 +5399,16 @@ components:
           type:
           - object
           - 'null'
+        help:
+          type: object
+          description: 参数分支、适用控件、成功条件、异常与示例；代码维护
       required:
       - code
       - description
       - enabled
       - version
       - schema
+      - help
     StepResult:
       type: object
       properties:
@@ -4467,6 +5604,14 @@ components:
           type:
           - string
           - 'null'
+        source:
+          type:
+          - string
+          - 'null'
+        actor_id:
+          type:
+          - integer
+          - 'null'
       required:
       - id
       - task_id
@@ -4478,6 +5623,43 @@ components:
       - message
       - details
       - created_at
+      - source
+      - actor_id
+    StepTemplate:
+      type: object
+      properties:
+        id:
+          type:
+          - integer
+          - 'null'
+        project_id:
+          type:
+          - integer
+          - 'null'
+        name:
+          type:
+          - string
+          - 'null'
+        description:
+          type:
+          - string
+          - 'null'
+        enabled:
+          type:
+          - boolean
+          - 'null'
+        steps:
+          type:
+          - array
+          - 'null'
+          items: {}
+      required:
+      - id
+      - project_id
+      - name
+      - description
+      - enabled
+      - steps
     ProbeResult:
       type: object
       properties:
@@ -4548,6 +5730,40 @@ components:
       - duration_ms
       additionalProperties: false
       description: 准备失败为PREPARATION_FAILED且executed=false；无准备发生页面跳转为PREPARATION_REQUIRED。目标观察结果：零匹配ELEMENT_NOT_FOUND，多匹配LOCATOR_NOT_UNIQUE且visible=null，唯一不可见ELEMENT_NOT_VISIBLE；唯一可见success=true，只观察不操作目标。
+    Progress:
+      type: object
+      properties:
+        cases_completed:
+          type: integer
+          minimum: 0
+        cases_total:
+          type: integer
+          minimum: 0
+        steps_completed:
+          type: integer
+          minimum: 0
+        steps_total:
+          type: integer
+          minimum: 0
+        current_case:
+          type:
+          - object
+          - 'null'
+        current_step:
+          type:
+          - object
+          - 'null'
+        cancel_pending:
+          type: boolean
+      required:
+      - cases_completed
+      - cases_total
+      - steps_completed
+      - steps_total
+      - current_case
+      - current_step
+      - cancel_pending
+      additionalProperties: false
     ResultCounts:
       type: object
       properties:
@@ -4703,14 +5919,14 @@ components:
     StepDefinition:
       additionalProperties: false
       properties:
-        step_no: *id006
-        keyword_code: *id007
-        element_id: *id008
-        params: *id009
-        precondition_state_id: *id010
-        expected_state_id: *id011
-        timeout_ms: *id012
-        enabled: *id013
+        step_no: *id007
+        keyword_code: *id008
+        element_id: *id009
+        params: *id010
+        precondition_state_id: *id011
+        expected_state_id: *id012
+        timeout_ms: *id013
+        enabled: *id014
         id:
           type: integer
         case_id:
@@ -4718,7 +5934,7 @@ components:
         created_at:
           type: string
           format: date-time
-      required: *id014
+      required: *id015
       title: StepInput
       type: object
       description: GET 包含 id、case_id、created_at；保存请求只发送 StepInput 字段。

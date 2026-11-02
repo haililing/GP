@@ -28,6 +28,13 @@ def build():
         c.TaskInput,
         c.LocatorCheckInput,
         c.SecretInput,
+        c.UserCreate,
+        c.UserEdit,
+        c.PasswordReset,
+        c.CancelInput,
+        c.CopyInput,
+        c.TemplateInput,
+        c.ApplyTemplate,
     ]:
         schema = cls.model_json_schema(ref_template="#/components/schemas/{model}")
         schemas.update(schema.pop("$defs", {}))
@@ -184,6 +191,16 @@ def build():
             "message": "string",
             "details": "object",
             "created_at": "string",
+            "source": "string",
+            "actor_id": "integer",
+        },
+        "StepTemplate": {
+            "id": "integer",
+            "project_id": "integer",
+            "name": "string",
+            "description": "string",
+            "enabled": "boolean",
+            "steps": "array",
         },
     }
     for name, fields in output_fields.items():
@@ -219,6 +236,20 @@ def build():
         "anyOf": [{"$ref": "#/components/schemas/ProbeResult"}, {"type": "null"}]
     }
     schemas["Task"]["required"].append("probe_result")
+    schemas["Progress"] = c.obj(
+        {
+            "cases_completed": {"type": "integer", "minimum": 0},
+            "cases_total": {"type": "integer", "minimum": 0},
+            "steps_completed": {"type": "integer", "minimum": 0},
+            "steps_total": {"type": "integer", "minimum": 0},
+            "current_case": {"type": ["object", "null"]},
+            "current_step": {"type": ["object", "null"]},
+            "cancel_pending": {"type": "boolean"},
+        }
+    )
+    schemas["Progress"]["required"] = list(schemas["Progress"]["properties"])
+    schemas["Task"]["properties"]["progress"] = {"$ref": "#/components/schemas/Progress"}
+    schemas["Task"]["required"].append("progress")
     schemas["ResultCounts"] = c.obj(
         {
             k: {"type": "integer", "minimum": 0}
@@ -353,6 +384,24 @@ def build():
             {"in": "header", "name": "X-CSRF-TOKEN", "required": True, "schema": c.NONEMPTY}
         ]
     operation("/auth/me", "get", "当前启用且会话有效用户", output="User")
+    operation("/users", "get", "仅管理员；分页用户管理", output="User", paginated=True)
+    operation(
+        "/users", "post", "仅管理员新增平台用户；密码12至256字符且永不返回", "UserCreate", "User", "201"
+    )
+    operation(
+        "/users/{id}",
+        "patch",
+        "仅管理员完整编辑；保护自己和最后管理员，身份/启停变化撤销会话",
+        "UserEdit",
+        "User",
+    )
+    operation(
+        "/users/{id}/reset-password",
+        "post",
+        "仅管理员重置并撤销全部会话；不返回密码",
+        "PasswordReset",
+        "User",
+    )
     operation(
         "/elements/{id}/validate",
         "post",
@@ -404,6 +453,11 @@ def build():
             "ExecutionInput" if method == "put" else None,
         )
     operation("/keywords", "get", "内置六关键字及代码 Schema", output="Keyword", paginated=True)
+    schemas["Keyword"]["properties"]["help"] = {
+        "type": "object",
+        "description": "参数分支、适用控件、成功条件、异常与示例；代码维护",
+    }
+    schemas["Keyword"]["required"].append("help")
     operation("/keywords/{code}", "patch", "仅管理员修改说明和启停", "KeywordInput", "Keyword")
     operation("/test-cases/{id}/steps", "get", "返回有序步骤", output=None)
     operation(
@@ -414,6 +468,44 @@ def build():
         {"in": "query", "name": "project_id", "required": True, "schema": {"type": "integer", "minimum": 1}}
     ]
     operation("/secrets/{id}", "delete", "撤销凭据，保留加密历史记录", output="Secret")
+    operation(
+        "/test-cases/{id}/copy",
+        "post",
+        "同项目独立复制全部步骤，不复制结果；原子校验",
+        "CopyInput",
+        "Case",
+        "201",
+    )
+    operation(
+        "/step-templates",
+        "get",
+        "必须project_id；项目内准备模板分页查询",
+        output="StepTemplate",
+        paginated=True,
+    )
+    operation(
+        "/step-templates",
+        "post",
+        "同普通步骤Schema及引用校验的独立模板",
+        "TemplateInput",
+        "StepTemplate",
+        "201",
+    )
+    for method in ["get", "patch", "delete"]:
+        operation(
+            "/step-templates/{id}",
+            method,
+            "项目隔离；PATCH完整表单；DELETE停用，已展开用例不改变",
+            "TemplateInput" if method == "patch" else None,
+            "StepTemplate",
+        )
+    operation(
+        "/step-templates/{id}/apply",
+        "post",
+        "原子复制展开到同项目用例；省略insert_after为追加，0为开头；最多500步",
+        "ApplyTemplate",
+        "StepsResponse",
+    )
     operation("/tasks", "get", "查看本人项目任务；查询触发过期心跳恢复", output="Task", paginated=True)
     operation(
         "/tasks",
@@ -426,13 +518,27 @@ def build():
     )
     operation("/tasks/{id}", "get", "任务详情及不可变快照；触发过期心跳恢复", output="Task")
     operation(
+        "/tasks/{id}/cancel",
+        "post",
+        "仅管理员且原因非空；等待直接取消，运行保存请求；同请求幂等，终态409；不回滚业务动作",
+        "CancelInput",
+        "Task",
+    )
+    operation(
+        "/system-logs",
+        "get",
+        "仅管理员；平台/API/Worker与关键管理审计，不存请求秘密",
+        output="RunLog",
+        paginated=True,
+    )
+    operation(
         "/tasks/{id}/submit",
         "post",
         "锁行原子校验、冻结、初始化结果并 QUEUED；重复提交返回原任务",
         output="Task",
         status="202",
     )
-    operation("/tasks/{id}/results", "get", "最小用例/步骤结果、异常、URL、证据状态；不提供 MVP-2 统计")
+    operation("/tasks/{id}/results", "get", "冻结报告、真实统计、进度、用例/步骤/日志/证据追溯")
     operation("/tasks/{id}/logs", "get", "按创建时间分页查询真实执行日志", output="RunLog", paginated=True)
     operation("/artifacts/{id}", "get", "鉴权、项目归属、根目录检查后读取截图")
     paths["/artifacts/{id}"]["get"]["responses"]["200"] = {
@@ -539,12 +645,51 @@ def build():
         "目标观察结果：零匹配ELEMENT_NOT_FOUND，多匹配LOCATOR_NOT_UNIQUE且visible=null，"
         "唯一不可见ELEMENT_NOT_VISIBLE；唯一可见success=true，只观察不操作目标。"
     )
+    for path, params in {
+        "/tasks": {
+            "task_id": {"type": "integer", "minimum": 1},
+            "case_id": {"type": "integer", "minimum": 1},
+            "status": schemas["Task"]["properties"]["status"],
+            "result_status": {"enum": ["PENDING", "RUNNING", "PASS", "FAIL", "SKIPPED", "INTERRUPTED"]},
+            "exceptional": {"type": "boolean"},
+        },
+        "/system-logs": {
+            "source": {"enum": ["API", "PLATFORM", "WORKER", "AUDIT"]},
+            "level": {"enum": ["INFO", "WARNING", "ERROR"]},
+            "event": {"type": "string", "maxLength": 80},
+            "task_id": {"type": "integer", "minimum": 1},
+            "actor_id": {"type": "integer", "minimum": 1},
+            "request_id": {"type": "string", "maxLength": 36},
+        },
+        "/users": {"username": {"type": "string", "maxLength": 80}},
+        "/step-templates": {"project_id": {"type": "integer", "minimum": 1}},
+    }.items():
+        if path in ["/tasks", "/system-logs"]:
+            params |= {
+                key: {"type": "string", "format": "date-time"} for key in ["created_from", "created_to"]
+            }
+        paths[path]["get"]["parameters"] += [
+            {
+                "in": "query",
+                "name": key,
+                "schema": value,
+                **({"required": True} if path == "/step-templates" else {}),
+            }
+            for key, value in params.items()
+        ]
+    paths["/tasks"]["get"]["description"] = (
+        "所有过滤AND，创建时间边界含端点且必须含时区；起点不得晚于终点。"
+        "result_status为用例结果，存在匹配即可；exceptional=true含任务故障、取消、失败/中断用例或定位诊断目标失败。"
+        "先后端项目授权再过滤，管理员省略project_id可跨项目。列表/详情/报告均含progress。"
+    )
+    schemas["CancelInput"]["examples"] = [{"reason": "专用验证任务停止后续步骤"}]
+    schemas["ApplyTemplate"]["examples"] = [{"case_id": 1, "insert_after": 0}]
     spec = {
         "openapi": "3.1.0",
         "info": {
-            "title": "GP WebAutoTest MVP-2",
-            "version": "0.2.0",
-            "description": "A–E / MVP-2；P1/P2未开展。PATCH 使用完整表单；UTC ISO8601；秘密永不返回。",
+            "title": "GP WebAutoTest",
+            "version": "0.3.0",
+            "description": "A–F / MVP-1+MVP-2+P1；P2/OUT未纳入。PATCH完整表单；UTC ISO8601；秘密永不返回。",
         },
         "servers": [{"url": "http://127.0.0.1:5100/api/v1"}],
         "paths": paths,

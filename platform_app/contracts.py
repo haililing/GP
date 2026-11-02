@@ -11,7 +11,7 @@ class Strict(BaseModel):
 
 class Login(Strict):
     username: str = Field(min_length=1, max_length=80)
-    password: str = Field(min_length=1, max_length=256)
+    password: str = Field(min_length=1, max_length=256, repr=False, json_schema_extra={"writeOnly": True})
 
 
 class ProjectInput(Strict):
@@ -101,9 +101,43 @@ class LocatorCheckInput(Strict):
     timeout_ms: int = Field(default=120000, ge=1000, le=120000)
 
 
+class UserCreate(Strict):
+    username: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9_.-]+$")
+    password: str = Field(min_length=12, max_length=256, repr=False, json_schema_extra={"writeOnly": True})
+    role: Literal["admin", "tester"] = "tester"
+    enabled: bool = True
+
+
+class UserEdit(Strict):
+    username: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9_.-]+$")
+    role: Literal["admin", "tester"]
+    enabled: bool
+
+
+class PasswordReset(Strict):
+    password: str = Field(min_length=12, max_length=256, repr=False, json_schema_extra={"writeOnly": True})
+
+
+class CancelInput(Strict):
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class CopyInput(Strict):
+    name: str = Field(min_length=1, max_length=120)
+
+
+class TemplateInput(CaseInput):
+    steps: list[StepInput] = Field(min_length=1, max_length=500)
+
+
+class ApplyTemplate(Strict):
+    case_id: int = Field(gt=0)
+    insert_after: int | None = Field(default=None, ge=0, le=500)
+
+
 class SecretInput(Strict):
     name: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z][A-Za-z0-9_.-]*$")
-    value: str = Field(min_length=1, max_length=4096)
+    value: str = Field(min_length=1, max_length=4096, repr=False, json_schema_extra={"writeOnly": True})
     enabled: bool = True
 
 

@@ -22,6 +22,9 @@ def test_authoritative_openapi_and_response_contracts(client, assets, auth):
         (f"/test-cases/{case}/steps", "/test-cases/{id}/steps", assets["headers"]),
         ("/keywords", "/keywords", assets["headers"]),
         ("/settings/execution", "/settings/execution", auth("admin")),
+        ("/users", "/users", auth("admin")),
+        ("/system-logs", "/system-logs", auth("admin")),
+        (f"/step-templates?project_id={assets['project']['id']}", "/step-templates", assets["headers"]),
     ]:
         result = client.get("/api/v1" + actual, headers=headers)
         assert result.status_code == 200

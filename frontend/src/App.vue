@@ -23,6 +23,20 @@ async function logout() {
       >
       <div class="nav-label">工作空间</div>
       <RouterLink to="/" class="nav-item">◫ <span>测试工作台</span></RouterLink>
+      <RouterLink to="/help" class="nav-item"
+        >? <span>关键字帮助</span></RouterLink
+      >
+      <template v-if="session.user.role === 'admin'">
+        <RouterLink to="/monitor" class="nav-item"
+          >◷ <span>全局任务监控</span></RouterLink
+        >
+        <RouterLink to="/users" class="nav-item"
+          >♙ <span>用户管理</span></RouterLink
+        >
+        <RouterLink to="/system-logs" class="nav-item"
+          >≡ <span>系统日志</span></RouterLink
+        >
+      </template>
       <RouterLink
         v-if="session.user.role === 'admin'"
         to="/settings"
@@ -31,7 +45,7 @@ async function logout() {
       >
       <div class="sidebar-foot">
         <span class="online-dot"></span> 本机 · 串行执行<small
-          >MVP-2 / Chromium</small
+          >阶段 F / Chromium</small
         >
       </div>
     </aside>

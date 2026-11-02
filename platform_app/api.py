@@ -31,6 +31,7 @@ from .models import (
     Project,
     SecretConfig,
     RunLog,
+    StepTemplate,
     Task,
     TestCase,
     TestCaseStep,
@@ -43,6 +44,11 @@ from .models import (
 from .security import digest, encrypt_secret, project_access, protected, safe_file
 from .task_service import create_task, create_locator_check, recover_stale, submit_task
 from .reporting import task_report
+from .reporting import task_view
+from .audit import record
+from .keyword_help import keyword_view
+from .management import apply_template, copy_case, edit_user, lock_case, replace_steps
+from .queries import enum_arg, positive_arg, task_filters, time_range
 from .validation import (
     canonical_hash,
     fail,
@@ -83,7 +89,7 @@ def resource(model, row_id):
 @api.post("/auth/login")
 def login():
     data = body(c.Login)
-    user = db.session.scalar(db.select(User).where(User.username == data["username"]))
+    user = db.session.scalar(db.select(User).where(User.username == data["username"]).with_for_update())
     try:
         if not user or not user.enabled:
             # Comparable hash work avoids a fast username-existence oracle.
@@ -168,6 +174,42 @@ def me():
     return response(public(g.user))
 
 
+@api.route("/users", methods=["GET", "POST"])
+@protected(admin=True)
+def users():
+    if request.method == "GET":
+        query = db.select(User).order_by(User.id.desc())
+        if "username" in request.args:
+            name = request.args["username"]
+            if len(name) > 80:
+                fail("username 过长")
+            query = query.where(User.username.contains(name, autoescape=True))
+        return response(paginate(query))
+    data = body(c.UserCreate)
+    row = User(password_hash=PasswordHasher().hash(data.pop("password")), **data)
+    db.session.add(row)
+    db.session.flush()
+    record(
+        "USER_CREATED",
+        "管理员新增平台用户",
+        details={"user_id": row.id, "role": row.role, "enabled": row.enabled},
+    )
+    db.session.commit()
+    return response(public(row), 201)
+
+
+@api.patch("/users/<int:row_id>")
+@protected(admin=True)
+def user_edit(row_id):
+    return response(public(edit_user(row_id, body(c.UserEdit))))
+
+
+@api.post("/users/<int:row_id>/reset-password")
+@protected(admin=True)
+def reset_password(row_id):
+    return response(public(edit_user(row_id, body(c.PasswordReset), reset=True)))
+
+
 @api.get("/health")
 def health():
     db_ok, worker_ok = False, False
@@ -197,6 +239,8 @@ def projects():
         return response(paginate(query))
     row = Project(owner_id=g.user.id, **body(c.ProjectInput))
     db.session.add(row)
+    db.session.flush()
+    record("PROJECT_CREATED", "创建平台项目", details={"project_id": row.id})
     db.session.commit()
     return response(public(row), 201)
 
@@ -214,6 +258,7 @@ def environment(row_id):
             db.session.add(row)
         for k, v in data.items():
             setattr(row, k, v)
+        record("ENVIRONMENT_UPDATED", "更新项目默认访问环境", details={"project_id": row_id})
         db.session.commit()
     return response(public(row))
 
@@ -224,6 +269,7 @@ def settings():
     row = db.session.get(PlatformExecutionConfig, 1)
     if request.method == "PUT":
         row.config = body(c.ExecutionInput)
+        record("EXECUTION_UPDATED", "管理员更新执行配置，新提交生效", details=row.config)
         db.session.commit()
     return response(row.config)
 
@@ -234,7 +280,7 @@ def keywords():
     return response(
         paginate(
             db.select(Keyword).order_by(Keyword.code),
-            lambda row: {**public(row), "schema": c.KEYWORD_SCHEMAS[row.code]},
+            keyword_view,
         )
     )
 
@@ -247,8 +293,11 @@ def keyword(code):
         raise AppError("NOT_FOUND", "关键字不存在", 404)
     for k, v in body(c.KeywordInput).items():
         setattr(row, k, v)
+    record(
+        "KEYWORD_UPDATED", "管理员更新关键字说明或启停", details={"keyword": row.code, "enabled": row.enabled}
+    )
     db.session.commit()
-    return response({**public(row), "schema": c.KEYWORD_SCHEMAS[row.code]})
+    return response(keyword_view(row))
 
 
 @api.route("/projects/<int:row_id>/pages", methods=["GET", "POST"])
@@ -313,6 +362,15 @@ def cases():
 
 
 def check_delete(row):
+    if isinstance(row, (Element, PageState)):
+        for template in db.session.scalars(
+            db.select(StepTemplate).where(StepTemplate.project_id == row.project_id, StepTemplate.enabled)
+        ):
+            fields = (
+                ["element_id"] if isinstance(row, Element) else ["precondition_state_id", "expected_state_id"]
+            )
+            if any(step.get(key) == row.id for step in template.steps for key in fields):
+                raise AppError("RESOURCE_REFERENCED", "资产被启用准备模板引用", 409)
     if isinstance(row, Element):
         if db.session.scalar(db.select(TestCaseStep.id).where(TestCaseStep.element_id == row.id).limit(1)):
             raise AppError("RESOURCE_REFERENCED", "元素被当前步骤引用，请先维护引用", 409)
@@ -339,6 +397,9 @@ def edit_asset(model, schema, row_id):
     if request.method == "DELETE":
         check_delete(row)
         row.enabled = False
+        record(
+            "ASSET_DISABLED", "停用资产并保留历史", details={"resource": model.__tablename__, "id": row.id}
+        )
         db.session.commit()
     if request.method == "PATCH":
         data = body(schema)
@@ -352,6 +413,7 @@ def edit_asset(model, schema, row_id):
             fail("不允许移动用例到其他项目")
         for k, v in data.items():
             setattr(row, k, v)
+        record("ASSET_UPDATED", "维护测试资产", details={"resource": model.__tablename__, "id": row.id})
         db.session.commit()
     return response(public(row))
 
@@ -377,12 +439,83 @@ for path, model, schema in [
 def steps(row_id):
     case = resource(TestCase, row_id)
     if request.method == "PUT":
+        lock_case(case.id)
         data = body(c.StepsInput)
-        validate_steps(data["steps"], case.project_id)
-        db.session.execute(db.delete(TestCaseStep).where(TestCaseStep.case_id == case.id))
-        for item in data["steps"]:
-            db.session.add(TestCaseStep(case_id=case.id, **item))
+        replace_steps(case, data["steps"])
         db.session.commit()
+    items = db.session.scalars(
+        db.select(TestCaseStep).where(TestCaseStep.case_id == case.id).order_by(TestCaseStep.step_no)
+    ).all()
+    return response({"steps": [public(item) for item in items]})
+
+
+@api.post("/test-cases/<int:row_id>/copy")
+@protected()
+def case_copy(row_id):
+    row = resource(TestCase, row_id)
+    return response(public(copy_case(row, body(c.CopyInput)["name"])), 201)
+
+
+@api.route("/step-templates", methods=["GET", "POST"])
+@protected()
+def templates():
+    if request.method == "GET":
+        pid = positive_arg("project_id")
+        if not pid:
+            fail("必须指定 project_id")
+        project_access(pid)
+        return response(
+            paginate(
+                db.select(StepTemplate).where(StepTemplate.project_id == pid).order_by(StepTemplate.id.desc())
+            )
+        )
+    data = body(c.TemplateInput)
+    project_access(data["project_id"])
+    validate_steps(data["steps"], data["project_id"])
+    if not any(s["enabled"] for s in data["steps"]):
+        fail("准备模板至少有一个启用步骤")
+    row = StepTemplate(**data)
+    db.session.add(row)
+    db.session.flush()
+    record(
+        "TEMPLATE_CREATED", "创建独立准备模板", details={"template_id": row.id, "project_id": row.project_id}
+    )
+    db.session.commit()
+    return response(public(row), 201)
+
+
+@api.route("/step-templates/<int:row_id>", methods=["GET", "PATCH", "DELETE"])
+@protected()
+def template_detail(row_id):
+    row = resource(StepTemplate, row_id)
+    if request.method == "PATCH":
+        data = body(c.TemplateInput)
+        if data["project_id"] != row.project_id:
+            fail("不能将模板移动到其他项目")
+        validate_steps(data["steps"], row.project_id)
+        if not any(s["enabled"] for s in data["steps"]):
+            fail("准备模板至少有一个启用步骤")
+        for key, value in data.items():
+            setattr(row, key, value)
+    if request.method == "DELETE":
+        row.enabled = False
+    if request.method != "GET":
+        record(
+            "TEMPLATE_UPDATED",
+            "维护准备模板；已展开用例不变",
+            details={"template_id": row.id, "enabled": row.enabled},
+        )
+        db.session.commit()
+    return response(public(row))
+
+
+@api.post("/step-templates/<int:row_id>/apply")
+@protected()
+def template_apply(row_id):
+    template = resource(StepTemplate, row_id)
+    data = body(c.ApplyTemplate)
+    case = resource(TestCase, data["case_id"])
+    apply_template(template, case, data["insert_after"])
     items = db.session.scalars(
         db.select(TestCaseStep).where(TestCaseStep.case_id == case.id).order_by(TestCaseStep.step_no)
     ).all()
@@ -415,6 +548,10 @@ def secrets(row_id):
     value = data.pop("value")
     row = SecretConfig(project_id=row_id, ciphertext=encrypt_secret(row_id, data["name"], value), **data)
     db.session.add(row)
+    db.session.flush()
+    record(
+        "SECRET_CREATED", "添加加密凭据；值不进入日志", details={"project_id": row_id, "secret_id": row.id}
+    )
     db.session.commit()
     return response(public(row), 201)
 
@@ -424,6 +561,7 @@ def secrets(row_id):
 def revoke_secret(row_id):
     row = resource(SecretConfig, row_id)
     row.enabled = False
+    record("SECRET_REVOKED", "撤销凭据引用", details={"secret_id": row.id})
     db.session.commit()
     return response(public(row))
 
@@ -436,11 +574,11 @@ def tasks():
         query = db.select(Task).join(Project, Task.project_id == Project.id).order_by(Task.id.desc())
         if g.user.role != "admin":
             query = query.where(Project.owner_id == g.user.id)
-        if request.args.get("project_id"):
-            project_id = request.args.get("project_id", type=int)
+        if "project_id" in request.args:
+            project_id = positive_arg("project_id")
             project_access(project_id)
             query = query.where(Task.project_id == project_id)
-        return response(paginate(query))
+        return response(paginate(task_filters(query), task_view))
     data = body(c.TaskInput)
     project_access(data["project_id"])
     key = request.headers.get("Idempotency-Key")
@@ -455,7 +593,7 @@ def tasks():
         )
         if not task or task.request_hash != canonical_hash(data):
             raise AppError("IDEMPOTENCY_CONFLICT", "同一幂等键的请求体不同", 409) from None
-    return response(public(task), 201)
+    return response(task_view(task), 201)
 
 
 @api.get("/tasks/<int:row_id>")
@@ -464,14 +602,24 @@ def task_detail(row_id):
     task = resource(Task, row_id)
     recover_stale()
     db.session.refresh(task)
-    return response(public(task))
+    return response(task_view(task))
 
 
 @api.post("/tasks/<int:row_id>/submit")
 @protected()
 def task_submit(row_id):
     resource(Task, row_id)
-    return response(public(submit_task(row_id)), 202)
+    return response(task_view(submit_task(row_id)), 202)
+
+
+@api.post("/tasks/<int:row_id>/cancel")
+@protected(admin=True)
+def task_cancel(row_id):
+    from .task_service import cancel_task
+
+    resource(Task, row_id)
+    data = body(c.CancelInput)
+    return response(task_view(cancel_task(row_id, data["reason"])))
 
 
 @api.get("/tasks/<int:row_id>/results")
@@ -501,7 +649,31 @@ def validate_locator(row_id):
         )
         if not task or task.request_hash != canonical_hash({"element_id": row_id, **data}):
             raise AppError("IDEMPOTENCY_CONFLICT", "同一幂等键的请求体不同", 409) from None
-    return response(public(task), 202)
+    return response(task_view(task), 202)
+
+
+@api.get("/system-logs")
+@protected(admin=True)
+def system_logs():
+    query = db.select(RunLog).order_by(RunLog.id.desc())
+    for name, allowed in [
+        ("source", {"API", "PLATFORM", "WORKER", "AUDIT"}),
+        ("level", {"INFO", "WARNING", "ERROR"}),
+    ]:
+        value = enum_arg(name, allowed)
+        if value:
+            query = query.where(getattr(RunLog, name) == value)
+    for name in ["task_id", "actor_id"]:
+        value = positive_arg(name)
+        if value:
+            query = query.where(getattr(RunLog, name) == value)
+    for name, limit in [("event", 80), ("request_id", 36)]:
+        value = request.args.get(name)
+        if value is not None:
+            if not value or len(value) > limit:
+                fail(f"{name} 不合法")
+            query = query.where(getattr(RunLog, name) == value)
+    return response(paginate(time_range(query, RunLog.created_at)))
 
 
 @api.get("/tasks/<int:row_id>/logs")

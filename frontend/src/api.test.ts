@@ -68,3 +68,14 @@ test("failed refresh clears memory and reports expiration without a retry loop",
   expect(requests).toBe(2);
   expect(expired).toHaveBeenCalledOnce();
 });
+
+test("initial anonymous session discovery leaves redirect handling to the route guard", async () => {
+  const { http, restore, setExpiredHandler } = await import("./api");
+  const expired = vi.fn();
+  setExpiredHandler(expired);
+  http.defaults.adapter = async () => {
+    throw new Error("no initial session");
+  };
+  await expect(restore(false)).rejects.toThrow();
+  expect(expired).not.toHaveBeenCalled();
+});

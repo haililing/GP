@@ -1,0 +1,109 @@
+{
+  "verified_at": "2026-11-02T09:43:02.328206+00:00",
+  "source_manifest_sha256": "614c786515e59adfced721d2b87d950cd1bb0cc94a060d07de2fd920d3403477",
+  "target_database": "gp_webautotest_restore_20261102_f",
+  "migration": "f20261102_p1",
+  "tables": {
+    "alembic_version": {
+      "rows": 1,
+      "sha256": "50144d35c166322457b11b7aa31170317f4d3208de64807460c75c6ffb36287e"
+    },
+    "artifact": {
+      "rows": 324,
+      "sha256": "d95a16c4dfa1f3c9f33e3ce85d093fb07f49f7d51d97b7a9d722cf3f16938aed"
+    },
+    "auth_session": {
+      "rows": 70,
+      "sha256": "3aa3357495cf91af0613e639802644f4cdf604cab4ebe06593b9fee4b7a79df0"
+    },
+    "case_result": {
+      "rows": 63,
+      "sha256": "76a62cbad3aef0df098d323ae2463b6f01115f9fa1bbddaea20b7eb6e0a18bf9"
+    },
+    "element": {
+      "rows": 37,
+      "sha256": "ee252cd397280693942e534bfc027e886af131f7918ec33e2d1c49d7a61ab34f"
+    },
+    "environment_config": {
+      "rows": 8,
+      "sha256": "17cbca68648e4a130ee6026705e305a890c3fe759404fdc0a6a12d6809f85310"
+    },
+    "keyword": {
+      "rows": 6,
+      "sha256": "fbc42cff2438f43d4054171ff164d9cd66d9e0ba8973c419c60394f03f243bad"
+    },
+    "page": {
+      "rows": 10,
+      "sha256": "db27fcb1d89f8d942a42271dba87d8598b58d56cd1bf01757f3f1f1db6301d0b"
+    },
+    "page_state": {
+      "rows": 18,
+      "sha256": "2e64065b58d48beb7ec593f5752700b23a8e39779617fcde634b4835307a9dd2"
+    },
+    "platform_execution_config": {
+      "rows": 1,
+      "sha256": "118dc6be49b46dcd0e9629fb1cbd595cd04da7dc29f7eead89a04a741f9894be"
+    },
+    "project": {
+      "rows": 8,
+      "sha256": "fa6fe8e7b7bf7af5fc3e4c5845469cc2ba6b2b9e599b8a2ba906d6f527715cc5"
+    },
+    "role": {
+      "rows": 2,
+      "sha256": "69c1da5dc3c1f098e81d2d270b256dc4731bcc6e42a6474d1df4abe39ea37208"
+    },
+    "run_log": {
+      "rows": 1994,
+      "sha256": "971b83ec14aed2082daa05f170d41cdde1c8e156e313677bce68a433c6f5b488"
+    },
+    "secret_config": {
+      "rows": 4,
+      "sha256": "70c805d485810fd1a7c7109ee273801773b91ae95c480c8f0b5f9afe1965c4d7"
+    },
+    "step_result": {
+      "rows": 571,
+      "sha256": "e7b353d7511546be1010050cbdad61e35efa47749e842f17fe5525b9fa81e7e3"
+    },
+    "step_template": {
+      "rows": 3,
+      "sha256": "8b98e4621067ab4d985cbb13b4d209a1789a7bf47ad84ad65534f7c3a309243e"
+    },
+    "task": {
+      "rows": 57,
+      "sha256": "01dfa287788f9615eead05a62264c20c1a28c52b7b5e9ed8015221959044b597"
+    },
+    "task_case": {
+      "rows": 63,
+      "sha256": "1f0e8297dfe7f7bf099668cf6aa19f985fcbd604ca429757032e595401013788"
+    },
+    "test_case": {
+      "rows": 21,
+      "sha256": "be73401a6ed9a7211f3943fc1e6e49cc85149551c27fd8124aead575c12eaaf0"
+    },
+    "test_case_step": {
+      "rows": 162,
+      "sha256": "075cf77922557c334a1c3f64d401905c3b0965c94294eae46ff573a29a34ff21"
+    },
+    "user": {
+      "rows": 5,
+      "sha256": "a5c82fee16df0edb0639cbb2afd63b1cacf1099cf77167227b83c826c7c4810a"
+    },
+    "worker_status": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "storage_files_verified": 331,
+  "encrypted_credentials_verified": 4,
+  "worker_started": false,
+  "status": "PASS",
+  "application_checks": {
+    "admin_login": true,
+    "projects_read": true,
+    "frozen_report_read": true,
+    "authenticated_artifact_read": true,
+    "task_id": 57,
+    "artifact_id": 324,
+    "note": "\u8868\u5185\u5bb9\u54c8\u5e0c\u5148\u6821\u9a8c\u4e00\u81f4\uff0c\u4e4b\u540e\u5e94\u7528\u9a8c\u8bc1\u4ec5\u5728\u6062\u590d\u5e93\u65b0\u589e\u4f1a\u8bdd\u4e0e\u5ba1\u8ba1\uff1b\u672a\u542f\u52a8Worker"
+  }
+}

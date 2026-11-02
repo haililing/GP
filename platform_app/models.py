@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import UniqueConstraint
+from sqlalchemy import Index, UniqueConstraint
 from sqlalchemy.dialects.mysql import DATETIME
 
 db = SQLAlchemy(session_options={"expire_on_commit": False})
@@ -120,6 +120,14 @@ class TestCaseStep(Base):
     enabled = db.Column(db.Boolean, nullable=False, default=True)
 
 
+class StepTemplate(Base):
+    project_id = db.Column(db.Integer, db.ForeignKey("project.id"), nullable=False, index=True)
+    name = db.Column(db.String(120), nullable=False)
+    description = db.Column(db.Text, nullable=False, default="")
+    steps = db.Column(db.JSON, nullable=False)
+    enabled = db.Column(db.Boolean, nullable=False, default=True)
+
+
 class SecretConfig(Base):
     __table_args__ = (UniqueConstraint("project_id", "name", name="uq_secret_project_name"),)
     project_id = db.Column(db.Integer, db.ForeignKey("project.id"), nullable=False, index=True)
@@ -132,6 +140,7 @@ class SecretConfig(Base):
 class Task(Base):
     __table_args__ = (
         UniqueConstraint("created_by", "operation", "idempotency_key", name="uq_task_idempotency"),
+        Index("ix_task_status_created", "status", "created_at"),
     )
     project_id = db.Column(db.Integer, db.ForeignKey("project.id"), nullable=False, index=True)
     created_by = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
@@ -158,7 +167,10 @@ class Task(Base):
 
 
 class TaskCase(Base):
-    __table_args__ = (UniqueConstraint("task_id", "case_no", name="uq_task_case_order"),)
+    __table_args__ = (
+        UniqueConstraint("task_id", "case_no", name="uq_task_case_order"),
+        Index("ix_task_case_case_id", "case_id"),
+    )
     task_id = db.Column(db.Integer, db.ForeignKey("task.id"), nullable=False, index=True)
     case_id = db.Column(db.Integer, db.ForeignKey("test_case.id"))
     case_no = db.Column(db.Integer, nullable=False)
@@ -208,6 +220,8 @@ class Artifact(Base):
 
 
 class RunLog(Base):
+    source = db.Column(db.String(20), nullable=False, default="WORKER", index=True)
+    actor_id = db.Column(db.Integer, db.ForeignKey("user.id"), index=True)
     task_id = db.Column(db.Integer, db.ForeignKey("task.id"), index=True)
     case_result_id = db.Column(db.Integer, db.ForeignKey("case_result.id"))
     step_result_id = db.Column(db.Integer, db.ForeignKey("step_result.id"))

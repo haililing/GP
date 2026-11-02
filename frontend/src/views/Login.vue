@@ -4,6 +4,7 @@ import { ElMessage } from "element-plus";
 import { useSession } from "../session";
 import { router } from "../router";
 import { errorMessage } from "../api";
+import { safeRedirect } from "../navigation";
 const username = ref(""),
   password = ref(""),
   busy = ref(false);
@@ -16,11 +17,7 @@ async function login() {
     await session.login(username.value, password.value);
     password.value = "";
     const redirect = router.currentRoute.value.query.redirect;
-    await router.push(
-      typeof redirect === "string" && redirect.startsWith("/?")
-        ? redirect
-        : "/",
-    );
+    await router.push(safeRedirect(redirect));
   } catch (e) {
     ElMessage.error(errorMessage(e));
   } finally {
@@ -45,7 +42,7 @@ async function login() {
           <span>配置</span><i>→</i><span>执行</span><i>→</i><span>证据</span>
         </div>
       </div>
-      <small>本地自动化测试工作空间 · MVP-2</small>
+      <small>本地自动化测试工作空间 · 阶段 F</small>
     </div>
     <div class="login-panel">
       <div class="login-card">

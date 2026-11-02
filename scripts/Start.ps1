@@ -20,22 +20,25 @@ try {
     & $pythonPath -m scripts.seed
     if ($LASTEXITCODE -ne 0) { throw '安全初始化失败' }
     if (!(Test-Path -LiteralPath (Join-Path $projectRoot 'frontend\dist\index.html'))) { throw '请先运行 scripts/Install.ps1 构建前端' }
-    $stopFile = Join-Path $projectRoot 'storage\worker.stop'
+    $storageRoot = & $pythonPath -c 'from platform_app.factory import create_app; print(create_app().config["STORAGE_ROOT"])'
+    if ($LASTEXITCODE -ne 0 -or !$storageRoot) { throw '无法读取文件存储配置' }
+    $storageRoot = [IO.Path]::GetFullPath($storageRoot, $projectRoot)
+    $stopFile = Join-Path $storageRoot 'worker.stop'
     if (Test-Path -LiteralPath $stopFile) { Remove-Item -LiteralPath $stopFile }
-    New-Item -ItemType Directory -Force -Path (Join-Path $projectRoot 'storage\logs') | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $storageRoot 'logs') | Out-Null
     & $pythonPath -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",5100)); s.close()'
     if ($LASTEXITCODE -ne 0) { throw '5100 端口已占用，未启动服务' }
     $launched = @()
     $services = @(@{name='api';entry='run.py'},@{name='worker';entry='worker.py'})
     foreach ($service in $services) {
         $entry = Join-Path $projectRoot $service.entry
-        $process = Start-Process -FilePath $pythonPath -ArgumentList @('-u', ('"' + $entry + '"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $projectRoot "storage\logs\$($service.name)-stdout.log") -RedirectStandardError (Join-Path $projectRoot "storage\logs\$($service.name)-stderr.log") -PassThru
-        $launched += @{name=$service.name;pid=$process.Id;started=$process.StartTime.ToUniversalTime().ToString('o')}
+        $process = Start-Process -FilePath $pythonPath -ArgumentList @('-u', ('"' + $entry + '"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $storageRoot "logs\$($service.name)-stdout.log") -RedirectStandardError (Join-Path $storageRoot "logs\$($service.name)-stderr.log") -PassThru
+        $launched += @{name=$service.name;pid=$process.Id;started=$process.StartTime.ToUniversalTime().ToString('o');storage=$storageRoot}
         $launched | ConvertTo-Json -AsArray | Set-Content -LiteralPath $recordPath -Encoding utf8
     }
     if ($Mode -eq 'Dev') {
         $devScript = Join-Path $PSScriptRoot 'Start-Frontend.ps1'
-        $process = Start-Process pwsh -ArgumentList @('-NoProfile','-File',('"'+$devScript+'"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $projectRoot 'storage\logs\frontend-stdout.log') -RedirectStandardError (Join-Path $projectRoot 'storage\logs\frontend-stderr.log') -PassThru
+        $process = Start-Process pwsh -ArgumentList @('-NoProfile','-File',('"'+$devScript+'"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $storageRoot 'logs\frontend-stdout.log') -RedirectStandardError (Join-Path $storageRoot 'logs\frontend-stderr.log') -PassThru
         $launched += @{name='frontend';pid=$process.Id;started=$process.StartTime.ToUniversalTime().ToString('o')}
         $launched | ConvertTo-Json -AsArray | Set-Content -LiteralPath $recordPath -Encoding utf8
     }

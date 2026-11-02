@@ -113,8 +113,13 @@ class Worker:
             )
         try:
             task = owned(task_id, self.worker_id)
+            cancelled = task.cancel_requested_at is not None
             check_security(task)
             db.session.commit()
+            if cancelled:
+                raise Fault("TASK_CANCELLED", "管理员请求取消，停止后续操作", task_level=True)
+        except Fault:
+            raise
         except AppError as e:
             raise Fault(e.code, e.message, task_level=True, interrupted=e.code == "OWNERSHIP_LOST") from None
         except Exception:
@@ -134,6 +139,8 @@ class Worker:
         with self.active_lock:
             self.current_task_id = None
         task = owned(task_id, self.worker_id)
+        if status == "COMPLETED" and task.cancel_requested_at:
+            status, code, message = "CANCELLED", "TASK_CANCELLED", "取消请求先于完成提交，资源已关闭"
         task.status, task.error_code, task.message = status, code, message
         task.finished_at = db_now()
         if status == "INTERRUPTED":
@@ -141,14 +148,18 @@ class Worker:
         if status != "COMPLETED":
             close_unfinished(
                 task,
-                "INTERRUPTED" if status == "INTERRUPTED" else "FAIL",
-                "TASK_INTERRUPTED" if status == "INTERRUPTED" else "TASK_FAILED",
+                "INTERRUPTED" if status == "INTERRUPTED" else "SKIPPED" if status == "CANCELLED" else "FAIL",
+                "TASK_INTERRUPTED"
+                if status == "INTERRUPTED"
+                else "TASK_CANCELLED"
+                if status == "CANCELLED"
+                else "TASK_FAILED",
             )
         log(
             task_id,
             "TASK_" + status,
             message or "任务执行完成；业务通过与否见用例结果",
-            level="INFO" if status == "COMPLETED" else "ERROR",
+            level="INFO" if status in {"COMPLETED", "CANCELLED"} else "ERROR",
         )
         db.session.commit()
 
@@ -293,6 +304,23 @@ class Worker:
                         db.session.commit()
                         if diagnostic:
                             self.record_probe(task_id, engine, page, case_snapshot, failed, cr_id)
+                    except Fault as fault:
+                        if fault.code == "TASK_CANCELLED":
+                            db.session.rollback()
+                            task = owned(task_id, self.worker_id)
+                            result = db.session.scalar(
+                                db.select(StepResult).where(
+                                    StepResult.task_id == task_id, StepResult.status == "RUNNING"
+                                )
+                            )
+                            if result:
+                                result.current_url = current_url(page)
+                                result.evidence = engine.evidence
+                                result.screenshot_status, result.screenshot_reason, result.artifact_id = (
+                                    capture(page, task, result, case_snapshot)
+                                )
+                                db.session.commit()
+                        raise
                     finally:
                         try:
                             context.close()
@@ -304,7 +332,16 @@ class Worker:
         except Fault as e:
             db.session.rollback()
             try:
-                self.finalize(task_id, "INTERRUPTED" if e.interrupted else "FAILED", e.code, e.message)
+                self.finalize(
+                    task_id,
+                    "INTERRUPTED"
+                    if e.interrupted
+                    else "CANCELLED"
+                    if e.code == "TASK_CANCELLED"
+                    else "FAILED",
+                    e.code,
+                    e.message,
+                )
             except Exception:
                 db.session.rollback()
                 self.app.logger.error("worker=%s task=%s finalization_unavailable", self.worker_id, task_id)
@@ -388,6 +425,12 @@ class Worker:
             db.session.merge(
                 WorkerStatus(id=1, worker_id=self.worker_id, pid=os.getpid(), last_heartbeat=db_now())
             )
+            log(
+                None,
+                "WORKER_STARTED",
+                "独立串行Worker启动",
+                details={"worker_id": self.worker_id, "pid": os.getpid()},
+            )
             db.session.commit()
             recover_stale()
             self.thread = threading.Thread(target=self.heartbeat, name="worker-heartbeat", daemon=True)
@@ -413,6 +456,12 @@ class Worker:
                         db.delete(WorkerStatus).where(
                             WorkerStatus.id == 1, WorkerStatus.worker_id == self.worker_id
                         )
+                    )
+                    log(
+                        None,
+                        "WORKER_STOPPED",
+                        "Worker已关闭执行资源并停止",
+                        details={"worker_id": self.worker_id},
                     )
                     db.session.commit()
                 except Exception:

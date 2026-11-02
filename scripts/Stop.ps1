@@ -3,7 +3,9 @@ $projectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $recordPath=Join-Path $projectRoot '.local\processes.json'
 if (!(Test-Path -LiteralPath $recordPath)) { Write-Output '没有本脚本启动的项目进程记录。'; exit 0 }
 $records=Get-Content -Raw -LiteralPath $recordPath | ConvertFrom-Json
-$workerStop=Join-Path $projectRoot 'storage\worker.stop'
+$storageRoot=$records | Where-Object { $_.name -eq 'worker' } | Select-Object -First 1 -ExpandProperty storage -ErrorAction SilentlyContinue
+if (!$storageRoot) { $storageRoot=Join-Path $projectRoot 'storage' }
+$workerStop=Join-Path $storageRoot 'worker.stop'
 New-Item -ItemType File -Force -Path $workerStop | Out-Null
 foreach ($item in ($records | Sort-Object { if($_.name -eq 'worker'){0}else{1} })) {
     $process=Get-Process -Id $item.pid -ErrorAction SilentlyContinue

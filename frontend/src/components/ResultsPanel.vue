@@ -215,6 +215,28 @@ async function submit() {
       {{ summary.final ? "最终统计" : "尚未收尾" }} · 运行标识
       {{ task.run_id || "—" }}
     </p>
+    <div v-if="task.progress" class="section-toolbar" aria-label="实时执行进度">
+      <span
+        >用例 {{ task.progress.cases_completed }} /
+        {{ task.progress.cases_total }} · 步骤
+        {{ task.progress.steps_completed }} /
+        {{ task.progress.steps_total }}</span
+      >
+      <span v-if="task.progress.current_case"
+        >当前用例：{{ task.progress.current_case.name
+        }}<span v-if="task.progress.current_step">
+          · 第{{ task.progress.current_step.step_no }}步
+          {{ task.progress.current_step.keyword_code }}</span
+        ></span
+      >
+      <el-tag v-if="task.progress.cancel_pending" type="warning">取消中</el-tag>
+    </div>
+    <el-alert
+      v-if="task.cancel_requested_at"
+      :title="`取消请求：${date(task.cancel_requested_at)} · 原因：${task.cancel_reason}。已发生的业务动作不会撤销。`"
+      type="warning"
+      :closable="false"
+    />
     <el-alert
       v-if="task.message"
       :title="task.message"

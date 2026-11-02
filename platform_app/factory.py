@@ -46,7 +46,7 @@ def create_app(overrides=None):
         JWT_REFRESH_CSRF_COOKIE_PATH="/",
         JWT_COOKIE_CSRF_PROTECT=True,
         JWT_REFRESH_CSRF_HEADER_NAME="X-CSRF-TOKEN",
-        STORAGE_ROOT=os.environ.get("GP_STORAGE_ROOT", str(ROOT / "storage")),
+        STORAGE_ROOT=os.environ.get("GP_STORAGE_ROOT", cfg.get("storage_root", str(ROOT / "storage"))),
         ALLOWED_ORIGINS=cfg.get("allowed_origins", ["http://127.0.0.1:5100", "http://127.0.0.1:5180"]),
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,
         SECRET_KEY_BYTES=base64.b64decode(os.environ.get("GP_ENCRYPTION_KEY", cfg.get("encryption_key", ""))),
@@ -97,6 +97,33 @@ def create_app(overrides=None):
             )
             res.headers["Access-Control-Allow-Methods"] = "GET,POST,PUT,PATCH,DELETE,OPTIONS"
             res.headers["Vary"] = "Origin"
+        if (
+            request.path.startswith("/api/")
+            and request.path not in {"/api/v1/health", "/api/v1/system-logs"}
+            and request.method != "OPTIONS"
+        ):
+            from .audit import record
+
+            try:
+                record(
+                    "API_REQUEST",
+                    "API请求完成；详情不含请求内容",
+                    source="API",
+                    level="ERROR"
+                    if res.status_code >= 500
+                    else "WARNING"
+                    if res.status_code >= 400
+                    else "INFO",
+                    details={
+                        "method": request.method,
+                        "route": request.url_rule.rule if request.url_rule else "unmatched",
+                        "status": res.status_code,
+                    },
+                )
+                db.session.commit()
+            except Exception:
+                db.session.rollback()
+                app.logger.error("request=%s system_log_persistence_unavailable", g.request_id)
         return res
 
     @app.errorhandler(AppError)
@@ -125,6 +152,19 @@ def create_app(overrides=None):
             return response({}, e.code, "HTTP_ERROR", "请求无法处理")
         # Avoid exception repr/traceback: driver errors may contain SQL and secret values.
         app.logger.error("request=%s exception_type=%s", g.request_id, type(e).__name__)
+        try:
+            from .audit import record
+
+            record(
+                "API_EXCEPTION",
+                "平台API异常，异常内容已隐藏",
+                source="PLATFORM",
+                level="ERROR",
+                details={"exception_type": type(e).__name__},
+            )
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
         return response({}, 500, "INTERNAL_ERROR", "平台内部异常，请根据请求编号检查本机日志")
 
     log_dir = Path(app.config["STORAGE_ROOT"]) / "logs"

@@ -40,3 +40,13 @@ Playwright Python 1.64.1；实际 Chromium 156.0.8078.4（revision 1248）。Win
 从本地 notice/index.vue、AppMain.vue 和真实截图核实内容容器为 section.app-main，公告新增弹窗使用 .el-dialog，类型为 Element Plus，内容为 Quill 可编辑区域；必填提示为“公告标题不能为空”。两处初始定位配置错误在真实任务 #12/#15 暴露，均在业务写入前停止，原结果保留；修正共享元素后用例和状态引用同时生效，历史快照保持原值。
 
 本次平台库与验证库迁移 head 为 e20261102_probe，新增 task.probe_result；仍为独立 gp_webautotest / gp_webautotest_test，无新增基础设施或依赖升级。真实任务 #23/#24/#25 各 36 步通过、108 张步骤截图均由授权接口验证，单次任务墙钟均约 12 秒，独立运行标识且清理成功。API/Worker 均只使用既有本机端口；健康检查、诊断与报告界面实测见 TEST_REPORT.md。
+
+## F 最终复核（2026-11-02）
+
+从b7516a5干净工作区、codex/phase-f开始。前述A–E账号/数据授权按当轮历史理解；本轮沿用只操作本次专用公告的明确页面授权，未重置被测账号、调整其权限或写被测数据库。P1管理界面仅维护本次新建平台验证用户，最终停用。
+
+Check-Environment再次核实项目Python3.12.15、Node24.22.1 LTS/npm11.20.0、MySQL/mysql/mysqldump8.0.46、Playwright1.64.1及已安装Chromium；未升级锁文件依赖。Start/Stop按有效STORAGE_ROOT管理Worker标记与进程，Dev/Demo及最终重启健康；仅本机5100/5180。
+
+平台/原测试库head均f20261102_p1，21业务表加Alembic，保留此前数据。实际P1只读取消44/45及后续46成功，业务副本18的47–49各36PASS并精确清理，50–54诊断符合预期；真实页面与控件沿用已核实配置。
+
+用户单独明确批准本机空恢复库gp_webautotest_restore_20261102_f和仅该库给现有gp_webauto@localhost的权限；没有增加其他授权。先停平台备份22表/335文件（331storage），导入独立.local/recovery-f/storage后逐表/文件一致、4凭据及应用登录/报告/PNG读取通过。恢复现场保留且未启动Worker；原平台和原测试库未覆盖，原平台再次Demo启动后API/DB/Worker全健康。未验证跨机器恢复、局域网/公网、共享MySQL停服或长期负载。

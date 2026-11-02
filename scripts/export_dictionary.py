@@ -11,7 +11,7 @@ def main():
     output = [
         "# 数据字段字典与 ER",
         "",
-        "由 SQLAlchemy 元数据生成，与 Alembic 迁移 head e20261102_probe 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。",
+        "由 SQLAlchemy 元数据生成，与 Alembic 迁移 head f20261102_p1 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。",
         "",
         "```mermaid",
         "erDiagram",
@@ -62,7 +62,7 @@ def main():
     output += [
         "秘密字段：user.password_hash 仅 Argon2id；auth_session.refresh_jti_hash 仅令牌标识哈希；secret_config.ciphertext 为 AES-256-GCM 密文且不出 API。task.snapshot/task_case.snapshot/step_result.snapshot 不保存秘密明文。",
         "",
-        "软删除：project/page/page_state/element/test_case 使用 enabled=false；当前引用阻止删除。历史结果通过不可变快照显示，不从当前资产表回建。",
+        "软删除：project/page/page_state/element/test_case/step_template 使用 enabled=false；当前引用阻止删除。模板展开为目标用例独立步骤。历史结果通过不可变快照显示，不从当前资产表回建。RunLog按source、actor_id、task_id和request_id追溯，不存请求密码/Token/头/查询串。",
     ]
     (ROOT / "docs/DATA_DICTIONARY.md").write_text("\n".join(output), encoding="utf-8")
     print("Exported field dictionary and ER")

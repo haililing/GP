@@ -1,12 +1,12 @@
 # 需求、实现与验证追踪
 
-记录日期：2026-11-02。需求编号及阶段仅引用[范围基线 v2.2](baseline/01_项目范围与验收基线.md)，执行语义引用[技术契约 v2.2](baseline/02_技术架构与执行契约.md)。本轮完成 E / MVP-2 及 A–D 回归；下列“通过”均为代理自测，不代替负责人验收。详细结果见[测试报告](TEST_REPORT.md)。
+记录日期：2026-11-02。需求编号及阶段仅引用[范围基线 v2.3](baseline/01_项目范围与验收基线.md)，执行语义引用[技术契约 v2.3](baseline/02_技术架构与执行契约.md)。本轮完成 F 全部P1与最终工程资料，并回归A–E；下列“通过”均为代理自测，不代替负责人验收。详细结果见[测试报告](TEST_REPORT.md)。
 
 ## A–E 实施映射
 
 | 需求 / 阶段 | 实现入口与交付 | 实际验证入口 / 证据 | 状态 |
 | --- | --- | --- | --- |
-| 阶段 A | [环境](ENVIRONMENT.md)、[架构与 ER](DESIGN.md)、[字段字典](DATA_DICTIONARY.md)、[请求响应契约](api/openapi.yaml)、[关键字 Schema](api/keyword-schemas.json)、[状态机](STATE_MACHINE.md) | 实际配置/源码/端口盘点；OpenAPI 30 路径解析；MySQL 迁移 | 完成 |
+| 阶段 A | [环境](ENVIRONMENT.md)、[架构与 ER](DESIGN.md)、[字段字典](DATA_DICTIONARY.md)、[请求响应契约](api/openapi.yaml)、[关键字 Schema](api/keyword-schemas.json)、[状态机](STATE_MACHINE.md) | 实际配置/源码/端口盘点；OpenAPI 39 路径解析；MySQL 迁移 | 完成 |
 | M01–M03 / B | `platform_app/auth.py`、`security.py`、`api.py`；前端登录、路由与刷新队列 | `test_auth_assets.py`、`frontend/src/api.test.ts`；Dev/Demo UI 登录、重载与深链接；未登录及跨项目拒绝 | 通过 |
 | M06/M08 / C | `contracts.py` 六关键字 Schema；目录和执行参数管理；安全初始化 | `test_auth_assets.py`、`test_boundaries.py`、`test_snapshot_validation.py`；实际管理员参数 API | 通过 |
 | M13–M15 / C | 项目、单默认环境与所有者检查 | `test_auth_assets.py::test_crud_ownership_http`、跨项目引用及结果/文件访问测试 | 通过 |
@@ -43,13 +43,24 @@
 
 第 7–8 步为导航后初始查询准备。清理包含在每次业务链内，证据保存后验证删除结果；失败分支另建独立登录和精确查询/清理任务，不扩大选择条件。
 
-## 后续范围
+## F / P1 实施映射
 
-| 阶段 / 等级 | 编号 | 本轮状态 |
-| --- | --- | --- |
-| F / P1 | M04、M07、M10–M12、M30、M32、M41、M46、M55 | 暂不开展；仍属毕业设计最终必交付 |
-| F / 最终交付 | 完整数据库/storage 备份恢复、独立恢复演练、最终部署验收与论文对应材料 | 未完成；MVP-2 不能替代 |
-| G / P2 | M05、M09、M16、M23、M24、M31、M48、M57 | 未纳入本轮 |
-| OUT | 范围基线第 10 节各项 | 不实现、不计入验收 |
+| 需求 | 实现入口 | 实际验证与证据 | 状态 |
+| --- | --- | --- | --- |
+| M04 | management.edit_user、auth登录锁、/users、Users.vue | test_p1用户/会话/并发密码重置、实际新用户管理界面Dev/Demo | 通过 |
+| M07 | keyword_help.py、代码Schema、KeywordHelp/Help | 六Schema示例校验、两角色实际帮助界面 | 通过 |
+| M10/M55 | queries.task_filters、API授权、TaskHistory/Monitor | AND/UTC/分页/非法值/归属、CREATED/冻结关联、诊断目标失败异常筛选；实际全局及项目界面 | 通过 |
+| M11 | task_service取消行锁、Worker guard/收尾、监控原因输入 | MySQL领取/完成竞争、失联保持请求、实际Chromium清理、真实44/45取消及46后续成功 | 通过 |
+| M12 | audit.record、API请求日志、RunLog来源/actor、SystemLogs | API安全元数据、管理事务、Worker实际事件/关联与越权、UI日志及秘密扫描 | 通过 |
+| M30 | management.copy_case、/test-cases/{id}/copy、工作区 | 副本与源独立且无结果；业务副本18真实47–49，各36PASS | 通过 |
+| M32 | StepTemplate、apply_template、TemplateManager/StepEditor | 原子复制/重排、500步/跨项目回滚、目标变量、UI12步及真实业务 | 通过 |
+| M41 | worker/adapters的LocatorAdapter/EvidenceStorage及Engine注入 | 实际四定位和替换隔离、目录边界/写失败、原异常保留回归 | 通过 |
+| M46 | reporting.task_progress、列表/报告/详情、3秒轮询 | 当前case/step、完成/总数、取消中、卸载清理；真实UI任务55/56 | 通过 |
+| F 备份恢复 | Backup/Restore/recovery、操作手册 | 获授权的独立库22表/331文件/4凭据及登录/报告/PNG校验、原平台重启健康 | 通过 |
+| F 最终资料 | README、OPERATIONS、THESIS_MAPPING及完整设计/记录 | Verify83后端/9前端、真实12、Dev/Demo13、旧报告Demo8、三次36步清理、两基线同步和Git提交 | 工程交付完成，待负责人最终验收 |
 
-M47 是 M11 的历史别名。本轮没有增加人工取消入口、备用定位、模板复用、数据集或独立报告导出。开发测试中的固定脚本和 Playwright 夹具不向平台用户提供任意代码执行能力。
+任务47/48/49执行模板展开后的业务副本18，同原36步结构；早期任务23–25及原用例12保留。脚本/夹具不向用户提供任意代码执行。M47是M11历史别名，不重复计数。
+
+## 未纳入及未验证
+
+G/P2的M05、M09、M16、M23、M24、M31、M48、M57未开展；OUT不实现、不计入验收。未验证共享MySQL实际停服、跨机器恢复、LAN/公网或长期负载。代理完成工程交付与自测，不代办负责人最终验收和论文提交。

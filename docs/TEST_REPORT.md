@@ -1,126 +1,85 @@
-# MVP-2 实施与自测报告
+# 阶段 F 实施与自测报告
 
-日期：2026-11-02；环境时区 Asia/Shanghai，数据库和证据时间使用 UTC。范围为阶段 A–E / MVP-2，需求依据两份 v2.2 基线；负责人已授权自主实施，并追加专用公告数据的页面操作授权。本报告记录代理自测，尚未代办负责人验收。
+日期 2026-11-02，时区 Asia/Shanghai，数据库及证据时间为 UTC。依据两份 v2.3 基线，从 MVP-2 提交 b7516a5 开始，在 codex/phase-f 自主完成全部十项 P1 与最终工程资料。历史报告独立保留于 [MVP2_TEST_REPORT.md](MVP2_TEST_REPORT.md)，原失败及任务证据保留。本报告是代理自测，不代替负责人验收。
 
-## 结论与环境
+## 已实现与总体结果
 
-M22 单元素诊断、M54 统计和 M56 报告追溯已实现。最终全量检查 **69 项后端/Worker 测试、5 项前端测试通过，零失败、零跳过**；OpenAPI 30 条路径、Python/前端静态检查、类型检查和生产构建通过，npm audit 为 0。真实 RuoYi 六类业务链三次独立重复全部通过；每次只操作并删除本次记录，无专用数据残留。完整计数与任务索引见[验证摘要](evidence/verification-summary.json)。
+M04 用户管理、M07 完整帮助、M10 全局监控、M11 取消、M12 系统日志、M30 复制、M32 准备模板、M41 适配隔离、M46 进度、M55 历史筛选均已实现并测试。新增 f20261102_p1 迁移已应用平台及专用测试库；21 张业务表加 Alembic 表。新功能复用原认证、权限、快照、队列、六关键字和报告，不创建第二浏览器执行通道。
 
-环境为 Windows 11、Python 3.12.15、Node 24.22.1 LTS、MySQL 8.0.46、Playwright Python 1.64.1 / Chromium 156.0.8078.4。被测系统为实际本机 RuoYi-Vue / RuoYi-Vue3 3.9.2；部署、提交号、端口和既有验证码授权见[环境盘点](ENVIRONMENT.md)。平台与测试库隔离，不直接操作被测业务库。
+全量 **83 项后端/Worker、9 项前端测试通过，零失败、零跳过**；39 条 OpenAPI 路径、Ruff、ESLint、TypeScript、生产构建、npm audit 通过。实际 P1 脚本 12 项、新 UI Dev/Demo 各 13 项、既有报告 Demo 回归 8 项通过。真实业务 #47/#48/#49 各 36 PASS，全部精确清理；诊断 #50–#54 五分支符合预期。隔离恢复演练通过。机器可读索引见 [p1-summary.json](evidence/p1-summary.json)。
 
-迁移 `e20261102_probe` 已应用至平台库及验证库，新增可空 `task.probe_result`，保留历史数据。MVP-1 起始 47 项测试通过，其未提交实现与证据已完整保存至 `ce37b33`；本次在 `codex/mvp2` 分支继续。
+## 自动化与真实环境的区分
 
-## 自动检查
+全量命令 `pwsh -NoProfile -File scripts/Verify.ps1`，包括实际 MySQL、Chromium 固定页面及专用测试进程，不是 SQLite 或纯模拟结果。原始 JUnit/coverage 在 `.local/pytest-final.xml`、`.local/coverage.json`；交付摘要纳入 Git。测试累计数据保留，不清库。本轮最终后端开始时间为2026-11-02T17:54:14.711544+08:00，耗时90.722秒；前端9项于17:55:48 +08:00通过。
 
-最终执行：
-
-```powershell
-pwsh -NoProfile -File scripts/Verify.ps1
-```
-
-后端于 2026-11-02 16:36:41 +08:00 开始，耗时 72.699 秒。JUnit 与覆盖率原件在被 Git 忽略的 `.local/pytest-final.xml`、`.local/coverage.json`；摘要已纳入仓库。
-
-| 测试文件 / 检查 | 实际结果 | 证明的范围 |
+| 测试文件 | 数量 | 覆盖 |
 | --- | --- | --- |
-| `test_auth_assets.py` | 6 通过 | 认证、轮换与重放、退出、角色、归属、资产/引用/步骤原子保存 |
-| `test_boundaries.py` | 9 通过 | 非法状态分支、部分提交回滚、MySQL 并发幂等与心跳恢复竞争 |
-| `test_contract.py` | 1 通过 | 权威 OpenAPI 和实际响应结构 |
-| `test_engine.py` | 22 通过 | 六关键字正反、七类状态、all/any、唯一定位、预算、来源限制和非法快照 |
-| `test_mvp2.py` | 18 通过 | 诊断权限、并发幂等、事务回滚、目标/准备快照、准备失败、总预算、零/一/多/不可见、立即/延迟跳转、统计与追溯 |
-| `test_queue.py` | 6 通过 | 真实 MySQL 行锁、提交、领取、恢复、旧所有者、文件权限与变量转义 |
-| `test_runtime.py` | 2 通过 | 单实例、实际串行执行、长步骤独立心跳、失败用例停止且独立用例继续、结果及证据 |
-| `test_snapshot_validation.py` | 1 通过 | Worker 执行前重新校验冻结 Schema |
-| `test_worker_faults.py` | 4 通过 | 浏览器启动/关闭、Worker 硬退出及截图故障，详见下节 |
-| ESLint / Vitest / TypeScript / Vite | 4 个测试文件、5 项测试通过；静态/类型/构建通过 | 步骤编辑、刷新队列、诊断重试幂等键、冻结步骤与日志导航 |
-| OpenAPI / Ruff / npm audit | 全部通过；审计 0 项漏洞 | 30 条 API 路径、代码静态检查及当前锁文件审计 |
+| test_auth_assets | 6 | 登录、refresh、退出、权限与资产 |
+| test_boundaries | 9 | Schema、原子回滚、并发幂等与恢复 |
+| test_contract | 1 | 权威契约及实际响应 |
+| test_engine | 22 | 六关键字正反、状态、预算、定位与来源 |
+| test_mvp2 | 18 | 定位诊断、快照、报告、汇总 |
+| test_p1 | 10 | 用户/会话、复制/模板、取消竞争、进度、筛选、帮助、日志 |
+| test_p1_adapters_recovery | 4 | 四种真实定位及替换隔离、文件边界/失败、恢复校验与禁止覆盖 |
+| test_queue | 6 | MySQL领取、冻结、所有权与证据权限 |
+| test_runtime | 2 | 单实例、串行、长步骤心跳与收尾 |
+| test_snapshot_validation | 1 | 执行前重验冻结 Schema |
+| test_worker_faults | 4 | 实际启动失败、关闭浏览器、硬退出/恢复、截图故障 |
+| 前端 6 文件 | 9 | 请求刷新/匿名恢复、编辑器、报告、诊断、历史过滤、安全登录跳转 |
 
-覆盖率实际为 **1534 / 2162 行，70.95%**。API 82%、task_service 94%、reporting 95%、security 80%；validation 79%、engine 78%、runtime 59%。独立进程和实际 UI 检查不在该 pytest 进程的行覆盖统计中，不能因此推定其全部已覆盖，也不能宣称全项目达到 80%。后续可补充分支覆盖，当前完成判断同时依据真实业务与故障证据。
+关键新增断言：停用/重置/身份修改撤销会话；并发旧密码登录与重置不得产生可用旧会话；禁止自停用/自降权；测试人员管理 API 拒绝；用例复制不带结果，模板跨项目及超过500步原子回滚、使用目标 CASE_RUN_ID；MySQL 实际领取/取消与完成/取消竞争；已提交取消不被 COMPLETED 覆盖，失联保留原因且为 INTERRUPTED；运行取消阻止后续 INPUT，关闭浏览器并保存真实截图；完成数和取消中；API日志只保留安全元数据；定位诊断最终失败也属于异常筛选。
 
-## 规定故障及证据边界
+总行覆盖 **1877/2704 = 69.42%**（最终摘要以 p1-summary.json 为准）。API 86%、management 93%、queries 98%、task_service 93%、audit 100%、security 82%、adapters 96%。Worker 独立进程与界面脚本的真实运行不进入 pytest 主进程的行统计，且部分分支未覆盖；不能宣称全项目80%。
 
-| 条件 | 触发方式与观察 | 结果 |
-| --- | --- | --- |
-| 不存在 / 多匹配 / 不可操作 | 实际 Chromium 固定夹具及真实公告定位；多匹配拒绝任取；禁用/只读控件拒绝操作 | 分类、失败停止及后续跳过通过 |
-| 六关键字失败 | OPEN 非授权来源、CLICK 禁用、INPUT 只读、WAIT 不出现、SELECT 选项不存在、ASSERT 错误值 | 每关键字均有正反测试通过 |
-| 状态/等待/断言超时 | 真实浏览器条件轮询与有界剩余预算；前后状态失败保存实测 | 预算及分类通过 |
-| 诊断准备失败 | 实际准备步骤失败，目标观察未执行 | `executed=false`、匹配数/可见性 null，保存准备失败证据 |
-| 无准备跳转 | 立即 HTTP 重定向和延迟页面重定向夹具；真实 RuoYi SPA 跳登录页 | `PREPARATION_REQUIRED`，未把错误页面观察当作定位成功 |
-| Chromium 启动失败 | 设置独立空浏览器安装路径，让 Playwright 实际启动失败 | 任务 FAILED / BROWSER_START_FAILED；未开始步骤 SKIPPED，说明尚无页面 |
-| 运行中浏览器关闭 | 测试钩子在第 2 步前实际关闭 Chromium | 任务 INTERRUPTED / BROWSER_DISCONNECTED；当前中断、后续跳过，截图 UNAVAILABLE |
-| Worker 硬退出 | 仅强制结束测试新建的独立 Worker 及其浏览器子进程；等待实际数据库时钟过期后查询 | INTERRUPTED / WORKER_HEARTBEAT_LOST；结果收尾、旧 owner 写入拒绝、重复 submit 不重跑 |
-| 截图采集失败 | 在实际浏览器断言失败后注入 `Page.screenshot` 的 OSError | 保留 ASSERTION_FAILED；截图 FAILED/原因，后续步骤 SKIPPED |
-| 恢复竞争 / 长步骤心跳 | 实际 MySQL 并发事务、独立心跳线程、旧所有者条件写入 | 新心跳不被错误恢复、旧 Worker 不覆盖终态、不重复领取 |
-| 快照与脱敏 | 冻结后修改当前元素/用例/状态；检查历史报告、授权文件读取和密码遮罩 | 报告保留原定义；文件越权/越界拒绝；原始业务异常不被证据错误覆盖 |
+## P1 实际运行
 
-这些故障均在专用平台测试数据或固定页面上验证，不冒充真实 RuoYi 业务故障。硬退出测试只将验证配置的失联阈值改为 1 秒，生产仍为 60 秒且须发生检测。截图 OSError 为注入故障，未声称实际磁盘已损坏。未停止共享 MySQL 服务，不声称验证过真实数据库服务中断。人工取消/正常完成竞争属于 P1，本轮未做。
+执行 `.venv\Scripts\python.exe -m scripts.verify_p1`，12 项检查全部通过，证据 [p1-live.json](evidence/p1-live.json)。
 
-## 真实六类业务与三次重复
+| 任务/对象 | 实际观察 |
+| --- | --- |
+| #44 RUNNING 取消 | 真实独立登录并导航 RuoYi，只读；前6步 PASS，当前 WAIT 和后续断言 SKIPPED/TASK_CANCELLED；原因保留，现场PNG由鉴权接口核验 |
+| #45 QUEUED 取消 | 未执行即 CANCELLED，无业务动作 |
+| #46 后续任务 | 原 Worker 继续执行独立只读用例成功，未被取消资源污染 |
+| 项目8/副本18/模板1 | 从业务用例12复制、模板复制展开；源和目标独立 |
+| 平台专用验证用户 | 仅新建验证账号的维护、重置、旧访问/旧密码失效、新密码成功；最终停用 |
+| 筛选和日志 | 组合过滤命中原任务，管理审计与实际 Worker 事件可追踪；测试人员越权拒绝 |
 
-执行命令：
+运行取消需等待当前有界浏览器调用结束；步骤/启动上限120秒、独立截图预算最大10秒，加资源关闭与数据库调用，不承诺瞬时停止。不会撤销已发生的业务操作。没有页面或采集失败时记录真实原因，不制造截图。
 
-```powershell
-.venv\Scripts\python.exe -m scripts.seed_mvp2
-.venv\Scripts\python.exe -m scripts.verify_mvp2 --runs 3
-```
+## 六类真实业务复验
 
-通过平台 API 配置项目 #8、业务用例 #12；所有目标浏览器动作均由独立 Worker 运行。仅使用授权账号及本次 `AI_AUTO_TEST_${CASE_RUN_ID}` 公告，原标题与修改后 `_EDIT` 标题均为本次专用数据。每次独立登录、创建、查询、修改、精确删除并重复查询确认不存在，不继承上次登录态或成功前提。第 10–11 步的空表单拒绝是期望行为，正确断言后步骤 PASS。
+`scripts.verify_p1`完成P1检查后，调用`verify_mvp2.main(.local/p1.json)`执行三次回归，并保存到独立的`ruoyi-p1-regression.json`。使用模板展开后的独立业务副本18，独立 Context、RUN_ID、CASE_RUN_ID，不复用上次状态。全部浏览器动作由正常独立 Worker 执行；只通过通知公告页面维护本次专用记录。
 
-| 任务 | RUN_ID | CASE_RUN_ID | 步骤结果 | 任务墙钟 ms | 排队 ms | 步骤合计 ms | 授权截图 / 日志 | 清理 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #23 | 52f6dc93b6a4 | c48ed734013679a0 | 36 PASS | 12273 | 368 | 6572 | 36 / 77 | 精确删除、两次空结果验证通过 |
-| #24 | 5d3d1b914506 | 5d7a5fb66df3a427 | 36 PASS | 12747 | 173 | 6636 | 36 / 77 | 精确删除、两次空结果验证通过 |
-| #25 | 02a0b79d2a90 | 4500fa8a646d2eb3 | 36 PASS | 12325 | 182 | 6728 | 36 / 77 | 精确删除、两次空结果验证通过 |
+| 任务 | RUN_ID / CASE_RUN_ID | 结果 | 墙钟 ms | 排队 ms | 步骤合计 ms | 截图/日志 |
+| --- | --- | --- | --- | --- | --- | --- |
+| #47 | c99867e9e550 / 413ef1b71be72299 | 36 PASS，清理成功 | 12037 | 366 | 6390 | 36 / 77 |
+| #48 | c994d5a64623 / dbcf327e285a326b | 36 PASS，清理成功 | 12068 | 568 | 6478 | 36 / 77 |
+| #49 | 3684a26b557c / 3c76ea85dbb27a94 | 36 PASS，清理成功 | 11963 | 91 | 6509 | 36 / 77 |
 
-三次共 108 个成功步骤、108 张授权接口验证的 PNG；每个文件记录实际大小、SHA-256 和 HTTP 200。平均任务墙钟为 **12448.33 ms**，不包含排队；步骤耗时合计单列，不能代替任务墙钟。三次重复 submit 均返回同一任务且快照不变，不创建第二次业务执行。
+平均墙钟 **12022.67 ms**，不含排队。108 张 PNG 经鉴权接口读取并核对文件标识；每次精确删除、再次查询为空。登录1–6、准备7–8、空提交/必填和新增9–16、查询17–20、修改21–29、删除与再次查无30–36。原始报告、快照、状态实测、日志、清理与文件哈希见 [ruoyi-p1-regression.json](evidence/ruoyi-p1-regression.json)。
 
-六类步骤/断言逐项映射见[需求追踪](TRACEABILITY.md)：登录 1–6，表单校验及提交 9–16，新增 9–16，查询 17–20，修改 21–29，删除与重复查无 30–36。全部原始执行结果、冻结定义、实测、日志、清理和截图哈希保存在 [ruoyi-mvp2.json](evidence/ruoyi-mvp2.json)。
+同脚本定位诊断 #50 唯一可见、#51 多匹配、#52 不存在、#53 准备失败、#54 无准备跳登录页均符合预期；错误分别为 LOCATOR_NOT_UNIQUE、ELEMENT_NOT_FOUND、PREPARATION_FAILED、PREPARATION_REQUIRED。失败结论不因准备 PASS 或截图 CAPTURED 变成通过。历史真实失败/定位修复见 MVP2_TEST_REPORT，不改写旧结果。
 
-## 真实诊断和界面
+## 实际界面及修复
 
-修复后复验命令：
+`.venv\Scripts\python.exe -m platform_app.worker --verify-ui-p1`：Dev 5180 和 Demo 5100 各 **13 项通过，零 pageerror**。实际界面新增/编辑/启停/重置本次平台用户，六帮助、复制、模板编辑和12步独立展开，全局当前步骤、带原因取消、报告和日志、测试人员路由限制。Dev 任务55、Demo任务56；新用户最终停用。证据 [Dev](evidence/platform-p1-ui-dev.json)、[Demo](evidence/platform-p1-ui.json) 及 platform-p1-*.png，已目视检查主要布局。
 
-```powershell
-.venv\Scripts\python.exe -m scripts.verify_mvp2 --runs 0
-.venv\Scripts\python.exe -m platform_app.worker --verify-ui-mvp2
-```
+首次 Dev 复验发现匿名恢复回调与导航竞争、/users 登录跳转丢失。修复为初始化静默恢复和内部路由白名单，补充回归；原始失败图保留，修复后两模式均通过。模板编辑输入宽度随后调整并在 Demo 实测。旧报告、深链接、状态/截图/日志导航和诊断表单再次由 `--verify-ui-mvp2` 检查，Demo **8项通过**，报告25、诊断57，无浏览器错误；本次结果单独保存在[evidence/platform-mvp2-ui-p1.json](evidence/platform-mvp2-ui-p1.json)，图片加-p1后缀，旧版原证据保留。
 
-| 任务 | 真实观察 | 结果 |
-| --- | --- | --- |
-| #38 | 独立登录并导航后的查询输入 | 1 个、可见、success=true |
-| #39 | 有准备，多匹配控件 | 3 个，visible=null，LOCATOR_NOT_UNIQUE |
-| #40 | 有准备，不存在控件 | 0 个，ELEMENT_NOT_FOUND，预算截止 |
-| #41 | 准备断言故意失败 | 未观察目标，PREPARATION_FAILED，count/visible=null |
-| #42 | 无准备，目标路径异步跳到登录页 | 未观察目标，PREPARATION_REQUIRED，count/visible=null，实际 URL `/login` |
+## 停机备份、隔离恢复及部署
 
-五类提交重试均返回相同 task_id；四类失败均 CAPTURED，并通过鉴权文件接口核验 PNG 和哈希。不可见分支由实际 Chromium 夹具覆盖，不捏造 RuoYi 不可见业务场景。
+实际运行 Check-Environment、Dev/Demo Start/Stop、Health、Postman 本机健康5断言通过；没有升级锁定依赖或新增基础设施。新增审计和全局管理不开放新监听端口。
 
-实际 Dev 和 Demo UI 各 **8 项检查通过，无 pageerror**：未登录深链接恢复、统计与分布、冻结步骤与对应 2 条日志、鉴权截图显示、重载保持报告位置、切换全部 77 条任务日志、界面选择准备用例提交、Worker 真实返回唯一可见。Dev 诊断任务 #37，最终 Demo #43。结果见 [Dev](evidence/platform-mvp2-ui-dev.json) / [Demo](evidence/platform-mvp2-ui.json)；[汇总图](evidence/platform-mvp2-summary.png)、[步骤追溯](evidence/platform-mvp2-report.png)、[必填证据](evidence/platform-mvp2-evidence.png)、[定位结果](evidence/platform-mvp2-diagnostic.png)均为实际页面截图。已目视检查汇总和[密码遮罩](evidence/ruoyi-mvp2-masked-login.png)。
+先停机备份 pre-phase-f：21表/196文件，保存原MVP-2；最终停机备份 phase-f-final：**22表/335文件（含331个storage文件及私密恢复文件）**。mysqldump、前后表记录数和内容哈希及所有文件SHA-256校验通过，备份目录不进入Git。
 
-## 失败、定位维护和修复保留
+负责人明确批准新增 `gp_webautotest_restore_20261102_f` 及仅该库给 `gp_webauto@localhost` 的权限。实际执行 provision_recovery、Restore 至 `.local/recovery-f/storage`。22表记录和内容哈希一致，331文件一致，4个AES-GCM凭据验证通过；恢复应用登录、项目、冻结报告57、鉴权PNG324读取通过。先校验精确表哈希，再应用验证仅在恢复库新增会话与审计。没有启动恢复Worker或重跑任务，原库/原测试库/若依库未被覆盖。恢复证据 [recovery-p1.json](evidence/recovery-p1.json)。随后重启原平台，API/DB/Worker健康。最终代码重启后，实际51–54失败诊断均被exceptional=true命中并被false排除，50唯一成功诊断不列异常；QUEUED/RUNNING均为0，Postman健康5断言再次通过。
 
-- 真实 #12：内容区域误写为 `main`，第 6 步状态定位超时，尚未创建业务记录。初次清理查询 #13 也受该定位影响，明确记录 cleanup=false，未扩大删除。改为源码和页面确认的 `section.app-main` 后，独立查询 #14 确认本次记录已不存在，保存 `cleanup_recheck`。
-- 真实 #15：弹窗误要求额外的 role 属性，第 9 步失败，尚未提交业务数据；精确查询 #16 确认无残留。共享元素修为 `.el-dialog` 后，引用该元素的用例及状态识别同时获得新配置；旧任务快照仍保留原定位。随后 #17 首次完整通过，再执行 #23–#25 三次重复。
-- 真实诊断 #36：OPEN 已返回目标 URL，随后 RuoYi SPA 才跳转 `/login`，初版错误分类为 ELEMENT_NOT_FOUND。增加延迟重定向回归后发现 Playwright 调用会派发导航事件，进一步在定位调用后复核路径；修复后 18 项相关测试及真实 #42 通过。原失败记录仍保留，没有重写历史结果。
+恢复工具还通过篡改、越界和禁止原库覆盖测试；完整命令、安全停止、凭据备份与恢复条件见 [OPERATIONS](OPERATIONS.md)。破坏性 downgrade 未执行，保留迁移脚本及风险说明。
 
-上述失败均先修复并通过相关测试，再继续依赖集成。历史诊断 #18–#35 和早期 UI 证据也保留，最终结论采用明确列出的修复后任务，不能把早期全部尝试表述为通过。
+## 未验证、限制与未纳入
 
-## 启停、健康与交付限制
+已实现和测试结论只覆盖本机授权部署与明确列出的受控故障。未做共享MySQL实际停服、跨机器恢复、LAN/公网部署或长期负载测试。截图OSError为注入，真实Worker硬退出为专用验证进程，不声称损坏过实际磁盘或服务。
 
-实际执行 Dev 停止→Demo 启动、迁移检查、`Health.ps1`、`Check-Environment.ps1` 均通过。最终 API/数据库/Worker 均为 true，仅本机访问。Postman 验证沿用本地 OpenAPI，不建立外部工作区：
+单机串行Chromium，不承诺任意控件和页面适配、业务副作用恰好一次或自动重跑。路由懒加载后主JS约842.70kB，仍有构建体积提示；构建和本机UI通过。秘密扫描仅覆盖候选文本与本机已知秘密/JWT，图片遮罩另以真实截图检查，不能宣称穷尽所有泄露模式。
 
-```powershell
-postman request http://127.0.0.1:5100/api/v1/health --script-post-request '@scripts/postman-health.js' --output .local/postman-mvp2-health.json --report-events=false
-```
-
-实际 HTTP 200，5 条断言通过（响应、信封、API、MySQL、Worker）；该健康检查不替代上面的业务、权限和故障测试。服务已保持 Demo 运行，安装、停止和恢复步骤见 [README](../README.md)。
-
-已知限制与未验证项：
-
-- 单机串行 Chromium，唯一可见不保证可点击，不承诺任意网站/控件适配。
-- Vite 生产 JS 单包 1126.21 kB（gzip 364.98 kB），存在体积提示；构建成功且本机 UI 已测。
-- 不承诺业务副作用恰好一次；已发出的点击/提交不能因平台失败撤销，不自动重跑。
-- Alembic downgrade 脚本已保留，但删除诊断列会丢失已有结论，本轮未执行破坏性回退；完整数据库/storage 备份恢复及独立演练留 F。
-- 未进行真实共享 MySQL 停服、跨机器迁移或局域网/公网部署验证。
-- P1 用户管理、全局监控/人工取消/系统日志、复制与准备模板、完整帮助、历史筛选、适配隔离完善，以及阶段 F 最终验收/论文对应材料尚未完成；P2 与 OUT 未纳入。
-
-完成本轮 MVP-2 自测不代表完成阶段 F 或整个毕业设计。后续需求与阶段不得由本报告缩减。
+P2（多浏览器、并发、数据集、备用定位/影响分析、高级权限、多环境、独立报告导出）与OUT均未纳入。A–F工程交付和自测完成；负责人最终验收、论文写作审核及学校提交尚未由代理代办。

@@ -1,0 +1,28 @@
+import argparse
+
+from platform_app.factory import create_app
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--once", action="store_true")
+    parser.add_argument("--inventory", action="store_true")
+    parser.add_argument("--verify-ui", action="store_true")
+    args = parser.parse_args()
+    if args.verify_ui:
+        from .ui_check import ui_check
+
+        ui_check()
+        return
+    if args.inventory:
+        from .inventory import inventory
+
+        inventory()
+        return
+    from .runtime import Worker
+
+    Worker(create_app()).run(once=args.once)
+
+
+if __name__ == "__main__":
+    main()

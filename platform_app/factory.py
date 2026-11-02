@@ -1,0 +1,155 @@
+import base64
+import json
+import logging
+import os
+import uuid
+from datetime import timedelta
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
+
+from flask import Flask, g, request, send_from_directory
+from flask_jwt_extended import JWTManager
+from flask_migrate import Migrate
+from pydantic import ValidationError
+from sqlalchemy.exc import IntegrityError
+from werkzeug.exceptions import HTTPException
+
+from .errors import AppError, response
+from .models import db
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def create_app(overrides=None):
+    app = Flask(__name__, static_folder=None)
+    local_path = Path(os.environ.get("GP_CONFIG", ROOT / ".local/config.json"))
+    cfg = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else {}
+    app.config.update(
+        SQLALCHEMY_DATABASE_URI=os.environ.get(
+            "GP_DATABASE_URL", cfg.get("database_url", "mysql+pymysql://invalid@127.0.0.1/gp_webautotest")
+        ),
+        SQLALCHEMY_TRACK_MODIFICATIONS=False,
+        SQLALCHEMY_ENGINE_OPTIONS={
+            "pool_pre_ping": True,
+            "pool_recycle": 1800,
+            "pool_timeout": 5,
+            "connect_args": {"connect_timeout": 5, "read_timeout": 5, "write_timeout": 5},
+            "isolation_level": "READ COMMITTED",
+        },
+        JWT_SECRET_KEY=os.environ.get("GP_JWT_SECRET", cfg.get("jwt_secret")),
+        JWT_ACCESS_TOKEN_EXPIRES=timedelta(minutes=15),
+        JWT_REFRESH_TOKEN_EXPIRES=timedelta(days=7),
+        JWT_TOKEN_LOCATION=["headers", "cookies"],
+        JWT_COOKIE_SECURE=False,
+        JWT_COOKIE_SAMESITE="Strict",
+        JWT_REFRESH_COOKIE_PATH="/api/v1/auth",
+        JWT_REFRESH_CSRF_COOKIE_PATH="/",
+        JWT_COOKIE_CSRF_PROTECT=True,
+        JWT_REFRESH_CSRF_HEADER_NAME="X-CSRF-TOKEN",
+        STORAGE_ROOT=os.environ.get("GP_STORAGE_ROOT", str(ROOT / "storage")),
+        ALLOWED_ORIGINS=cfg.get("allowed_origins", ["http://127.0.0.1:5100", "http://127.0.0.1:5180"]),
+        MAX_CONTENT_LENGTH=2 * 1024 * 1024,
+        SECRET_KEY_BYTES=base64.b64decode(os.environ.get("GP_ENCRYPTION_KEY", cfg.get("encryption_key", ""))),
+        HEARTBEAT_INTERVAL=10,
+        HEARTBEAT_LOST=60,
+    )
+    if overrides:
+        app.config.update(overrides)
+    if not app.config["JWT_SECRET_KEY"]:
+        raise RuntimeError("先运行 scripts/bootstrap.py 生成本机私密配置")
+    db.init_app(app)
+    Migrate(app, db, compare_type=True)
+    jwt = JWTManager(app)
+    for name in ["unauthorized_loader", "invalid_token_loader"]:
+        getattr(jwt, name)(
+            lambda reason: response(status=401, code="UNAUTHENTICATED", message="登录状态无效")
+        )
+    jwt.expired_token_loader(
+        lambda h, p: response(status=401, code="TOKEN_EXPIRED", message="登录令牌已过期")
+    )
+    jwt.revoked_token_loader(
+        lambda h, p: response(status=401, code="SESSION_REVOKED", message="登录会话已撤销")
+    )
+
+    @app.before_request
+    def before():
+        g.request_id = str(uuid.uuid4())
+        origin = request.headers.get("Origin")
+        if origin and origin not in app.config["ALLOWED_ORIGINS"]:
+            raise AppError("ORIGIN_FORBIDDEN", "请求来源不允许", 403)
+        if request.path.startswith("/api/") and request.method in ["POST", "PUT", "PATCH"]:
+            if not request.is_json:
+                raise AppError("CONTENT_TYPE_ERROR", "请使用 application/json 请求", 400)
+
+    @app.after_request
+    def after(res):
+        res.headers["X-Request-ID"] = g.request_id
+        res.headers["Cache-Control"] = "no-store" if request.path.startswith("/api/") else "no-cache"
+        res.headers["X-Content-Type-Options"] = "nosniff"
+        res.headers["Referrer-Policy"] = "no-referrer"
+        res.headers["X-Frame-Options"] = "DENY"
+        origin = request.headers.get("Origin")
+        if origin in app.config["ALLOWED_ORIGINS"]:
+            res.headers["Access-Control-Allow-Origin"] = origin
+            res.headers["Access-Control-Allow-Credentials"] = "true"
+            res.headers["Access-Control-Allow-Headers"] = (
+                "Authorization, Content-Type, X-CSRF-TOKEN, Idempotency-Key"
+            )
+            res.headers["Access-Control-Allow-Methods"] = "GET,POST,PUT,PATCH,DELETE,OPTIONS"
+            res.headers["Vary"] = "Origin"
+        return res
+
+    @app.errorhandler(AppError)
+    def app_error(e):
+        db.session.rollback()
+        return response(e.data, e.status, e.code, e.message)
+
+    @app.errorhandler(ValidationError)
+    def validation_error(e):
+        db.session.rollback()
+        fields = {
+            ".".join(map(str, item["loc"])): item["type"]
+            for item in e.errors(include_input=False, include_url=False)
+        }
+        return response({"fields": fields}, 400, "VALIDATION_ERROR", "请求参数不合法")
+
+    @app.errorhandler(IntegrityError)
+    def conflict(e):
+        db.session.rollback()
+        return response({}, 409, "CONFLICT", "记录冲突或引用仍被使用")
+
+    @app.errorhandler(Exception)
+    def unknown(e):
+        db.session.rollback()
+        if isinstance(e, HTTPException):
+            return response({}, e.code, "HTTP_ERROR", "请求无法处理")
+        # Avoid exception repr/traceback: driver errors may contain SQL and secret values.
+        app.logger.error("request=%s exception_type=%s", g.request_id, type(e).__name__)
+        return response({}, 500, "INTERNAL_ERROR", "平台内部异常，请根据请求编号检查本机日志")
+
+    log_dir = Path(app.config["STORAGE_ROOT"]) / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    handler = RotatingFileHandler(
+        log_dir / "platform.log", maxBytes=2_000_000, backupCount=3, encoding="utf-8"
+    )
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    app.logger.addHandler(handler)
+
+    from .api import api
+
+    app.register_blueprint(api, url_prefix="/api/v1")
+
+    @app.get("/")
+    @app.get("/<path:path>")
+    def frontend(path="index.html"):
+        if path.startswith("api/"):
+            raise AppError("NOT_FOUND", "接口不存在", 404)
+        root = ROOT / "frontend/dist"
+        if not (root / "index.html").exists():
+            return "前端尚未构建，请运行 npm run build", 503
+        file = (root / path).resolve()
+        if file.is_relative_to(root.resolve()) and file.is_file():
+            return send_from_directory(root, path)
+        return send_from_directory(root, "index.html")
+
+    return app

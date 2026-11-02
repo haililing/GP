@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "params": {
+    "OPEN": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "CLICK": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "INPUT": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "secret_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+                }
+              },
+              "required": [
+                "secret_ref"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "SELECT": {
+      "type": "object",
+      "properties": {
+        "by": {
+          "enum": [
+            "label",
+            "value"
+          ]
+        },
+        "option": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "by",
+        "option"
+      ],
+      "additionalProperties": false
+    },
+    "WAIT": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "fixed"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "kind",
+            "duration_ms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "visible",
+                "hidden"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "url_contains"
+            },
+            "expected": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "kind",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "load_state"
+            },
+            "state": {
+              "enum": [
+                "domcontentloaded",
+                "load"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ASSERT": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "visible",
+                "hidden"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "text_equals",
+                "text_contains",
+                "value_equals",
+                "url_contains"
+              ]
+            },
+            "expected": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "expected"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "state_rule": {
+    "type": "object",
+    "properties": {
+      "match": {
+        "enum": [
+          "all",
+          "any"
+        ]
+      },
+      "conditions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 30,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "url_contains",
+                    "url_equals",
+                    "url_regex"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "element_visible",
+                    "element_hidden"
+                  ]
+                },
+                "element_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "type",
+                "element_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "text_present",
+                    "text_absent"
+                  ]
+                },
+                "element_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "expected_text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "element_id",
+                "expected_text"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "match",
+      "conditions"
+    ],
+    "additionalProperties": false
+  },
+  "variables": [
+    "TASK_ID",
+    "RUN_ID",
+    "CASE_RUN_ID"
+  ],
+  "literal_escape": "$${NAME}"
+}

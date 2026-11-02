@@ -1,0 +1,731 @@
+{
+  "verified_at": "2026-11-02T07:25:52.862653+00:00",
+  "passed": true,
+  "scope": "MVP-1 / read-only login and notice query",
+  "task": {
+    "id": 9,
+    "status": "COMPLETED",
+    "run_id": "f5fe73b17f5c",
+    "submitted_at": "2026-11-02T07:25:43.306419Z",
+    "started_at": "2026-11-02T07:25:43.595069Z",
+    "finished_at": "2026-11-02T07:25:52.333858Z"
+  },
+  "expected_case_statuses": [
+    "PASS",
+    "FAIL",
+    "FAIL"
+  ],
+  "cases": [
+    {
+      "case_name": "01 真实登录与公告查询（预期通过）",
+      "status": "PASS",
+      "duration_ms": 3845,
+      "steps": [
+        {
+          "id": 37,
+          "step_no": 1,
+          "keyword_code": "OPEN",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:44.096518Z",
+          "finished_at": "2026-11-02T07:25:44.823266Z",
+          "duration_ms": 726,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/login",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "postcondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/login",
+                  "match_count": null,
+                  "passed": true,
+                  "type": "url_contains"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/login"
+                  },
+                  {
+                    "element_id": 1,
+                    "type": "element_visible"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 1
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            }
+          }
+        },
+        {
+          "id": 38,
+          "step_no": 2,
+          "keyword_code": "INPUT",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:44.839863Z",
+          "finished_at": "2026-11-02T07:25:44.908848Z",
+          "duration_ms": 68,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/login",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "locator": {
+              "element_id": 1,
+              "match_count": 1,
+              "name": "登录账号"
+            },
+            "postcondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "precondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/login",
+                  "match_count": null,
+                  "passed": true,
+                  "type": "url_contains"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/login"
+                  },
+                  {
+                    "element_id": 1,
+                    "type": "element_visible"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 1
+            }
+          }
+        },
+        {
+          "id": 39,
+          "step_no": 3,
+          "keyword_code": "INPUT",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:44.924640Z",
+          "finished_at": "2026-11-02T07:25:44.970938Z",
+          "duration_ms": 46,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/login",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "locator": {
+              "element_id": 2,
+              "match_count": 1,
+              "name": "登录密码"
+            },
+            "postcondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            }
+          }
+        },
+        {
+          "id": 40,
+          "step_no": 4,
+          "keyword_code": "CLICK",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:44.982298Z",
+          "finished_at": "2026-11-02T07:25:45.947884Z",
+          "duration_ms": 965,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/index",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "locator": {
+              "element_id": 3,
+              "match_count": 1,
+              "name": "登录按钮"
+            },
+            "postcondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/index",
+                  "match_count": null,
+                  "passed": true,
+                  "type": "url_contains"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/index"
+                  },
+                  {
+                    "element_id": 4,
+                    "type": "element_visible"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 2
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            }
+          }
+        },
+        {
+          "id": 41,
+          "step_no": 5,
+          "keyword_code": "WAIT",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:45.962568Z",
+          "finished_at": "2026-11-02T07:25:45.986736Z",
+          "duration_ms": 24,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/index",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "postcondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "wait": {
+              "actual": {
+                "match_count": 1,
+                "visible": true
+              },
+              "expected": null,
+              "kind": "visible",
+              "match_count": 1,
+              "passed": true
+            }
+          }
+        },
+        {
+          "id": 42,
+          "step_no": 6,
+          "keyword_code": "OPEN",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:45.998766Z",
+          "finished_at": "2026-11-02T07:25:46.948712Z",
+          "duration_ms": 949,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/system/notice",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "postcondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/system/notice",
+                  "match_count": null,
+                  "passed": true,
+                  "type": "url_contains"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/system/notice"
+                  },
+                  {
+                    "element_id": 5,
+                    "type": "element_visible"
+                  },
+                  {
+                    "element_id": 6,
+                    "type": "element_visible"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 3
+            },
+            "precondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/index",
+                  "match_count": null,
+                  "passed": true,
+                  "type": "url_contains"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/index"
+                  },
+                  {
+                    "element_id": 4,
+                    "type": "element_visible"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 2
+            }
+          }
+        },
+        {
+          "id": 43,
+          "step_no": 7,
+          "keyword_code": "INPUT",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:46.966084Z",
+          "finished_at": "2026-11-02T07:25:47.036248Z",
+          "duration_ms": 70,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/system/notice",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "locator": {
+              "element_id": 5,
+              "match_count": 1,
+              "name": "公告标题查询"
+            },
+            "postcondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "precondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/system/notice",
+                  "match_count": null,
+                  "passed": true,
+                  "type": "url_contains"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/system/notice"
+                  },
+                  {
+                    "element_id": 5,
+                    "type": "element_visible"
+                  },
+                  {
+                    "element_id": 6,
+                    "type": "element_visible"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 3
+            }
+          }
+        },
+        {
+          "id": 44,
+          "step_no": 8,
+          "keyword_code": "SELECT",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:47.053369Z",
+          "finished_at": "2026-11-02T07:25:47.601285Z",
+          "duration_ms": 547,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/system/notice",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "locator": {
+              "element_id": 6,
+              "match_count": 1,
+              "name": "公告类型筛选"
+            },
+            "postcondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "selection": {
+              "actual": "通知",
+              "by": "label",
+              "expected": "通知",
+              "panel_id": "el-id-4917-32"
+            }
+          }
+        },
+        {
+          "id": 45,
+          "step_no": 9,
+          "keyword_code": "CLICK",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:47.612700Z",
+          "finished_at": "2026-11-02T07:25:47.801236Z",
+          "duration_ms": 188,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/system/notice",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "locator": {
+              "element_id": 7,
+              "match_count": 1,
+              "name": "查询按钮"
+            },
+            "postcondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "暂无数据",
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "text_present"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "element_id": 8,
+                    "expected_text": "暂无数据",
+                    "type": "text_present"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 4
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            }
+          }
+        },
+        {
+          "id": 46,
+          "step_no": 10,
+          "keyword_code": "ASSERT",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:47.813422Z",
+          "finished_at": "2026-11-02T07:25:47.840756Z",
+          "duration_ms": 27,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/system/notice",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "assertion": {
+              "actual": "暂无数据",
+              "expected": "暂无数据",
+              "kind": "text_equals",
+              "match_count": 1,
+              "passed": true
+            },
+            "postcondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_name": "02 前置状态故意失败（预期 FAIL）",
+      "status": "FAIL",
+      "duration_ms": 2179,
+      "steps": [
+        {
+          "id": 47,
+          "step_no": 1,
+          "keyword_code": "OPEN",
+          "status": "PASS",
+          "started_at": "2026-11-02T07:25:47.945497Z",
+          "finished_at": "2026-11-02T07:25:48.687513Z",
+          "duration_ms": 742,
+          "error_code": null,
+          "current_url": "http://127.0.0.1/login",
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {
+            "postcondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/login",
+                  "match_count": null,
+                  "passed": true,
+                  "type": "url_contains"
+                },
+                {
+                  "actual": true,
+                  "match_count": 1,
+                  "passed": true,
+                  "type": "element_visible"
+                }
+              ],
+              "match": "all",
+              "passed": true,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/login"
+                  },
+                  {
+                    "element_id": 1,
+                    "type": "element_visible"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 1
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            }
+          }
+        },
+        {
+          "id": 48,
+          "step_no": 2,
+          "keyword_code": "WAIT",
+          "status": "FAIL",
+          "started_at": "2026-11-02T07:25:48.702301Z",
+          "finished_at": "2026-11-02T07:25:49.516781Z",
+          "duration_ms": 814,
+          "error_code": "PRECONDITION_FAILED",
+          "current_url": "http://127.0.0.1/login",
+          "screenshot_status": "CAPTURED",
+          "screenshot_reason": null,
+          "artifact_id": 6,
+          "evidence": {
+            "precondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/login",
+                  "match_count": null,
+                  "passed": false,
+                  "type": "url_contains"
+                }
+              ],
+              "match": "all",
+              "passed": false,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/AI_AUTO_TEST_NOT_A_REAL_PAGE"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 5
+            }
+          }
+        },
+        {
+          "id": 49,
+          "step_no": 3,
+          "keyword_code": "ASSERT",
+          "status": "SKIPPED",
+          "started_at": null,
+          "finished_at": "2026-11-02T07:25:50.046120Z",
+          "duration_ms": null,
+          "error_code": "PREVIOUS_STEP_FAILED",
+          "current_url": null,
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "case_name": "03 后置状态故意失败（预期 FAIL）",
+      "status": "FAIL",
+      "duration_ms": 2190,
+      "steps": [
+        {
+          "id": 50,
+          "step_no": 1,
+          "keyword_code": "OPEN",
+          "status": "FAIL",
+          "started_at": "2026-11-02T07:25:50.144112Z",
+          "finished_at": "2026-11-02T07:25:51.656497Z",
+          "duration_ms": 1512,
+          "error_code": "POSTCONDITION_FAILED",
+          "current_url": "http://127.0.0.1/login",
+          "screenshot_status": "CAPTURED",
+          "screenshot_reason": null,
+          "artifact_id": 7,
+          "evidence": {
+            "postcondition": {
+              "checked": true,
+              "conditions": [
+                {
+                  "actual": "http://127.0.0.1/login",
+                  "match_count": null,
+                  "passed": false,
+                  "type": "url_contains"
+                }
+              ],
+              "match": "all",
+              "passed": false,
+              "rule": {
+                "conditions": [
+                  {
+                    "type": "url_contains",
+                    "value": "/AI_AUTO_TEST_NOT_A_REAL_PAGE"
+                  }
+                ],
+                "match": "all"
+              },
+              "state_id": 5
+            },
+            "precondition": {
+              "checked": false,
+              "reason": "未引用状态"
+            }
+          }
+        },
+        {
+          "id": 51,
+          "step_no": 2,
+          "keyword_code": "WAIT",
+          "status": "SKIPPED",
+          "started_at": null,
+          "finished_at": "2026-11-02T07:25:52.256459Z",
+          "duration_ms": null,
+          "error_code": "PREVIOUS_STEP_FAILED",
+          "current_url": null,
+          "screenshot_status": "NOT_REQUIRED",
+          "screenshot_reason": null,
+          "artifact_id": null,
+          "evidence": {}
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 6,
+      "bytes": 1395800,
+      "sha256": "b16cd64a22759a10af1d26937ec340d18892ed0d41239b2502e7b51a3a467450",
+      "authenticated_http": 200,
+      "anonymous_http": 401
+    },
+    {
+      "id": 7,
+      "bytes": 1395978,
+      "sha256": "6a13ff3c4c937f3244ff5a2063c24d965dadc8ade895cc374b6302bfec2281fd",
+      "authenticated_http": 200,
+      "anonymous_http": 401
+    }
+  ],
+  "log_count": 35,
+  "business_writes": false
+}

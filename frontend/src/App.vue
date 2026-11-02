@@ -31,7 +31,7 @@ async function logout() {
       >
       <div class="sidebar-foot">
         <span class="online-dot"></span> 本机 · 串行执行<small
-          >MVP-1 / Chromium</small
+          >MVP-2 / Chromium</small
         >
       </div>
     </aside>

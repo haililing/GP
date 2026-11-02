@@ -1,6 +1,6 @@
 # 环境盘点
 
-盘点日期：2026-11-02。以下均来自本地读取或实际请求，不是基线目标的复述。
+盘点及复核日期：2026-11-02。以下均来自本地读取或实际请求，不是基线目标的复述。下表中的“初始/本轮”描述前次 MVP-1 盘点；本次 MVP-2 更新见末节。
 
 | 项目 | 核实结果 |
 | --- | --- |
@@ -30,3 +30,13 @@
 Playwright Python 1.64.1；实际 Chromium 156.0.8078.4（revision 1248）。Windows 11 Pro 10.0.26300。项目 Node 来自 `C:\Users\Akiha\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe`；Toolchain.ps1 优先使用此现有 LTS，未覆盖系统 Node。
 
 实际执行：Check-Environment.ps1、Install.ps1（已有环境下再次安装）、Start.ps1 -Mode Dev / Demo、Stop.ps1、Health.ps1 均通过。启动等待 API、MySQL 和 Worker 心跳就绪；开发模式额外等待 Vite。平台停止脚本只管理本项目进程；原有 RuoYi/MySQL/Redis 保持原有管理方式。
+
+## MVP-2 本次复核
+
+当前仓库延续原始提交 6ece386，既有未提交实现完整保存至 ce37b33，再在 codex/mvp2 分支实施；没有覆盖旧修改或删除原证据。起始 47 项测试在实际 MySQL/Chromium 上全部通过。原 README 与交付记录滞后、TEST_REPORT/TRACEABILITY 缺失，已按本次实际结果补齐。
+
+负责人明确批准仅通过通知公告页面操作本次 AI_AUTO_TEST_ 前缀及独立运行标识的专用记录。未修改已有公告、被测账号、权限或数据库。验证码配置继续沿用已批准状态，不再次更改。
+
+从本地 notice/index.vue、AppMain.vue 和真实截图核实内容容器为 section.app-main，公告新增弹窗使用 .el-dialog，类型为 Element Plus，内容为 Quill 可编辑区域；必填提示为“公告标题不能为空”。两处初始定位配置错误在真实任务 #12/#15 暴露，均在业务写入前停止，原结果保留；修正共享元素后用例和状态引用同时生效，历史快照保持原值。
+
+本次平台库与验证库迁移 head 为 e20261102_probe，新增 task.probe_result；仍为独立 gp_webautotest / gp_webautotest_test，无新增基础设施或依赖升级。真实任务 #23/#24/#25 各 36 步通过、108 张步骤截图均由授权接口验证，单次任务墙钟均约 12 秒，独立运行标识且清理成功。API/Worker 均只使用既有本机端口；健康检查、诊断与报告界面实测见 TEST_REPORT.md。

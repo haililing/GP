@@ -285,6 +285,24 @@ def validate_frozen_snapshot(snapshot, project_id):
                 if cond["element"]["id"] != cond["element_id"]:
                     fail("快照状态元素引用不一致")
 
+    diagnostic = snapshot.get("diagnostic")
+    if diagnostic is not None:
+        from .contracts import LocatorCheckInput, PageInput
+
+        LocatorCheckInput.model_validate({k: diagnostic[k] for k in LocatorCheckInput.model_fields})
+        element(diagnostic.get("target"))
+        page = diagnostic["page"]
+        PageInput.model_validate({k: page[k] for k in PageInput.model_fields})
+        if (
+            page.get("project_id") != project_id
+            or not page.get("enabled")
+            or page.get("id") != diagnostic["target"]["page_id"]
+            or not page["path"].startswith("/")
+            or page["path"].startswith("//")
+        ):
+            fail("诊断快照页面与目标归属不一致")
+        allowed_url(page["path"], env)
+
     if not snapshot.get("cases"):
         fail("快照没有用例")
     for case in snapshot["cases"]:

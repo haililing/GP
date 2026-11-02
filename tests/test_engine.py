@@ -16,6 +16,14 @@ def fixture_site():
     app = Flask("worker-fixture")
     app.add_url_rule("/", "fixture", view_func=lambda: HTML)
     app.add_url_rule("/redirect", "redirect", view_func=lambda: redirect("http://127.0.0.1:5198/"))
+    app.add_url_rule("/login-redirect", "login_redirect", view_func=lambda: redirect("/"))
+    app.add_url_rule(
+        "/delayed-login-redirect",
+        "delayed_login_redirect",
+        view_func=lambda: (
+            "<html><body><script>setTimeout(()=>location.replace('/'),200)</script></body></html>"
+        ),
+    )
     server = make_server("127.0.0.1", 5199, app, threaded=True)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

@@ -4,12 +4,13 @@ import secrets
 from flask import current_app
 from sqlalchemy import func, text
 
-from .contracts import ExecutionInput
+from .contracts import ExecutionInput, StepInput
 from .errors import AppError
 from .models import (
     CaseResult,
     EnvironmentConfig,
     Element,
+    Page,
     PlatformExecutionConfig,
     Project,
     RunLog,
@@ -109,7 +110,40 @@ def create_task(user_id, body, key):
     return task
 
 
-def submit_task(task_id):
+def create_locator_check(user_id, element_id, body, key):
+    if not key or not 1 <= len(key) <= 100:
+        fail("必须提供 1–100 字符的 Idempotency-Key")
+    request_hash = canonical_hash({"element_id": element_id, **body})
+    old = db.session.scalar(
+        db.select(Task).where(
+            Task.created_by == user_id, Task.operation == "CREATE_LOCATOR_CHECK", Task.idempotency_key == key
+        )
+    )
+    if old:
+        if old.request_hash != request_hash:
+            raise AppError("IDEMPOTENCY_CONFLICT", "同一幂等键的请求体不同", 409)
+        return old
+    target = db.session.get(Element, element_id)
+    target = reference(Element, element_id, target.project_id)
+    page = reference(Page, target.page_id, target.project_id)
+    preparation_id = body["preparation_case_id"]
+    if preparation_id is not None:
+        validate_cases(target.project_id, [preparation_id])
+    task = Task(
+        project_id=target.project_id,
+        created_by=user_id,
+        kind="LOCATOR_CHECK",
+        operation="CREATE_LOCATOR_CHECK",
+        idempotency_key=key,
+        request_hash=request_hash,
+        case_ids=[preparation_id] if preparation_id is not None else [],
+    )
+    db.session.add(task)
+    db.session.flush()
+    return submit_task(task.id, diagnostic={"target": public(target), "page": public(page), **body})
+
+
+def submit_task(task_id, diagnostic=None):
     task = db.session.scalar(
         db.select(Task).where(Task.id == task_id).with_for_update().execution_options(populate_existing=True)
     )
@@ -131,16 +165,28 @@ def submit_task(task_id):
         run_id = secrets.token_hex(6)
     task.run_id = run_id
     cases = []
-    for case_no, (case, raw) in enumerate(validate_cases(task.project_id, task.case_ids), 1):
+    definitions = validate_cases(task.project_id, task.case_ids) if task.case_ids else []
+    if diagnostic is not None and not definitions:
+        definitions = [
+            (
+                None,
+                [
+                    StepInput(
+                        step_no=1, keyword_code="OPEN", params={"path": diagnostic["page"]["path"]}
+                    ).model_dump()
+                ],
+            )
+        ]
+    for case_no, (case, raw) in enumerate(definitions, 1):
         case_run_id = secrets.token_hex(8)
         while db.session.scalar(db.select(TaskCase.id).where(TaskCase.case_run_id == case_run_id)):
             case_run_id = secrets.token_hex(8)
         mapping = {"TASK_ID": task.id, "RUN_ID": run_id, "CASE_RUN_ID": case_run_id}
         steps = validate_steps(raw, task.project_id, mapping, config)
         snapshot = {
-            "id": case.id,
-            "name": case.name,
-            "description": case.description,
+            "id": case.id if case else None,
+            "name": case.name if case else "打开目标页面（无登录准备）",
+            "description": case.description if case else "仅打开冻结页面路径；不复用登录态",
             "case_no": case_no,
             "case_run_id": case_run_id,
             "variables": mapping,
@@ -149,14 +195,14 @@ def submit_task(task_id):
         cases.append(snapshot)
         tc = TaskCase(
             task_id=task.id,
-            case_id=case.id,
+            case_id=case.id if case else None,
             case_no=case_no,
             case_run_id=case_run_id,
             snapshot=copy.deepcopy(snapshot),
         )
         db.session.add(tc)
         db.session.flush()
-        cr = CaseResult(task_id=task.id, task_case_id=tc.id, case_name=case.name)
+        cr = CaseResult(task_id=task.id, task_case_id=tc.id, case_name=snapshot["name"])
         db.session.add(cr)
         db.session.flush()
         for step in steps:
@@ -184,6 +230,8 @@ def submit_task(task_id):
             )
         ],
     }
+    if diagnostic is not None:
+        task.snapshot = {**task.snapshot, "diagnostic": copy.deepcopy(diagnostic)}
     task.status = "QUEUED"
     task.submitted_at = db_now()
     log(task.id, "TASK_SUBMITTED", "任务快照已冻结并进入串行队列")
@@ -217,6 +265,26 @@ def close_unfinished(task, target, reason, when=None):
             if isinstance(result, StepResult) and running:
                 result.screenshot_status = "UNAVAILABLE"
                 result.screenshot_reason = "执行进程或浏览器不可用，无法恢复中断现场截图"
+    if task.kind == "LOCATOR_CHECK" and task.probe_result is None:
+        task.probe_result = unexecuted_probe(reason, "诊断未完成，任务已按故障规则收尾")
+
+
+def unexecuted_probe(code, message):
+    return {
+        "executed": False,
+        "success": False,
+        "match_count": None,
+        "visible": None,
+        "error_code": code,
+        "message": message,
+        "screenshot_status": "UNAVAILABLE",
+        "screenshot_reason": "未完成目标观察，无法还原诊断现场",
+        "artifact_id": None,
+        "current_url": None,
+        "started_at": None,
+        "finished_at": None,
+        "duration_ms": None,
+    }
 
 
 def recover_stale():

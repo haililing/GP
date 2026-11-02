@@ -8,7 +8,13 @@ def main():
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--inventory", action="store_true")
     parser.add_argument("--verify-ui", action="store_true")
+    parser.add_argument("--verify-ui-mvp2", action="store_true")
     args = parser.parse_args()
+    if args.verify_ui_mvp2:
+        from .ui_check_mvp2 import ui_check_mvp2
+
+        ui_check_mvp2()
+        return
     if args.verify_ui:
         from .ui_check import ui_check
 

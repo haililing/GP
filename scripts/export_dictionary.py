@@ -11,7 +11,7 @@ def main():
     output = [
         "# 数据字段字典与 ER",
         "",
-        "由 SQLAlchemy 元数据生成，与 Alembic 迁移 head 376aead8d174 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。",
+        "由 SQLAlchemy 元数据生成，与 Alembic 迁移 head e20261102_probe 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。",
         "",
         "```mermaid",
         "erDiagram",
@@ -31,7 +31,10 @@ def main():
             constraints = ["PK"] if col.primary_key else []
             if col.unique:
                 constraints.append("UNIQUE")
-            constraints += [f"FK {fk.target_fullname}" for fk in sorted(col.foreign_keys, key=lambda item: item.target_fullname)]
+            constraints += [
+                f"FK {fk.target_fullname}"
+                for fk in sorted(col.foreign_keys, key=lambda item: item.target_fullname)
+            ]
             default = (
                 str(col.default.arg)
                 if col.default is not None and not callable(col.default.arg)
@@ -43,7 +46,10 @@ def main():
         output += [
             "",
             "索引："
-            + "; ".join(f"{idx.name}({', '.join(x.name for x in idx.columns)})" for idx in sorted(table.indexes, key=lambda item: item.name)),
+            + "; ".join(
+                f"{idx.name}({', '.join(x.name for x in idx.columns)})"
+                for idx in sorted(table.indexes, key=lambda item: item.name)
+            ),
             "",
             "复合唯一："
             + "; ".join(

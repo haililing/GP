@@ -1,7 +1,7 @@
 import json
 import re
 import time
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import regex
 from playwright.sync_api import Error as PlaywrightError, TimeoutError as PlaywrightTimeout
@@ -128,6 +128,62 @@ class Engine:
                     self.evidence,
                 ) from None
             raise
+
+    def probe(self, element, expected_path=None):
+        """Observe only; the caller's deadline includes startup and preparation."""
+        count, visible = 0, False
+        try:
+            loc = self.locator(element)
+            while True:
+                self.guard()
+                if expected_path is not None and urlsplit(self.page.url).path != expected_path:
+                    return {
+                        "executed": False,
+                        "success": False,
+                        "match_count": None,
+                        "visible": None,
+                        "error_code": "PREPARATION_REQUIRED",
+                        "message": "目标页面发生跳转，请配置登录或导航准备用例",
+                    }
+                if time.monotonic() >= self.task_deadline:
+                    break
+                count = loc.count()
+                visible = loc.is_visible() if count == 1 else None if count > 1 else False
+                # Playwright calls dispatch navigation events. Recheck after observing,
+                # before accepting a match that may now belong to a redirected page.
+                if expected_path is not None and urlsplit(self.page.url).path != expected_path:
+                    continue
+                if count > 1 or (count == 1 and visible):
+                    break
+                time.sleep(min(0.08, max(0, self.task_deadline - time.monotonic())))
+            success = count == 1 and visible is True
+            code = (
+                None
+                if success
+                else "LOCATOR_NOT_UNIQUE"
+                if count > 1
+                else ("ELEMENT_NOT_FOUND" if count == 0 else "ELEMENT_NOT_VISIBLE")
+            )
+            return {
+                "executed": True,
+                "success": success,
+                "match_count": count,
+                "visible": visible,
+                "error_code": code,
+                "message": "目标唯一且可见；未执行操作"
+                if success
+                else "目标匹配多个节点"
+                if count > 1
+                else "目标在诊断预算内未出现"
+                if count == 0
+                else "目标唯一但在诊断预算内不可见",
+            }
+        except PlaywrightError:
+            if self.page.is_closed() or not self.page.context.browser.is_connected():
+                raise Fault(
+                    "BROWSER_DISCONNECTED", "诊断浏览器异常关闭", task_level=True, interrupted=True
+                ) from None
+            raise Fault("BROWSER_ACTION_ERROR", "无法观察诊断目标", task_level=True) from None
 
     def state_sample(self, rule, budget):
         outcomes = []

@@ -33,7 +33,7 @@ def ui_check():
 
         page.on("pageerror", capture_error)
         page.goto(base + "/", wait_until="networkidle")
-        expect(page).to_have_url(re.compile(r"/login$"))
+        expect(page).to_have_url(re.compile(r"/login(?:\?|$)"))
         page.get_by_placeholder("请输入平台账号").fill(creds["username"])
         page.get_by_placeholder("请输入平台密码").fill(creds["password"])
         page.get_by_role("button", name="登录", exact=True).click()
@@ -96,7 +96,7 @@ def ui_check():
             page.get_by_role("button", name=re.compile("提交执行")).click()
         task_id = created.value.json()["data"]["id"]
         drawer = page.locator(".el-drawer")
-        drawer.get_by_text("COMPLETED", exact=True).wait_for(timeout=30000)
+        drawer.get_by_text(re.compile("生命周期：.*COMPLETED")).wait_for(timeout=30000)
         drawer.get_by_text(case_name, exact=True).click()
         drawer.locator(".result-step").get_by_text("通过", exact=True).wait_for()
         page.wait_for_function(
@@ -119,7 +119,7 @@ def ui_check():
         expect(preview.locator("img")).to_be_visible()
         page.wait_for_function("document.querySelector('img[alt=执行截图]')?.naturalWidth > 0")
         page.screenshot(path=str(evidence / f"platform-ruoyi-failure{suffix}.png"), full_page=False)
-        preview.get_by_role("button", name="Close this dialog").click()
+        preview.locator("button.el-dialog__headerbtn").click()
         drawer.locator("button.el-drawer__close-btn").click()
         page.reload(wait_until="networkidle")
         page.get_by_role("heading", name=re.compile("测试工作台")).wait_for()

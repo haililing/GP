@@ -2,11 +2,16 @@
 function clone<T>(value: T): T {
   return value === undefined ? value : JSON.parse(JSON.stringify(value));
 }
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { api, all, errorMessage } from "../api";
 import StepEditor from "../components/StepEditor.vue";
 import ResultsPanel from "../components/ResultsPanel.vue";
+import LocatorCheck from "../components/LocatorCheck.vue";
+const route = useRoute(),
+  router = useRouter();
+const diagnosticElement = ref<any>(null);
 
 const projects = ref<any[]>([]),
   selected = ref<any>(null),
@@ -113,7 +118,14 @@ async function load() {
 onMounted(async () => {
   try {
     await refreshProjects();
-    if (projects.value.length) await choose(projects.value[0]);
+    const taskId = Number(route.query.task);
+    if (Number.isSafeInteger(taskId) && taskId > 0) {
+      const task = await api("get", `/tasks/${taskId}`);
+      const project = projects.value.find((p) => p.id === task.project_id);
+      if (project) await choose(project);
+      resultId.value = task.id;
+      resultOpen.value = true;
+    } else if (projects.value.length) await choose(projects.value[0]);
   } catch (e) {
     ElMessage.error(errorMessage(e));
   }
@@ -287,6 +299,25 @@ async function createTask() {
 function showResult(id: number) {
   resultId.value = id;
   resultOpen.value = true;
+  router.replace({
+    query: { ...route.query, task: id, case: undefined, step: undefined },
+  });
+}
+watch(resultOpen, (open) => {
+  if (!open)
+    router.replace({
+      query: {
+        ...route.query,
+        task: undefined,
+        case: undefined,
+        step: undefined,
+      },
+    });
+});
+async function diagnosticSubmitted(id: number) {
+  diagnosticElement.value = null;
+  await load();
+  showResult(id);
 }
 function changedSelection() {
   creationKey.value = "";
@@ -421,7 +452,7 @@ function changedSelection() {
                 ></el-table-column
               ><el-table-column
                 label="操作"
-                :width="tab === 'cases' ? 210 : 150"
+                :width="['cases', 'elements'].includes(tab) ? 250 : 150"
                 ><template #default="{ row }"
                   ><el-button
                     v-if="tab === 'cases'"
@@ -429,6 +460,13 @@ function changedSelection() {
                     type="primary"
                     @click="stepCase = row"
                     >编排步骤</el-button
+                  ><el-button
+                    v-if="tab === 'elements'"
+                    text
+                    type="primary"
+                    :disabled="!row.enabled"
+                    @click="diagnosticElement = row"
+                    >定位诊断</el-button
                   ><el-button text @click="open(currentKind, row)"
                     >编辑</el-button
                   ><el-button
@@ -715,4 +753,18 @@ function changedSelection() {
   ><el-drawer v-model="resultOpen" title="执行结果" size="78%" destroy-on-close
     ><ResultsPanel v-if="resultId" :task-id="resultId"
   /></el-drawer>
+  <el-dialog
+    :model-value="!!diagnosticElement"
+    title="单元素定位诊断"
+    width="620px"
+    destroy-on-close
+    @close="diagnosticElement = null"
+  >
+    <LocatorCheck
+      v-if="diagnosticElement"
+      :element="diagnosticElement"
+      :cases="cases"
+      @submitted="diagnosticSubmitted"
+    />
+  </el-dialog>
 </template>

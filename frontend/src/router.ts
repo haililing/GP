@@ -16,7 +16,8 @@ export const router = createRouter({
 router.beforeEach(async (to) => {
   const session = useSession();
   await session.initialize();
-  if (to.path !== "/login" && !session.user) return "/login";
+  if (to.path !== "/login" && !session.user)
+    return { path: "/login", query: { redirect: to.fullPath } };
   if (to.meta.admin && session.user?.role !== "admin") return "/";
   if (to.path === "/login" && session.user) return "/";
 });

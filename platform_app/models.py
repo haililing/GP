@@ -143,6 +143,7 @@ class Task(Base):
     case_ids = db.Column(db.JSON, nullable=False)
     run_id = db.Column(db.String(12), unique=True)
     snapshot = db.Column(db.JSON)
+    probe_result = db.Column(db.JSON)
     worker_id = db.Column(db.String(36), index=True)
     last_heartbeat = db.Column(DATETIME(fsp=6))
     submitted_at = db.Column(DATETIME(fsp=6), index=True)

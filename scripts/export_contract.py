@@ -1,4 +1,4 @@
-"""Generate the authoritative MVP-1 HTTP contract from explicit schemas."""
+"""Generate the authoritative MVP-2 HTTP contract from explicit schemas."""
 
 import json
 from pathlib import Path
@@ -26,6 +26,7 @@ def build():
         c.KeywordInput,
         c.ExecutionInput,
         c.TaskInput,
+        c.LocatorCheckInput,
         c.SecretInput,
     ]:
         schema = cls.model_json_schema(ref_template="#/components/schemas/{model}")
@@ -196,6 +197,55 @@ def build():
     schemas["Task"]["properties"]["status"] = {
         "enum": ["CREATED", "QUEUED", "RUNNING", "COMPLETED", "FAILED", "INTERRUPTED", "CANCELLED"]
     }
+    schemas["ProbeResult"] = c.obj(
+        {
+            "executed": {"type": "boolean"},
+            "success": {"type": "boolean"},
+            "match_count": {"type": ["integer", "null"], "minimum": 0},
+            "visible": {"type": ["boolean", "null"]},
+            "error_code": {"type": ["string", "null"]},
+            "message": c.STR,
+            "screenshot_status": {"enum": ["CAPTURED", "FAILED", "UNAVAILABLE", "NOT_REQUIRED"]},
+            "screenshot_reason": {"type": ["string", "null"]},
+            "artifact_id": {"type": ["integer", "null"]},
+            "current_url": {"type": ["string", "null"]},
+            "started_at": {"type": ["string", "null"], "format": "date-time"},
+            "finished_at": {"type": ["string", "null"], "format": "date-time"},
+            "duration_ms": {"type": ["integer", "null"], "minimum": 0},
+        }
+    )
+    schemas["ProbeResult"]["required"] = list(schemas["ProbeResult"]["properties"])
+    schemas["Task"]["properties"]["probe_result"] = {
+        "anyOf": [{"$ref": "#/components/schemas/ProbeResult"}, {"type": "null"}]
+    }
+    schemas["Task"]["required"].append("probe_result")
+    schemas["ResultCounts"] = c.obj(
+        {
+            k: {"type": "integer", "minimum": 0}
+            for k in ["total", "pass", "fail", "skipped", "interrupted", "pending", "running", "completed"]
+        }
+        | {k: {"type": ["number", "null"], "minimum": 0, "maximum": 1} for k in ["pass_rate", "fail_rate"]}
+    )
+    schemas["ResultCounts"]["required"] = list(schemas["ResultCounts"]["properties"])
+    schemas["ResultSummary"] = c.obj(
+        {
+            "cases": {"$ref": "#/components/schemas/ResultCounts"},
+            "steps": {"$ref": "#/components/schemas/ResultCounts"},
+            "conclusion": {"enum": ["PENDING", "INCOMPLETE", "FAIL", "PASS", "NO_RESULT"]},
+            "case_conclusion": {"enum": ["PENDING", "INCOMPLETE", "FAIL", "PASS", "NO_RESULT"]},
+            "case_scope": {"enum": ["BUSINESS", "PREPARATION"]},
+            "final": {"type": "boolean"},
+            "observed_at": {"type": "string", "format": "date-time"},
+            "queue_wait_ms": {"type": ["integer", "null"], "minimum": 0},
+            "queue_wait_final": {"type": "boolean"},
+            "task_duration_ms": {"type": ["integer", "null"], "minimum": 0},
+            "task_elapsed_ms": {"type": ["integer", "null"], "minimum": 0},
+            "total_elapsed_ms": {"type": ["integer", "null"], "minimum": 0},
+            "step_duration_ms": {"type": "integer", "minimum": 0},
+            "finished_time_basis": {"enum": ["DETECTION", "CONFIRMATION", "NOT_FINISHED"]},
+        }
+    )
+    schemas["ResultSummary"]["required"] = list(schemas["ResultSummary"]["properties"])
     paths = {}
 
     def operation(
@@ -303,6 +353,15 @@ def build():
             {"in": "header", "name": "X-CSRF-TOKEN", "required": True, "schema": c.NONEMPTY}
         ]
     operation("/auth/me", "get", "当前启用且会话有效用户", output="User")
+    operation(
+        "/elements/{id}/validate",
+        "post",
+        "同项目权限及准备流程校验；事务冻结目标/页面/步骤/环境后排入同一 Worker；重试复用幂等键",
+        "LocatorCheckInput",
+        "Task",
+        "202",
+        idem=True,
+    )
     operation("/health", "get", "分别报告 API、MySQL 和 Worker 心跳；200 不代表全部健康", auth=False)
     operation("/projects", "get", "分页列出本人项目；管理员可查看全部", output="Project", paginated=True)
     operation("/projects", "post", "创建归属于当前用户的项目", "ProjectInput", "Project", "201")
@@ -428,7 +487,25 @@ def build():
         "description": "提交时冻结的步骤、定位和规则；不包含秘密明文。",
     }
     schemas["ResultsResponse"] = c.obj(
-        {"cases": {"type": "array", "items": {"$ref": "#/components/schemas/CaseResult"}}}, ["cases"]
+        {
+            "task": {"$ref": "#/components/schemas/Task"},
+            "summary": {"$ref": "#/components/schemas/ResultSummary"},
+            "probe_result": {"anyOf": [{"$ref": "#/components/schemas/ProbeResult"}, {"type": "null"}]},
+            "cases": {"type": "array", "items": {"$ref": "#/components/schemas/CaseResult"}},
+        },
+        ["task", "summary", "probe_result", "cases"],
+    )
+    schemas["CaseResult"]["properties"].update(
+        {
+            "case_no": {"type": "integer"},
+            "case_run_id": c.STR,
+            "snapshot": {"type": "object", "description": "提交时用例定义，历史报告不读取当前资产"},
+        }
+    )
+    schemas["ResultSummary"]["description"] = (
+        "用例分母为计划 TaskCase，步骤另计；率为0–1，零分母为null。final仅在任务终态且结果全部收尾为true。"
+        "诊断的cases是准备流程；总conclusion取probe，不将准备成功误报为定位成功。"
+        "排队、任务墙钟、步骤实际耗时分别返回；中断结束时间为检测/确认时间。"
     )
     data_schema("/health", "get", {"$ref": "#/components/schemas/Health"})
     data_schema(
@@ -453,12 +530,21 @@ def build():
         }
     ]
     schemas["TaskInput"]["examples"] = [{"project_id": 1, "case_ids": [1]}]
+    schemas["LocatorCheckInput"]["examples"] = [
+        {"preparation_case_id": 1, "timeout_ms": 120000},
+        {"preparation_case_id": None, "timeout_ms": 3000},
+    ]
+    schemas["ProbeResult"]["description"] = (
+        "准备失败为PREPARATION_FAILED且executed=false；无准备发生页面跳转为PREPARATION_REQUIRED。"
+        "目标观察结果：零匹配ELEMENT_NOT_FOUND，多匹配LOCATOR_NOT_UNIQUE且visible=null，"
+        "唯一不可见ELEMENT_NOT_VISIBLE；唯一可见success=true，只观察不操作目标。"
+    )
     spec = {
         "openapi": "3.1.0",
         "info": {
-            "title": "GP WebAutoTest MVP-1",
-            "version": "0.1.0",
-            "description": "仅 A–D；PATCH 使用完整编辑表单；所有 UTC 日期 ISO8601；秘密永不返回。",
+            "title": "GP WebAutoTest MVP-2",
+            "version": "0.2.0",
+            "description": "A–E / MVP-2；P1/P2未开展。PATCH 使用完整表单；UTC ISO8601；秘密永不返回。",
         },
         "servers": [{"url": "http://127.0.0.1:5100/api/v1"}],
         "paths": paths,

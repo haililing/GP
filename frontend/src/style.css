@@ -698,3 +698,72 @@ pre {
     width: 94% !important;
   }
 }
+/* Task reports keep counts, trace navigation and diagnostic observations together. */
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 22px 0 14px;
+}
+.result-distribution {
+  display: flex;
+  height: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.result-distribution span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  min-width: 1px;
+  overflow: hidden;
+  color: #1e2530;
+  white-space: nowrap;
+}
+.report-stats > div {
+  padding: 17px;
+  border: 1px solid #dfe6e5;
+  border-radius: 12px;
+  background: #f6f9f8;
+}
+.report-stats small {
+  display: block;
+  color: #637571;
+  margin-bottom: 8px;
+}
+.report-stats strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.report-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+.report-navigation .el-button {
+  margin-left: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  white-space: normal;
+}
+.focused-step {
+  outline: 2px solid #31866b;
+  outline-offset: 2px;
+}
+.probe-result {
+  padding: 18px;
+  border: 1px solid #dfe6e5;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+.task-report pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.task-report .log-row details {
+  grid-column: 1 / -1;
+}

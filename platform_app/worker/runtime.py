@@ -3,6 +3,7 @@ import threading
 import time
 import uuid
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 from playwright.sync_api import sync_playwright
 from sqlalchemy import func, update
@@ -19,6 +20,7 @@ from platform_app.task_service import (
     log,
     owned,
     recover_stale,
+    unexecuted_probe,
 )
 
 from .engine import Engine, Fault
@@ -166,7 +168,15 @@ class Worker:
             except Exception:
                 raise Fault("INVALID_SNAPSHOT", "执行前快照 Schema 或归属校验失败", task_level=True) from None
             config = snap["execution"]
-            deadline = time.monotonic() + config["task_timeout_ms"] / 1000
+            diagnostic = snap.get("diagnostic")
+            if (task.kind == "LOCATOR_CHECK") != (diagnostic is not None):
+                raise Fault("INVALID_SNAPSHOT", "任务类型与快照不一致", task_level=True)
+            timeout_ms = (
+                min(config["task_timeout_ms"], diagnostic["timeout_ms"])
+                if diagnostic
+                else config["task_timeout_ms"]
+            )
+            deadline = time.monotonic() + timeout_ms / 1000
             case_rows = db.session.scalars(
                 db.select(TaskCase).where(TaskCase.task_id == task_id).order_by(TaskCase.case_no)
             ).all()
@@ -176,7 +186,7 @@ class Worker:
                 try:
                     browser = p.chromium.launch(
                         headless=config["headless"],
-                        timeout=min(config["browser_start_timeout_ms"], config["task_timeout_ms"]),
+                        timeout=min(config["browser_start_timeout_ms"], timeout_ms),
                     )
                 except Exception:
                     raise Fault(
@@ -281,6 +291,8 @@ class Worker:
                         cr.error_code = "CASE_STEP_FAILED" if failed else None
                         log(task_id, "CASE_" + cr.status, "用例已按实际步骤结果收尾", case_result_id=cr_id)
                         db.session.commit()
+                        if diagnostic:
+                            self.record_probe(task_id, engine, page, case_snapshot, failed, cr_id)
                     finally:
                         try:
                             context.close()
@@ -309,6 +321,65 @@ class Worker:
                     browser.close()
                 except Exception:
                     pass
+
+    def record_probe(self, task_id, engine, page, case_snapshot, preparation_failed, case_result_id):
+        self.guard(task_id)
+        started = None
+        diagnostic = db.session.get(Task, task_id).snapshot["diagnostic"]
+        if preparation_failed:
+            probe = unexecuted_probe("PREPARATION_FAILED", "准备流程失败，未观察目标；请查看准备步骤")
+            failed_step = db.session.scalar(
+                db.select(StepResult)
+                .where(StepResult.case_result_id == case_result_id, StepResult.status == "FAIL")
+                .order_by(StepResult.step_no)
+            )
+            if failed_step:
+                for key in ["screenshot_status", "screenshot_reason", "artifact_id", "current_url"]:
+                    probe[key] = getattr(failed_step, key)
+        else:
+            if time.monotonic() >= engine.task_deadline:
+                raise Fault("TASK_TIMEOUT", "诊断总预算已耗尽，未开始目标观察", task_level=True)
+            started = db_now()
+            db.session.commit()
+            target = db.session.get(Task, task_id).snapshot["diagnostic"]["target"]
+            db.session.commit()
+            expected_path = (
+                urlsplit(urljoin(engine.env["base_url"], diagnostic["page"]["path"])).path
+                if diagnostic["preparation_case_id"] is None
+                else None
+            )
+            probe = engine.probe(target, expected_path)
+            self.guard(task_id)
+        task = owned(task_id, self.worker_id)
+        finished = db_now()
+        if not preparation_failed:
+            probe.update(
+                {
+                    "started_at": started.isoformat() + "Z" if probe["executed"] else None,
+                    "finished_at": finished.isoformat() + "Z" if probe["executed"] else None,
+                    "duration_ms": max(0, int((finished - started).total_seconds() * 1000))
+                    if probe["executed"]
+                    else None,
+                    "current_url": current_url(page),
+                    "screenshot_status": "NOT_REQUIRED",
+                    "screenshot_reason": None,
+                    "artifact_id": None,
+                }
+            )
+            if not probe["success"] or task.snapshot["execution"]["screenshot_policy"] == "all":
+                probe["screenshot_status"], probe["screenshot_reason"], probe["artifact_id"] = capture(
+                    page, task, None, case_snapshot
+                )
+        task.probe_result = probe
+        log(
+            task_id,
+            "PROBE_PASS" if probe["success"] else "PROBE_FAIL",
+            probe["message"],
+            case_result_id=case_result_id,
+            level="INFO" if probe["success"] else "ERROR",
+            details=probe,
+        )
+        db.session.commit()
 
     def run(self, once=False):
         lock_path = Path(self.app.config["STORAGE_ROOT"]) / "worker.lock"

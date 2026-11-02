@@ -22,7 +22,6 @@ from .errors import AppError, response
 from .models import (
     Artifact,
     AuthSession,
-    CaseResult,
     Element,
     EnvironmentConfig,
     Keyword,
@@ -32,7 +31,6 @@ from .models import (
     Project,
     SecretConfig,
     RunLog,
-    StepResult,
     Task,
     TestCase,
     TestCaseStep,
@@ -43,7 +41,8 @@ from .models import (
     public,
 )
 from .security import digest, encrypt_secret, project_access, protected, safe_file
-from .task_service import create_task, recover_stale, submit_task
+from .task_service import create_task, create_locator_check, recover_stale, submit_task
+from .reporting import task_report
 from .validation import (
     canonical_hash,
     fail,
@@ -478,28 +477,31 @@ def task_submit(row_id):
 @api.get("/tasks/<int:row_id>/results")
 @protected()
 def task_results(row_id):
-    resource(Task, row_id)
-    rows = db.session.scalars(
-        db.select(CaseResult).where(CaseResult.task_id == row_id).order_by(CaseResult.id)
-    ).all()
-    return response(
-        {
-            "cases": [
-                {
-                    **public(row),
-                    "steps": [
-                        public(s)
-                        for s in db.session.scalars(
-                            db.select(StepResult)
-                            .where(StepResult.case_result_id == row.id)
-                            .order_by(StepResult.step_no)
-                        ).all()
-                    ],
-                }
-                for row in rows
-            ]
-        }
-    )
+    task = resource(Task, row_id)
+    recover_stale()
+    return response(task_report(task))
+
+
+@api.post("/elements/<int:row_id>/validate")
+@protected()
+def validate_locator(row_id):
+    resource(Element, row_id)
+    data = body(c.LocatorCheckInput)
+    key = request.headers.get("Idempotency-Key")
+    try:
+        task = create_locator_check(g.user.id, row_id, data, key)
+    except IntegrityError:
+        db.session.rollback()
+        task = db.session.scalar(
+            db.select(Task).where(
+                Task.created_by == g.user.id,
+                Task.operation == "CREATE_LOCATOR_CHECK",
+                Task.idempotency_key == key,
+            )
+        )
+        if not task or task.request_hash != canonical_hash({"element_id": row_id, **data}):
+            raise AppError("IDEMPOTENCY_CONFLICT", "同一幂等键的请求体不同", 409) from None
+    return response(public(task), 202)
 
 
 @api.get("/tasks/<int:row_id>/logs")

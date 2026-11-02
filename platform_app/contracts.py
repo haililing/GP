@@ -96,6 +96,11 @@ class TaskInput(Strict):
     case_ids: list[int] = Field(min_length=1, max_length=100)
 
 
+class LocatorCheckInput(Strict):
+    preparation_case_id: int | None = Field(default=None, gt=0)
+    timeout_ms: int = Field(default=120000, ge=1000, le=120000)
+
+
 class SecretInput(Strict):
     name: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z][A-Za-z0-9_.-]*$")
     value: str = Field(min_length=1, max_length=4096)

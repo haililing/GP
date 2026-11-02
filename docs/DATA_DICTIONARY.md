@@ -1,6 +1,6 @@
 # 数据字段字典与 ER
 
-由 SQLAlchemy 元数据生成，与 Alembic 迁移 head 376aead8d174 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。
+由 SQLAlchemy 元数据生成，与 Alembic 迁移 head e20261102_probe 一致。MySQL InnoDB/utf8mb4；DATETIME(6) 保存 UTC 微秒时间；外键不级联删除历史。JSON 字段结构由 API 和关键字 Schema 约束。
 
 ```mermaid
 erDiagram
@@ -254,6 +254,7 @@ erDiagram
 | case_ids | JSON | 否 | — | — |
 | run_id | VARCHAR(12) | 是 | UNIQUE | — |
 | snapshot | JSON | 是 | — | — |
+| probe_result | JSON | 是 | — | — |
 | worker_id | VARCHAR(36) | 是 | — | — |
 | last_heartbeat | DATETIME(6) | 是 | — | — |
 | submitted_at | DATETIME(6) | 是 | — | — |

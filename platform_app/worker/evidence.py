@@ -10,7 +10,7 @@ def capture(page, task, step_result, case_snapshot):
     if page is None or page.is_closed() or not page.context.browser.is_connected():
         return "UNAVAILABLE", "没有可用页面或浏览器已关闭", None
     root = Path(current_app.config["STORAGE_ROOT"])
-    relative = f"screenshots/{task.id}/{step_result.id}.png"
+    relative = f"screenshots/{task.id}/{step_result.id if step_result else 'probe'}.png"
     target = root / relative
     target.parent.mkdir(parents=True, exist_ok=True)
     masks = [page.locator('input[type="password"]')]
@@ -46,7 +46,7 @@ def capture(page, task, step_result, case_snapshot):
         artifact = Artifact(
             project_id=task.project_id,
             task_id=task.id,
-            step_result_id=step_result.id,
+            step_result_id=step_result.id if step_result else None,
             relative_path=relative,
             size_bytes=target.stat().st_size,
         )

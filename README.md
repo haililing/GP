@@ -1,82 +1,95 @@
-# 基于 Python 的 Web 应用自动化测试平台
+# GP-WebAutoTest · 自动化测试平台 + 被测系统 A
 
-当前交付为 **阶段 A–F：MVP-1、MVP-2、全部 P1 与最终工程交付资料**。2026-11-02 已完成代理自动化及真实环境自测、隔离备份恢复演练；负责人最终验收和论文提交仍由负责人完成。P2、OUT 未开展。
+毕业设计工程：一个**自动化测试平台**，以及它要测的**一套真实业务系统**，同一台 Windows 本机跑。
+B 系统已于 2026-12-06 整体退役，现在只有 A + 测试平台两个仓库角色。
 
-功能与执行行为以两份 v2.3 基线为准：[范围基线](docs/baseline/01_项目范围与验收基线.md)、[技术契约](docs/baseline/02_技术架构与执行契约.md)。交付入口：[测试报告](docs/TEST_REPORT.md)、[需求追踪](docs/TRACEABILITY.md)、[操作维护](docs/OPERATIONS.md)、[论文对应说明](docs/THESIS_MAPPING.md)、[实施规则](AGENTS.md)。
-
-## 已交付与已验证
-
-Vue 3 + TypeScript、Flask/MySQL、独立串行 Playwright Python Worker、本地证据存储。已具备两角色认证和后端权限、项目及测试资产管理、六关键字、状态检查、白名单运行变量、不可变快照、持久队列、独立心跳和失联恢复、定位诊断、统计和冻结报告追溯。
-
-阶段 F 增加用户新增/编辑/启停/重置、完整关键字帮助、管理员跨项目监控/取消/系统日志、项目历史组合筛选、用例独立复制、准备模板复制展开、当前步骤与完成进度，并验证定位和存储适配隔离。取消保留已完成结果和原因，停止后续操作、采集可用现场并关闭资源；已发生的业务动作不会回滚。
-
-全量检查为 **83 项后端/Worker、9 项前端测试通过**，零失败、零跳过；39 条 OpenAPI 路径校验、静态/类型检查、构建、依赖审计通过。真实 RuoYi 六类业务三次回归 #47/#48/#49 各 36 步 PASS 并精确清理；实际 P1 验证 12 项、Dev/Demo 新界面各 13 项通过。隔离恢复 22 张表和 331 个 storage 文件校验一致，4 个凭据及恢复后的登录/报告/截图读取通过。详见[证据摘要](docs/evidence/p1-summary.json)。
-
-## 本机安装与启动
-
-实际验证：Windows 11、Python 3.12.15、Node 24.22.1 LTS / npm 11.20.0、MySQL 8.0.46、Playwright 1.64.1 / Chromium 156.0.8078.4。依赖版本由 `requirements.lock`、`frontend/package-lock.json` 锁定；完整盘点见[环境记录](docs/ENVIRONMENT.md)。
-
-在项目根目录的 PowerShell 中执行：
-
-```powershell
-pwsh -NoProfile -File scripts/Check-Environment.ps1
-pwsh -NoProfile -File scripts/Install.ps1
-pwsh -NoProfile -File scripts/Start.ps1 -Mode Demo
-pwsh -NoProfile -File scripts/Health.ps1
+```text
+D:\GP-WebAutoTest   测试平台：项目/页面/元素/用例 → 单 Worker 用 Chromium 执行 → 报告与证据
+D:\RuoYi-Vue        被测系统后端：Spring Boot + MyBatis + MySQL + Redis（ruoyi-asset）
+D:\RuoYi-Vue3       被测系统前端：Vue3 + Element Plus（src/views/asset、maintenance）
 ```
 
-演示地址 `http://127.0.0.1:5100`。初始化账号在受保护的 `.local/credentials.json`，没有公开默认密码。开发使用 `Start.ps1 -Mode Dev`，前端 `http://127.0.0.1:5180`，Vite 代理 API。仅绑定本机，重复启动拒绝，切换模式前先 Stop。
+被测产品：A = 高校实验室设备资产与维修管理平台。
 
-安装保留现有 `.local/config.json`。首次无配置的 bootstrap 仅适用于这台已授权电脑：从实际核实的 `D:/RuoYi-Vue/.../application-druid.yml` 读取本机连接，创建独立平台/测试库和专用数据库用户。移机须先核实部署和建库授权；已有数据库却缺配置时停止，不能删库重试。
+## 技术栈
 
-配置可由 `GP_CONFIG` 指定私密文件，或以 `GP_DATABASE_URL`、`GP_JWT_SECRET`、`GP_ENCRYPTION_KEY`、`GP_STORAGE_ROOT` 注入。测试使用独立 `test_database_url`。启动/停止遵守配置中的 storage；秘密、备份、登录态及 `.local` 不进入 Git。不要在截图或对外材料中展示秘密配置。
+| 层 | 平台 | 被测系统 |
+|---|---|---|
+| 前端 | Vue 3 + TS + Vite + Element Plus | Vue 3 + Element Plus（RuoYi-Vue3） |
+| 后端 | Flask + SQLAlchemy + Alembic | Spring Boot + MyBatis（RuoYi 3.9.2） |
+| 数据库 | MySQL 8 `gp_webautotest` / `_test` | MySQL 8 `ry_asset_*` |
+| 执行 | Playwright Python + Chromium，单 Worker 串行 | — |
 
-## 使用流程
+## 现状（2026-12-10）
 
-1. 登录后创建项目，保存默认环境和明确的来源白名单，以安全引用配置被测凭据。
-2. 管理页面、元素、状态、用例及有序步骤。六关键字帮助解释参数、适用控件、成功条件和异常；保存时后端校验全部引用。
-3. 需要复用时复制用例，或从普通步骤建立准备模板后插入目标用例。模板展开为独立步骤，修改源不改变目标；变量按目标 CASE_RUN_ID 取值，不继承其他用例会话。
-4. 选择同项目用例并提交任务，由独立 Worker 串行执行。历史列表可按任务/用例/生命周期/用例结果/时间/异常筛选，显示当前步骤及完成数。
-5. 在报告中依次选择用例、步骤，查看冻结定义、断言/状态实测、关联日志及鉴权截图。task/case/step 地址可重载，未登录时先登录再恢复。
-6. 在元素列表提交定位诊断，必要时选择已授权的准备用例。准备失败不观察目标；无准备跳到登录页提示 PREPARATION_REQUIRED；唯一可见仅说明定位观察成功。
-7. 管理员在用户管理维护平台账号，在全局监控查询所有项目并填写原因取消任务，在系统日志按来源/事件/任务/请求/操作者/时间追踪。测试人员无这些管理 API 权限。
+- **A**：P0–P13 业务改造完成，2026-12-10 真人式验收通过。D1–D17 全部修复并复测；
+  逐行覆盖见 [docs/sut-a-redesign/acceptance-coverage.md](docs/sut-a-redesign/acceptance-coverage.md)。
+- **验收回归**：常规 pytest **185 passed**，环境绑定 pytest **3 passed**，两个独立进程先常规后绑定串行；三环境均 FREE。
+- **平台**：3 个主舞台（用例 / 执行 / 环境与凭据）+ 资源抽屉 + 板块进度条 + 提交前预检；
+  20 个关键字、元素扫描与拾取、状态枚举探测、按谓词清理、六维质量、缺陷闭环、Word 报告、三级权限、
+  环境池自愈、证据保留。质量看板 / 缺陷 / 视觉基线默认隐藏（`?advanced=1` 出现）。
+- **环境池**：`env_a` / `env_b` / `env_variant` 三台，全部是 A 的库
+  （`ry_asset_env_a` / `ry_asset_env_b` / `ry_asset_variant`）。
 
-COMPLETED 表示处理完成，业务结论另看 PASS/FAIL。运行取消先显示“取消中”，有界浏览器调用结束后收尾；失联仍记 INTERRUPTED，不冒报取消成功。
+详细口径、验证命令与坑表见 [HANDOVER.md](HANDOVER.md)。
 
-## 自动检查与真实复验
+## 启动与验证
+
+根目录四个 `.bat`（双击即可）：
+
+| 双击 | 起什么 | 打开 |
+|---|---|---|
+| `0-启动全部.bat` | A 后端 18092 → A 前端 18090 → 平台（API + Worker + 看护） | http://127.0.0.1:18090 |
+| `1-启动测试平台.bat` | 平台三件套 | http://127.0.0.1:5100 |
+| `2-启动被测平台A.bat` | A 后端 → A 前端 | http://127.0.0.1:18090 |
+| `9-停止全部.bat` | 平台 + 三套 A + 三个前端（保留 MySQL / Redis） | — |
+
+四个 `.bat` 都是幂等的：已在监听就跳过，重复双击不会起第二套。
 
 ```powershell
-pwsh -NoProfile -File scripts/Verify.ps1
-.venv\Scripts\python.exe -m scripts.verify_p1
-.venv\Scripts\python.exe -m platform_app.worker --verify-ui-p1
-.venv\Scripts\python.exe -m platform_app.worker --verify-ui-mvp2
+pwsh -NoProfile -File scripts\dev\start_stack.ps1   # 补起 env_b / env_variant（3 后端 + 3 前端 + 平台）
+pwsh -NoProfile -File scripts\dev\check_stack.ps1   # 逐端口 + 中文编码体检
+pwsh -NoProfile -File scripts\dev\stop_stack.ps1    # 只停应用，保留 MySQL/Redis
+pwsh -NoProfile -File scripts\dev\port_status.ps1   # 只看端口是监听还是已停
+
+pwsh -NoProfile -File scripts\Verify.ps1            # 平台交付门禁
+.venv\Scripts\python.exe scripts\dev\audit_capabilities.py   # 14 项能力盘点（需平台 + SUT-A）
+
+# A 验收（两拨必须分进程、先常规后绑定；详见 HANDOVER §1）
+.venv\Scripts\python.exe -m pytest scripts/verify/sut_a_redesign -q --ignore=scripts/verify/sut_a_redesign/test_p12_env_binding.py
+.venv\Scripts\python.exe -m pytest scripts/verify/sut_a_redesign/test_p12_env_binding.py
 ```
 
-Verify 包含权威契约、Ruff、真实 MySQL/Chromium 测试、前端 lint/test/build、npm audit、交付候选文本秘密扫描。真实验收需要既有 RuoYi、专用账号与独立 Worker 健康；所有浏览器执行由 Worker 承担。
+平台入口：`http://127.0.0.1:5100`；SUT-A `http://127.0.0.1:18090`（env_a）。端口表见 [docs/start-guide.md](docs/start-guide.md)。
 
-已有业务配置可重复执行 `.venv\Scripts\python.exe -m scripts.verify_mvp2 --runs 3`；`verify_p1`自动使用独立P1配置和证据文件执行三次业务回归，保留MVP-2证据；具体见[操作文档](docs/OPERATIONS.md)。只授权通过本机通知公告页面操作本次 `AI_AUTO_TEST_${CASE_RUN_ID}` 专用记录；不修改已有公告、被测账号、权限或数据库。失败先保存证据，再精确查询和清理；清理失败使验收失败，不扩大删除范围。
+写链路探针会改数据：A 跑完 `bootstrap_env.py --all snapshot_v1` 重建并恢复。
 
-## 停止、备份与恢复
+## 目录
 
-```powershell
-pwsh -NoProfile -File scripts/Stop.ps1
-pwsh -NoProfile -File scripts/Backup.ps1 -Destination D:\GP-WebAutoTest\.local\backups\新的备份目录
-.venv\Scripts\python.exe -m scripts.recovery validate --source D:\GP-WebAutoTest\.local\backups\新的备份目录
-pwsh -NoProfile -File scripts/Start.ps1 -Mode Demo
+```text
+platform_app/        平台后端：api / models / security / capabilities / validation / task_service /
+                     worker(engine,runtime,adapters,evidence,inspectors) / supervisor / retention / versioning
+frontend/            平台前端：workspace / results / history / step editor / users / monitor / logs
+migrations/          平台数据库迁移（Alembic）
+scripts/             启停(dev) / 环境快照(env) / 种子(seed) / 验收(verify) / 体检探针(audit) / A 运维(a)
+tests/               后端与 Worker 测试（真实 MySQL + Chromium）
+docs/                设计文档与契约（索引见 docs/README.md）
+storage/             截图、日志、Worker/看护锁
+.local/              凭据、配置、快照数据源（Git 忽略，别挪 snapshots/）
 ```
 
-Stop 仅核实并管理本项目进程，通知 Worker 清理浏览器。备份要求 API/Worker 已停止，使用进程锁、mysqldump、前后表哈希和文件哈希；目录含数据库、storage、解密密钥、私密配置及初始化凭据，ACL 限本机用户和 SYSTEM，必须整体妥善保管。
+## 凭据与限制
 
-本次获明确批准，创建 `gp_webautotest_restore_20261102_f`，仅给现有 `gp_webauto@localhost` 增加该库权限，导入 `.local/backups/phase-f-final` 至 `.local/recovery-f/storage`，22 表/331 文件及应用读取验证通过；未启动恢复 Worker，恢复现场保留。恢复命令与条件见[操作维护](docs/OPERATIONS.md)。Restore 拒绝平台库、原测试库、非空库及已存在目标目录，不清空失败现场。再次演练必须获得新的独立目标授权，不能复用非空目标。
+- 平台密钥 `.local/credentials.json`、`.local/config.json`；被测账号 `.local/ruoyi-domain-runtime/credentials.json`。
+  **不进 Git，也不打印**。
+- 平台库、平台测试库、被测库三者分离，互不写入。
+- 单机、单 Worker 串行、Chromium；不做多浏览器 / 并发 / 分布式；只绑 127.0.0.1。
 
-异常退出后，确认旧 Worker 停止并释放锁再 Start。超过 60 秒心跳失联且查询/Worker 检测后转 INTERRUPTED，保留取消原因，不自动重跑；先检查业务残留再新建任务。
+## 文档
 
-启动自动迁移，当前 head `f20261102_p1`。需要手动升级时执行 `.venv\Scripts\python.exe -m flask --app run db upgrade`。F 回退会删除模板/审计字段，E 回退会删除诊断结论；保留降级脚本，但未执行破坏性回退。需先停机备份并明确批准具体数据损失，不能以清库解决普通故障。
-
-既有本机验证码原值在 `.local/ruoyi-captcha-original.json`；按原授权执行 `.venv\Scripts\python.exe -m scripts.configure_ruoyi --restore` 可恢复。此操作不重置账号或权限。
-
-## 限制与交付边界
-
-单机、单 Worker 串行、Chromium、本地文件系统和两角色/项目所有者模型。全项目 pytest 行覆盖率约 69.42%，独立 UI 不计入此数；未验证共享 MySQL 实际停服、跨机器恢复或局域网/公网部署。生产主 JS 约 842.70 kB，仍有 Vite 体积提示，构建和本机界面已通过。取消不能撤销已提交业务动作。
-
-P2 多浏览器/并发/数据集/备用定位/高级授权/独立报告导出以及 OUT 能力未纳入。工程交付完成及自测通过，不替代负责人最终验收和毕业设计论文提交。
+| 文件 | 作用 |
+|---|---|
+| [HANDOVER.md](HANDOVER.md) | **唯一入口**：现状、怎么验、会白干一天的坑 |
+| [DECISIONS.md](DECISIONS.md) | 仍然生效的技术决策（会推翻既有做法的那种） |
+| [CHANGELOG.md](CHANGELOG.md) | 2026-12-09 起的变更；更早条目见 `git log` 与 `.local/archive/` |
+| [docs/README.md](docs/README.md) | 设计文档索引 |

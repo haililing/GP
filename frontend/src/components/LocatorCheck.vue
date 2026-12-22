@@ -1,9 +1,13 @@
 <script setup lang="ts">
+// LocatorCheck.vue　元素定位诊断入口。
+// 用户指定准备流程后提交检查任务，观察目标能否被唯一找到。
+
 import { ref, watch } from "vue";
 import { ElMessage } from "element-plus";
 import { api, errorMessage } from "../api";
 const props = defineProps<{ element: any; cases: any[] }>();
 const emit = defineEmits<{ submitted: [taskId: number] }>();
+// 某些元素只有登录或打开弹窗后才会出现，需要先准备正确的页面状态。
 const preparation = ref<number | null>(null),
   timeout = ref(120000),
   busy = ref(false);
@@ -14,6 +18,8 @@ watch(
     key = "";
   },
 );
+// 界面元素 · 提交定位诊断
+// 提交后由后台执行诊断，页面拿到的是任务身份，后续结果到任务详情中查看。
 async function submit() {
   busy.value = true;
   if (!key) key = crypto.randomUUID();
@@ -70,7 +76,7 @@ async function submit() {
         :step="1000"
     /></el-form-item>
     <p class="muted">
-      通过串行 Worker 执行准备流程，然后仅观察目标匹配数量与可见性。
+      由 Worker 按顺序执行准备步骤，然后仅观察目标匹配数量与可见性。
     </p>
     <el-button
       type="primary"

@@ -5,6 +5,11 @@ line-length = 110
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
 
+[tool.ruff.lint.per-file-ignores]
+# pytest 的 fixture 从别的测试模块导入后，测试函数参数同名是正常写法（参数遮蔽导入的 fixture 函数），
+# 不是「重复定义」。只对这一类文件放行 F811。
+"scripts/verify/sut_a_redesign/test_loan_reservation_rules.py" = ["F811"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

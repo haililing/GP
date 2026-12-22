@@ -89,3 +89,44 @@ test("history filters reach API, running progress and cancel reason are shown, p
   prompt.mockRestore();
   vi.useRealTimers();
 });
+
+test("monitor presets filter server-side and open the canonical detail route with project context", async () => {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: "/monitor", component: { template: "<div/>" } },
+      { name: "task-detail", path: "/tasks/:taskId", component: { template: "<div/>" } },
+    ],
+  });
+  await router.push("/monitor");
+  mocks.all.mockResolvedValue([]);
+  mocks.api.mockResolvedValue({
+    items: [{
+      id: 42,
+      project_id: 17,
+      status: "QUEUED",
+      created_at: "2026-11-02T00:00:00Z",
+      progress: { cases_completed: 0, cases_total: 1, steps_completed: 0, steps_total: 4 },
+    }],
+    total: 1,
+  });
+  const wrapper = mount(TaskHistory, {
+    props: { source: "monitor", preset: "active" },
+    global: { plugins: [router, ElementPlus] },
+  });
+  await flushPromises();
+  expect(mocks.api).toHaveBeenLastCalledWith("get", "/tasks?page=1&active=true");
+
+  await wrapper.setProps({ preset: "attention" });
+  await flushPromises();
+  expect(mocks.api).toHaveBeenLastCalledWith("get", "/tasks?page=1&exceptional=true");
+
+  await wrapper.setProps({ preset: "all" });
+  await flushPromises();
+  expect(mocks.api).toHaveBeenLastCalledWith("get", "/tasks?page=1");
+
+  await wrapper.findAll("button").find((button) => button.text() === "任务详情")?.trigger("click");
+  await flushPromises();
+  expect(router.currentRoute.value.fullPath).toBe("/tasks/42?from=monitor&project=17");
+  wrapper.unmount();
+});

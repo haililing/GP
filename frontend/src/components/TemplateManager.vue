@@ -1,14 +1,20 @@
 <script setup lang="ts">
+// TemplateManager.vue　步骤模板管理。
+// 将常用的操作组合保留为模板，方便其他用例重复使用。
+
 import { onMounted, ref, watch } from "vue";
 import { ElMessage } from "element-plus";
 import { all, api, errorMessage } from "../api";
 import StepEditor from "./StepEditor.vue";
+import { manageResource } from "../lifecycle";
 const props = defineProps<{
   projectId: number;
   cases: any[];
   elements: any[];
   states: any[];
   secrets: any[];
+  readonly?: boolean;
+  canManage?: boolean;
 }>();
 const rows = ref<any[]>([]),
   editing = ref<any>(null),
@@ -31,6 +37,8 @@ watch(
     load();
   },
 );
+// 测试用例 · 从用例创建步骤模板
+// 读取源用例的步骤作为模板内容，应用时再合并到目标用例的步骤列表。
 async function create() {
   try {
     if (!source.value) throw new Error("请选择已经保存步骤的来源用例");
@@ -41,6 +49,8 @@ async function create() {
         [
           "step_no",
           "keyword_code",
+          "session",
+          "section",
           "element_id",
           "params",
           "precondition_state_id",
@@ -64,6 +74,7 @@ async function create() {
     ElMessage.error(errorMessage(e));
   }
 }
+// 编辑模板名称等资料和编排模板步骤分开处理。
 async function saveMeta() {
   try {
     await api("patch", `/step-templates/${meta.value.id}`, {
@@ -79,6 +90,7 @@ async function saveMeta() {
     ElMessage.error(errorMessage(e));
   }
 }
+// 停用影响后续选择，已复制到其他用例的步骤属于相应的用例。
 async function disable(row: any) {
   try {
     await api("delete", `/step-templates/${row.id}`);
@@ -86,6 +98,9 @@ async function disable(row: any) {
   } catch (e) {
     ElMessage.error(errorMessage(e));
   }
+}
+async function purge(row: any) {
+  if (await manageResource(props.projectId, "template", row, "purge")) await load();
 }
 </script>
 <template>
@@ -101,6 +116,7 @@ async function disable(row: any) {
       >
     </div>
     <StepEditor
+      :readonly="readonly"
       :template="editing"
       :project-id="projectId"
       :elements="elements"
@@ -116,6 +132,7 @@ async function disable(row: any) {
         </p>
       </div>
       <el-button
+        v-if="!readonly"
         @click="
           name = '';
           source = undefined;
@@ -135,15 +152,15 @@ async function disable(row: any) {
         ><template #default="{ row }">{{
           row.enabled ? "启用" : "停用"
         }}</template></el-table-column
-      ><el-table-column label="操作" width="260"
+        ><el-table-column label="操作" width="340"
         ><template #default="{ row }"
           ><el-button text type="primary" @click="editing = row"
-            >编排步骤</el-button
-          ><el-button text @click="meta = JSON.parse(JSON.stringify(row))"
+            >{{ readonly ? "查看步骤" : "编排步骤" }}</el-button
+          ><el-button v-if="!readonly" text @click="meta = JSON.parse(JSON.stringify(row))"
             >编辑</el-button
-          ><el-button text type="danger" @click="disable(row)"
+          ><el-button v-if="!readonly && row.enabled" text type="danger" @click="disable(row)"
             >停用</el-button
-          ></template
+          ><el-button v-if="canManage" text type="danger" @click="purge(row)">永久删除</el-button></template
         ></el-table-column
       ></el-table
     >

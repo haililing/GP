@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// SystemLogs.vue　系统日志查询。
+// 按时间、来源和级别查找事件，再结合任务编号追溯具体执行过程。
+
 import { onMounted, ref } from "vue";
 import { ElMessage } from "element-plus";
 import { api, errorMessage } from "../api";
@@ -15,6 +18,7 @@ const filters = ref<Record<string, string>>({
   actor_id: "",
   request_id: "",
 });
+// 自动化测试任务监控与系统日志管理共用 task_id 追踪一次执行。排查单次接口调用时用 request_id 缩小范围。
 async function load() {
   busy.value = true;
   try {

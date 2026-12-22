@@ -1,0 +1,714 @@
+{
+  "project_id": 17,
+  "project_name": "高校实验室资产与维修平台 · 全业务UI测试",
+  "phase": "PHASE1_CORE_DESIGN",
+  "task_submission": "NOT_PERFORMED",
+  "ruoyi_database_write": "NOT_PERFORMED",
+  "service_start": "NOT_PERFORMED",
+  "pages": [
+    {
+      "name": "设备验收",
+      "path": "/asset/acceptance",
+      "state_code": "PHASE1_DEVICE_ACCEPTANCE_READY",
+      "root_hook": "phase1-device-acceptance-page",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "领取交接",
+      "path": "/asset/loan/handover",
+      "state_code": "PHASE1_HANDOVER_READY",
+      "root_hook": "phase1-handover-page",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "归还验收",
+      "path": "/asset/loan/return-inspection",
+      "state_code": "PHASE1_RETURN_INSPECTION_READY",
+      "root_hook": "phase1-return-inspection-page",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "异常归还",
+      "path": "/asset/loan/return-exception",
+      "state_code": "PHASE1_RETURN_EXCEPTION_READY",
+      "root_hook": "phase1-return-exception-page",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "维修工单",
+      "path": "/maintenance/order",
+      "state_code": "PHASE1_MAINTENANCE_READY",
+      "root_hook": "maintenance-page",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    }
+  ],
+  "elements": [
+    {
+      "page": "设备验收",
+      "name": "设备验收页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-device-acceptance-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收单号筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-code-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收查询",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "精确验收行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-table\"] tbody tr:only-child ",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-table\"] tbody tr:only-child [data-testid=\"phase1-acceptance-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-table\"] tbody tr:only-child [data-testid=\"phase1-acceptance-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "打开验收详情",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-table\"] tbody tr:only-child [data-testid=\"phase1-acceptance-open\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收详情",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-detail\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收设备编号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-device-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收结论",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收问题说明",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-issue\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "通过验收",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-pass\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "设备验收",
+      "name": "验收不通过",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-acceptance-fail\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "领取交接页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "借用单号筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-loan-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "领取交接查询",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "待领取列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "精确领取行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-table\"] tbody tr:only-child ",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "领取借用单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-table\"] tbody tr:only-child [data-testid=\"phase1-handover-loan-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "领取状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-table\"] tbody tr:only-child [data-testid=\"phase1-handover-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "设备编号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-table\"] tbody tr:only-child [data-testid=\"phase1-handover-asset-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "打开领取表单",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-table\"] tbody tr:only-child [data-testid=\"phase1-handover-open\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "领取人",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-recipient\"]",
+      "control_type": "element_select",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "附件交接说明",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-accessory\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "交付时状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-condition\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "提交领取交接",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-submit\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "领取交接",
+      "name": "领取交接结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-handover-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还验收页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还借用单筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-loan-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还验收查询",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还待验收列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "精确归还行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-table\"] tbody tr:only-child ",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-table\"] tbody tr:only-child [data-testid=\"phase1-return-inspection-loan-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-table\"] tbody tr:only-child [data-testid=\"phase1-return-inspection-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "登记归还",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-table\"] tbody tr:only-child [data-testid=\"phase1-return-register\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "实际收到时间",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-returned-at\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "附件验收结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-accessory-status\"]",
+      "control_type": "element_select",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还外观功能检查",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-condition\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "通过归还验收",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-pass\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "标记归还异常",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-issue\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "归还验收",
+      "name": "归还验收结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-inspection-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "异常归还页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "异常归还查询",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "异常归还列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "精确异常归还行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-table\"] tbody tr:only-child ",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "异常归还状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-table\"] tbody tr:only-child [data-testid=\"phase1-return-exception-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "异常说明",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-table\"] tbody tr:only-child [data-testid=\"phase1-return-exception-description\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "关联维修工单",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-table\"] tbody tr:only-child [data-testid=\"phase1-return-exception-maintenance\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "维修工单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-order-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "异常归还",
+      "name": "维修关联结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-return-exception-follow-up\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修闭环页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修资产编号筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-filter-asset-code\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修闭环查询",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修闭环列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "精确维修工单行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"] tbody tr:only-child ",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修工单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"] tbody tr:only-child [data-testid=\"maintenance-order-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"] tbody tr:only-child [data-testid=\"maintenance-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "开始处理",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"] tbody tr:only-child [data-testid=\"maintenance-start\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "提交维修验收",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"] tbody tr:only-child [data-testid=\"maintenance-submit-acceptance\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "退回复修",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"] tbody tr:only-child [data-testid=\"maintenance-return\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "完成维修",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-table\"] tbody tr:only-child [data-testid=\"maintenance-complete\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "处理结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-action-result\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "处理说明",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-action-remark\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修验收说明",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-action-acceptance-remark\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修费用",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-action-cost\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修动作提交",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-action-submit\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修时间线",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-timeline\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "维修闭环结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"maintenance-detail-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "page": "维修工单",
+      "name": "设备恢复可用",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase1-maintenance-device-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    }
+  ],
+  "cases": [
+    {
+      "name": "第一阶段·设备验收页面与结论",
+      "description": "设备到货、验收详情、通过/不通过结论及问题字段目录。未验证：第一阶段新后端接口/页面尚未落地；本资产仅建立配置目录，不提交任务。",
+      "page": "设备验收",
+      "assertion_status": "PENDING",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "第一阶段·借用领取交接",
+      "description": "批准后的实际领取人、附件和交付状态目录；批准不等于领取。未验证：第一阶段新后端接口/页面尚未落地；本资产仅建立配置目录，不提交任务。",
+      "page": "领取交接",
+      "assertion_status": "APPROVED",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "第一阶段·归还登记与归还验收",
+      "description": "归还登记、附件/外观检查、通过或异常验收目录；不把登记直接当作归还完成。未验证：第一阶段新后端接口/页面尚未落地；本资产仅建立配置目录，不提交任务。",
+      "page": "归还验收",
+      "assertion_status": "RETURN_PENDING",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "第一阶段·异常归还与维修关联",
+      "description": "缺件/损坏异常、异常说明和维修工单关联目录。未验证：第一阶段新后端接口/页面尚未落地；本资产仅建立配置目录，不提交任务。",
+      "page": "异常归还",
+      "assertion_status": "RETURN_EXCEPTION",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    },
+    {
+      "name": "第一阶段·维修处理验收闭环",
+      "description": "维修处理、验收退回、再次验收、完成及设备恢复可用目录。未验证：第一阶段新后端接口/页面尚未落地；本资产仅建立配置目录，不提交任务。",
+      "page": "维修工单",
+      "assertion_status": "PENDING",
+      "verification": "NOT_VERIFIED_BACKEND_PENDING"
+    }
+  ]
+}

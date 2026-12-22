@@ -1,13 +1,23 @@
 <script setup lang="ts">
+// TaskHistory.vue　任务列表。
+// 管理员监控和项目执行页复用此组件，查询范围由页面传入的项目和筛选条件决定。
+
 import { onMounted, onUnmounted, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { ElMessage, ElMessageBox } from "element-plus";
+import { useRouter } from "vue-router";
+import { ElMessage } from "element-plus";
 import { api, all, errorMessage } from "../api";
 import { useSession } from "../session";
-import ResultsPanel from "./ResultsPanel.vue";
-const props = defineProps<{ projectId?: number }>();
-const route = useRoute(),
-  router = useRouter(),
+import { canCancelTask, requestTaskCancellation } from "../taskActions";
+const props = withDefaults(
+  defineProps<{
+    projectId?: number;
+    canExecute?: boolean;
+    source?: "monitor" | "workspace";
+    preset?: "active" | "attention" | "all";
+  }>(),
+  { source: "workspace", preset: "all" },
+);
+const router = useRouter(),
   session = useSession();
 const rows = ref<any[]>([]),
   projects = ref<any[]>([]),
@@ -16,34 +26,50 @@ const rows = ref<any[]>([]),
   page = ref(1);
 const project = ref<number | undefined>(props.projectId),
   dates = ref<string[]>([]),
-  busy = ref(false),
-  reportId = ref(0),
-  reportOpen = ref(false);
+  busy = ref(false);
+// 提交人、生命周期和用例结果分别筛选，完成的任务也可能含失败用例。
 const filters = ref<Record<string, string>>({
   task_id: "",
   case_id: "",
   status: "",
   result_status: "",
   exceptional: "",
+  mine: "",
 });
 let timer: ReturnType<typeof setTimeout> | undefined;
 let generation = 0,
   disposed = false;
+
+// 执行任务 · 筛选任务与定时刷新
+// 请求当前筛选范围的一页任务，进度来自已经写入的运行记录。
+// 任务历史默认按可见项目查询，mine 额外限定创建者。任务运行或取消期间需要持续刷新进度。
 async function load() {
+  if (disposed) return;
   if (timer) clearTimeout(timer);
   const current = ++generation;
   busy.value = true;
   try {
+    // URLSearchParams 将项目、提交人和状态编码到查询地址中。
+    // 未选择的条件留空，避免把空字符串当成筛选值。
     const params = new URLSearchParams({ page: String(page.value) });
     if (project.value) params.set("project_id", String(project.value));
     Object.entries(filters.value).forEach(([k, v]) => {
       if (v) params.set(k, v);
     });
+
+    // 任务监控用 active 查询等待中和运行中的任务，用 exceptional 筛选异常记录。全部历史可另按状态或时间过滤。
+    if (props.preset === "active") {
+      params.delete("status");
+      params.set("active", "true");
+    }
+    if (props.preset === "attention") params.set("exceptional", "true");
     if (dates.value?.length === 2) {
       params.set("created_from", new Date(dates.value[0]!).toISOString());
       params.set("created_to", new Date(dates.value[1]!).toISOString());
     }
     const data = await api("get", `/tasks?${params}`);
+
+    // 两轮加载可能先后颠倒。只有当前轮次能替换列表，避免新筛选条件下出现上一次的结果。
     if (current !== generation || disposed) return;
     rows.value = data.items;
     total.value = data.total;
@@ -52,19 +78,29 @@ async function load() {
   } finally {
     if (current === generation && !disposed) {
       busy.value = false;
+
+      // 一次加载收尾后才预约下一次刷新，避免固定频率的定时器在慢请求期间继续堆积。
       timer = setTimeout(load, 3000);
     }
   }
 }
-watch(project, async (value) => {
+
+// 换项目时先清除原项目的用例筛选，旧用例编号在新项目下没有意义。
+watch(project, async (value, _, onCleanup) => {
+  let stale = false;
+  onCleanup(() => {
+    stale = true;
+  });
   filters.value.case_id = "";
+  cases.value = [];
   page.value = 1;
   try {
-    cases.value = value ? await all(`/test-cases?project_id=${value}`) : [];
+    const loaded = value ? await all(`/test-cases?project_id=${value}`) : [];
+    if (!stale) cases.value = loaded;
   } catch (e) {
-    ElMessage.error(errorMessage(e));
+    if (!stale) ElMessage.error(errorMessage(e));
   }
-  await load();
+  if (!stale) await load();
 });
 watch(
   () => props.projectId,
@@ -72,58 +108,55 @@ watch(
     project.value = value;
   },
 );
+watch(
+  () => props.preset,
+  () => {
+    filters.value.status = "";
+    filters.value.exceptional = "";
+    page.value = 1;
+    load();
+  },
+);
 onMounted(async () => {
   try {
     if (!props.projectId) projects.value = await all("/projects");
-    if (project.value)
-      cases.value = await all(`/test-cases?project_id=${project.value}`);
+    if (project.value) cases.value = await all(`/test-cases?project_id=${project.value}`);
     await load();
-    const id = Number(route.query.task);
-    if (!props.projectId && Number.isSafeInteger(id) && id > 0) show(id);
   } catch (e) {
     ElMessage.error(errorMessage(e));
   }
 });
 onUnmounted(() => {
+  // 离开页面后标记列表已销毁。即使最后一次网络请求刚好返回，也不应该继续刷新。
   disposed = true;
   generation++;
   if (timer) clearTimeout(timer);
 });
-function show(id: number) {
-  reportId.value = id;
-  reportOpen.value = true;
-  router.replace({
-    query: { ...route.query, task: id, case: undefined, step: undefined },
+// 结果查看 · 从历史记录进入详情
+// 用任务编号定位本次运行，避免同一用例多次执行时打开其他批次的结果。
+function show(row: { id: number; project_id?: number }) {
+  const projectId = row.project_id ?? project.value;
+  return router.push({
+    name: "task-detail",
+    params: { taskId: row.id },
+    query: {
+      from: props.source,
+      project:
+        projectId && Number.isSafeInteger(projectId) && projectId > 0 ? projectId : undefined,
+    },
   });
 }
-watch(reportOpen, (open) => {
-  if (!open)
-    router.replace({
-      query: {
-        ...route.query,
-        task: undefined,
-        case: undefined,
-        step: undefined,
-      },
-    });
-});
+// 执行任务 · 取消任务并刷新状态
+// 取消有可能与任务自然结束同时发生，刷新后以服务端状态为准。
 async function cancel(row: any) {
-  try {
-    const result = await ElMessageBox.prompt(
-      `取消任务 #${row.id} 的原因。运行任务将在当前有界调用结束后停止后续动作；已发生的操作不会撤销。`,
-      "取消任务",
-      {
-        inputPlaceholder: "填写原因（最多500字）",
-        inputValidator: (value: string) =>
-          (!!value?.trim() && value.length <= 500) || "请填写1–500字原因",
-      },
-    );
-    await api("post", `/tasks/${row.id}/cancel`, { reason: result.value });
-    ElMessage.success("取消请求已保存");
-    await load();
-  } catch (e) {
-    if (e !== "cancel" && e !== "close") ElMessage.error(errorMessage(e));
-  }
+  if (!canCancel(row) || row.progress.cancel_pending) return;
+  if (await requestTaskCancellation(row.id)) await load();
+}
+function canCancel(row: any) {
+  return (
+    canCancelTask(row.status) &&
+    (session.user?.role === "admin" || (props.canExecute && row.created_by === session.user?.id))
+  );
 }
 const names: Record<string, string> = {
   CREATED: "待提交",
@@ -138,6 +171,15 @@ defineExpose({ load });
 </script>
 <template>
   <div class="filter-grid">
+    <el-select
+      v-if="session.user?.role === 'tester'"
+      v-model="filters.mine"
+      data-testid="task-submitter-filter"
+      clearable
+      placeholder="全部提交人"
+      @change="page = 1; load()"
+      ><el-option label="我提交的" value="true"
+    /></el-select>
     <el-select
       v-if="!projectId"
       v-model="project"
@@ -161,7 +203,11 @@ defineExpose({ load });
         :value="String(c.id)"
         :label="c.name"
     /></el-select>
-    <el-select v-model="filters.status" clearable placeholder="生命周期"
+    <el-select
+      v-if="preset !== 'active'"
+      v-model="filters.status"
+      clearable
+      placeholder="生命周期"
       ><el-option
         v-for="(label, value) in names"
         :key="value"
@@ -185,7 +231,11 @@ defineExpose({ load });
         :value="s"
         :label="s"
     /></el-select>
-    <el-select v-model="filters.exceptional" clearable placeholder="所有任务"
+    <el-select
+      v-if="preset !== 'attention'"
+      v-model="filters.exceptional"
+      clearable
+      placeholder="所有任务"
       ><el-option label="仅异常/失败/取消" value="true" /><el-option
         label="排除异常"
         value="false"
@@ -260,15 +310,12 @@ defineExpose({ load });
     >
     <el-table-column
       label="操作"
-      :width="session.user?.role === 'admin' ? 190 : 110"
+      :width="session.user?.role === 'admin' || canExecute ? 190 : 110"
       ><template #default="{ row }"
-        ><el-button text type="primary" @click="show(row.id)"
-          >查看结果</el-button
+        ><el-button text type="primary" @click="show(row)"
+          >任务详情</el-button
         ><el-button
-          v-if="
-            session.user?.role === 'admin' &&
-            ['CREATED', 'QUEUED', 'RUNNING'].includes(row.status)
-          "
+          v-if="canCancel(row)"
           text
           type="danger"
           :disabled="row.progress.cancel_pending"
@@ -285,11 +332,4 @@ defineExpose({ load });
     layout="prev,pager,next,total"
     @current-change="load"
   />
-  <el-dialog
-    v-model="reportOpen"
-    :title="`任务 #${reportId} 报告`"
-    width="94%"
-    destroy-on-close
-    ><ResultsPanel v-if="reportOpen" :task-id="reportId"
-  /></el-dialog>
 </template>

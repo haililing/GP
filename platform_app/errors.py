@@ -1,3 +1,6 @@
+# errors.py　平台统一错误类型和 HTTP 响应封装。
+# 前端可从统一结构读取错误原因。
+
 from flask import g, jsonify
 
 
@@ -10,6 +13,7 @@ class AppError(Exception):
 EMPTY = object()
 
 
+# 缺少数据与显式返回空值要分开处理，避免客户端误判请求结果。
 def response(data=EMPTY, status=200, code="OK", message="success"):
     return jsonify(
         code=code,

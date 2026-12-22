@@ -1,5 +1,8 @@
 param([ValidateSet('Demo','Dev')][string]$Mode = 'Demo')
 $ErrorActionPreference = 'Stop'
+# 让下游 python（flask db upgrade / seed）也按 UTF-8 输出，否则它在 cp936 下吐字节、
+# 而 PowerShell 按 UTF-8 解码，中文全变问号。
+$env:PYTHONIOENCODING = 'utf-8'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $pythonPath = Join-Path $projectRoot '.venv\Scripts\python.exe'
 $recordPath = Join-Path $projectRoot '.local\processes.json'
@@ -7,8 +10,17 @@ if (!(Test-Path -LiteralPath $pythonPath)) { throw '请先运行 scripts/Install
 if (Test-Path -LiteralPath $recordPath) {
     $previous = Get-Content -Raw -LiteralPath $recordPath | ConvertFrom-Json
     foreach ($item in $previous) {
+        if (-not $item.pid) { continue }
         $process = Get-Process -Id $item.pid -ErrorAction SilentlyContinue
-        if ($process -and $process.StartTime.ToUniversalTime().Ticks -eq ([datetime]$item.started).ToUniversalTime().Ticks) {
+        if (-not $process) { continue }
+        # 重启之后 .local/processes.json 里还是上一轮的 pid：要么进程早没了，要么这个 pid
+        # 被别的进程复用。而 Get-Process 对部分进程读不到 StartTime（属性为 null），
+        # 直接 .ToUniversalTime() 就是"对 Null 调用方法"—— 启动脚本会在第一行业务之前崩掉。
+        # 读不到 StartTime 就当作"不是同一个进程"，继续启动。
+        $runningSince = $null
+        try { $runningSince = $process.StartTime.ToUniversalTime().Ticks } catch { $runningSince = $null }
+        if ($null -eq $runningSince) { continue }
+        if ($runningSince -eq ([datetime]$item.started).ToUniversalTime().Ticks) {
             throw '项目服务仍在运行，请先运行 scripts/Stop.ps1；不会重复启动。'
         }
     }
@@ -29,10 +41,14 @@ try {
     & $pythonPath -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",5100)); s.close()'
     if ($LASTEXITCODE -ne 0) { throw '5100 端口已占用，未启动服务' }
     $launched = @()
-    $services = @(@{name='api';entry='run.py'},@{name='worker';entry='worker.py'})
+    # 顺序：api → worker → supervisor。看护最后起，第一轮就能看到活心跳，不会把启动中的 Worker 判成死了。
+    $services = @(
+        @{name='api'; args=@('-u', ('"' + (Join-Path $projectRoot 'run.py') + '"'))},
+        @{name='worker'; args=@('-u', ('"' + (Join-Path $projectRoot 'worker.py') + '"'))},
+        @{name='supervisor'; args=@('-u', '-m', 'platform_app.supervisor')}
+    )
     foreach ($service in $services) {
-        $entry = Join-Path $projectRoot $service.entry
-        $process = Start-Process -FilePath $pythonPath -ArgumentList @('-u', ('"' + $entry + '"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $storageRoot "logs\$($service.name)-stdout.log") -RedirectStandardError (Join-Path $storageRoot "logs\$($service.name)-stderr.log") -PassThru
+        $process = Start-Process -FilePath $pythonPath -ArgumentList $service.args -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $storageRoot "logs\$($service.name)-stdout.log") -RedirectStandardError (Join-Path $storageRoot "logs\$($service.name)-stderr.log") -PassThru
         $launched += @{name=$service.name;pid=$process.Id;started=$process.StartTime.ToUniversalTime().ToString('o');storage=$storageRoot}
         $launched | ConvertTo-Json -AsArray | Set-Content -LiteralPath $recordPath -Encoding utf8
     }

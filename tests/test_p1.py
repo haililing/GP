@@ -187,9 +187,12 @@ def test_template_cross_project_and_overflow_atomic(assets):
 
 
 def test_waiting_cancel_permissions_and_stale_request(client, auth, assets, app):
+    """取消任务的权限已改为项目内判定：owner/admin 任意，editor 仅自己提交的。
+
+    这里只保留取消的状态机部分；分级的断言在 tests/test_permissions.py。
+    """
     task = queued(assets)
     path = f"/api/v1/tasks/{task['id']}/cancel"
-    assert client.post(path, json={"reason": "test"}, headers=assets["headers"]).status_code == 403
     admin = auth("admin")
     assert client.post(path, json={"reason": "  "}, headers=admin).status_code == 400
     res = client.post(path, json={"reason": "cancel dedicated task"}, headers=admin)
@@ -336,10 +339,13 @@ def test_history_filters_and_system_log_permissions(assets, client, auth, app):
         f"/tasks?project_id={pid}&task_id={task['id']}&case_id={cid}&status=QUEUED&result_status=PENDING&created_from=2020-01-01T00:00:00Z&created_to=2099-01-01T00:00:00Z",
     )
     assert own["total"] == 1
+    assert call("GET", f"/tasks?task_id={task['id']}&active=true")["total"] == 1
+    assert call("GET", f"/tasks?task_id={task['id']}&active=false")["total"] == 0
     for query in [
         "status=unknown",
         "task_id=abc",
         "exceptional=1",
+        "active=1",
         "created_from=2026-11-02",
         "created_from=2099-01-01T00:00:00Z&created_to=2020-01-01T00:00:00Z",
     ]:
@@ -401,7 +407,7 @@ def test_queued_cancellation_and_atomic_claim_compete(app, assets, client, auth)
 
 def test_keyword_help_matches_schema(assets):
     rows = assets["call"]("GET", "/keywords")["items"]
-    assert len(rows) == 6
+    assert {row["code"] for row in rows} == set(KEYWORD_SCHEMAS)
     for row in rows:
         assert row["help"]["parameters"] and row["help"]["success"] and row["help"]["errors"]
         for example in row["help"]["examples"]:
@@ -452,3 +458,5 @@ def test_password_reset_cannot_resurrect_session_from_concurrent_old_password_lo
     assert signed_in.status_code == reset_status == 200
     old_headers = {"Authorization": "Bearer " + signed_in.json["data"]["access_token"]}
     assert client.get("/api/v1/auth/me", headers=old_headers).status_code == 401
+
+

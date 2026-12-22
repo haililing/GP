@@ -1,4 +1,5 @@
 $ErrorActionPreference='Stop'
+$env:PYTHONIOENCODING='utf-8'
 $projectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $recordPath=Join-Path $projectRoot '.local\processes.json'
 if (!(Test-Path -LiteralPath $recordPath)) { Write-Output '没有本脚本启动的项目进程记录。'; exit 0 }
@@ -7,10 +8,20 @@ $storageRoot=$records | Where-Object { $_.name -eq 'worker' } | Select-Object -F
 if (!$storageRoot) { $storageRoot=Join-Path $projectRoot 'storage' }
 $workerStop=Join-Path $storageRoot 'worker.stop'
 New-Item -ItemType File -Force -Path $workerStop | Out-Null
+# 顺序关键：先停看护，再停 worker。反过来的话，看护会在心跳消失的下一轮把 worker 拉起来，
+# Stop 看起来成功了，实际留下一个还在干活的进程。
+Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+    Where-Object { $_.CommandLine -like '*platform_app.supervisor*' } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -ErrorAction SilentlyContinue; Write-Output "supervisor 已停止（$($_.ProcessId)）。" }
 foreach ($item in ($records | Sort-Object { if($_.name -eq 'worker'){0}else{1} })) {
     $process=Get-Process -Id $item.pid -ErrorAction SilentlyContinue
     if (!$process) { continue }
-    if ($process.StartTime.ToUniversalTime().Ticks -ne ([datetime]$item.started).ToUniversalTime().Ticks) { Write-Warning "PID $($item.pid) 已被复用，保留。"; continue }
+    # 与 Start.ps1 同一处坑：部分进程读不到 StartTime（属性为 null），
+    # 直接 .ToUniversalTime() 会抛"不能对值为 Null 的表达式调用方法"。
+    $runningSince=$null
+    try { $runningSince=$process.StartTime.ToUniversalTime().Ticks } catch { $runningSince=$null }
+    if ($null -eq $runningSince) { Write-Warning "读不到 PID $($item.pid) 的启动时间，当作已被复用，保留。"; continue }
+    if ($runningSince -ne ([datetime]$item.started).ToUniversalTime().Ticks) { Write-Warning "PID $($item.pid) 已被复用，保留。"; continue }
     $info=Get-CimInstance Win32_Process -Filter "ProcessId=$($item.pid)"
     if (!$info.CommandLine -or !$info.CommandLine.Contains($projectRoot)) { Write-Warning "无法核实 PID $($item.pid) 属于项目，保留。"; continue }
     if ($item.name -eq 'worker') {

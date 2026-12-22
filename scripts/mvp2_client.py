@@ -30,19 +30,44 @@ class Client:
             )
         return response.json()["data"]
 
-    def task(self, project_id, case_ids, screenshots=True):
+    def task(self, project_id, case_ids=None, suite_id=None, screenshots=True):
+        """建任务并提交。case_ids 与 suite_id 二选一（平台两者都收）。"""
+        if not case_ids and not suite_id:
+            raise ValueError("需要 case_ids 或 suite_id")
         admin = Client("admin") if screenshots else None
         original = admin.call("GET", "/settings/execution") if admin else None
+        payload = {"project_id": project_id}
+        if suite_id:
+            payload["suite_id"] = suite_id
+        else:
+            payload["case_ids"] = case_ids
         try:
             if admin:
                 admin.call("PUT", "/settings/execution", {**original, "screenshot_policy": "all"})
-            task = self.call(
-                "POST", "/tasks", {"project_id": project_id, "case_ids": case_ids}, str(uuid.uuid4())
-            )
+            task = self.call("POST", "/tasks", payload, str(uuid.uuid4()))
             return self.call("POST", f"/tasks/{task['id']}/submit", {})
         finally:
             if admin:
                 admin.call("PUT", "/settings/execution", original)
+
+    def suites(self, project_id):
+        """某项目的套件列表。"""
+        return self.call("GET", f"/projects/{project_id}/suites?page=1&page_size=100")["items"]
+
+    def suite_cases(self, suite_id):
+        return self.call("GET", f"/suites/{suite_id}/cases")["case_ids"]
+
+    def find_suite(self, code, project_id=None):
+        """按 code 找套件：给了 project_id 就只查那一个，否则扫全部项目。"""
+        if project_id:
+            candidates = [project_id]
+        else:
+            candidates = [row["id"] for row in self.all("/projects")]
+        for pid in candidates:
+            for suite in self.suites(pid):
+                if suite["code"] == code:
+                    return pid, suite
+        return None, None
 
     def wait(self, task_id, seconds=150):
         deadline = time.monotonic() + seconds

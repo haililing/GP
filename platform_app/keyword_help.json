@@ -1,0 +1,496 @@
+{
+  "EXTRACT": {
+    "scenario": "记住页面上的值，供后续步骤使用，例如记下刚生成的借用单号。",
+    "parameters": [
+      "var 填变量名，如 LOAN_CODE。长度 2～32 位，以大写字母开头，只用大写字母、数字和下划线。",
+      "source 选 text 取显示文字，value 取输入框内容，attr 取元素属性（另填 attr，如 href），url 取当前网址。",
+      "只取部分文字时填正则 pattern（最多 256 字符）。例如从“单号：JY123”取 JY123，可用 JY[0-9]+。group 默认 0 取整段匹配，1～9 取对应括号中的内容。"
+    ],
+    "elements": "取网址时留空，其他方式选要读取的元素。",
+    "success": "取到的值已保存。后续 INPUT 的 value 填 ${LOAN_CODE} 就能输入该单号。",
+    "errors": [
+      "ELEMENT_NOT_FOUND / ELEMENT_NOT_VISIBLE",
+      "EXTRACT_NO_MATCH：正则未命中",
+      "VARIABLE_MISSING：后续步骤引用了未赋值变量"
+    ],
+    "examples": [
+      {
+        "var": "LOAN_CODE",
+        "source": "text",
+        "pattern": "JY[0-9]+"
+      },
+      {
+        "var": "CURRENT_URL",
+        "source": "url"
+      }
+    ]
+  },
+  "OPEN_PAGE": {
+    "scenario": "按页面库里的名字打开设备列表，换环境时也能复用这一步。",
+    "parameters": [
+      "在 page 填已启用的页面键，例如 device.list。请先在页面库核对，页面标题“设备列表”和路径 /asset/device 都不能当作页面键。",
+      "每段以小写字母开头，可包含小写字母、数字和下划线，各段用点分隔。"
+    ],
+    "elements": "元素留空。",
+    "success": "平台查到页面键对应的路径并打开页面。要确认数据加载完成，可接 WAIT 等表格出现。",
+    "errors": [
+      "PAGE_KEY_UNKNOWN / PAGE_KEY_INVALID / PAGE_KEY_DISABLED",
+      "ORIGIN_NOT_ALLOWED",
+      "STEP_TIMEOUT / ACTION_TIMEOUT"
+    ],
+    "examples": [
+      {
+        "page": "device.list"
+      }
+    ]
+  },
+  "LOGIN": {
+    "scenario": "用被测系统的指定身份登录，例如让审批人处理申请。",
+    "parameters": [
+      "在 role 填项目绑定的角色标识，例如 reviewer。标识以小写字母开头，只能用小写字母、数字和下划线。",
+      "在环境与凭据中绑定被测账号和密码。RuoYi 默认从 /login 登录，成功后到达 /index。",
+      "同一用例从申请人切换到审批人时，需要先在项目中配置登录页路径。"
+    ],
+    "elements": "留空。平台自动定位 RuoYi 的账号框、密码框和登录按钮。",
+    "success": "浏览器到达当前环境的登录成功路径。旧版配置仍检查原成功元素。",
+    "errors": [
+      "PROFILE_MISSING / PROFILE_INCOMPLETE",
+      "LOGIN_PATH_MISMATCH",
+      "ROLE_NOT_BOUND",
+      "SECRET_MISSING / CREDENTIAL_UNAVAILABLE",
+      "ELEMENT_KEY_UNKNOWN",
+      "ELEMENT_NOT_FOUND / ELEMENT_NOT_ACTIONABLE"
+    ],
+    "examples": [
+      {
+        "role": "reviewer"
+      }
+    ]
+  },
+  "OPEN": {
+    "scenario": "按路径打开页面，例如直接进入登录页。",
+    "parameters": [
+      "在 path 填浏览器地址中域名和端口后面的部分，例如 /login。省略时打开首页 /。",
+      "路径最多 2048 个字符。打开后如果跳转到项目不允许的站点，这一步会失败。"
+    ],
+    "elements": "元素留空。",
+    "success": "浏览器已打开允许访问的地址。要确认登录表单出现，再用 ASSERT 检查账号框是否可见。",
+    "errors": [
+      "ORIGIN_NOT_ALLOWED：路径或跳转越界",
+      "STEP_TIMEOUT / TASK_TIMEOUT：预算耗尽",
+      "ACTION_TIMEOUT / BROWSER_ACTION_ERROR：页面无法打开或浏览器调用失败"
+    ],
+    "examples": [
+      {
+        "path": "/login"
+      }
+    ]
+  },
+  "CLICK": {
+    "scenario": "单击一个按钮或链接，例如在设备列表点“查询”。",
+    "parameters": [
+      "在步骤的“元素”中选“查询”按钮，参数留空。用 JSON 编排时写 {}，不用填按钮文字。",
+      "对于已登记的复选框，check_state 填 checked 勾选或 unchecked 取消勾选，已经符合时不重复点击。",
+      "如果每行都有“编辑”，先用 SCOPE 选中目标行。按钮暂时禁用时，平台会等它可点击。"
+    ],
+    "elements": "选一个可见、可点击的按钮或链接。",
+    "success": "平台已点击一次。要确认查到了指定设备，再用 ASSERT 核对结果中的设备编号。",
+    "errors": [
+      "ELEMENT_NOT_FOUND / ELEMENT_NOT_VISIBLE",
+      "LOCATOR_NOT_UNIQUE",
+      "ELEMENT_NOT_ACTIONABLE",
+      "STEP_TIMEOUT"
+    ],
+    "examples": [
+      {}
+    ]
+  },
+  "INPUT": {
+    "scenario": "把输入框原来的内容换成指定文字，例如输入设备编号。",
+    "parameters": [
+      "在 value 填要输入的完整内容。已有内容会被清空。前一步保存过 DEVICE_CODE 时，可填 ${DEVICE_CODE}。",
+      "也可用 term 引用项目术语。敏感输入框必须用 secret_ref 指向本项目已启用的凭据，不能直接写密码。"
+    ],
+    "elements": "选可编辑的输入框或多行文本框。",
+    "success": "目标输入框可编辑，平台已填入内容。需要搜索时，下一步再点“查询”。",
+    "errors": [
+      "CREDENTIAL_UNAVAILABLE",
+      "ELEMENT_NOT_ACTIONABLE",
+      "LOCATOR_NOT_UNIQUE",
+      "VALIDATION_ERROR：输入约束或安全参数不合法"
+    ],
+    "examples": [
+      {
+        "value": "DEV-2017-0004"
+      },
+      {
+        "value": "${DEVICE_CODE}"
+      },
+      {
+        "value": {
+          "secret_ref": "ruoyi.password"
+        }
+      }
+    ]
+  },
+  "WAIT": {
+    "scenario": "等页面准备好再继续，例如点“查询”后等加载遮罩消失。",
+    "parameters": [
+      "kind 选 hidden 等元素消失或隐藏，选 visible 等元素出现。两种都要选元素，不填 expected。",
+      "等跳转时选 url_contains，expected 填地址中应出现的片段。等页面加载时选 load_state，state 填 domcontentloaded（页面结构就绪）或 load（页面资源加载完成）。",
+      "只想暂停时选 fixed，duration_ms 填 0～10000 毫秒。500 毫秒是半秒，暂停结束时数据可能还没加载完。"
+    ],
+    "elements": "仅 visible 和 hidden 需要选元素。匹配多个元素时请缩小查找范围。",
+    "success": "等待条件在步骤超时前满足。hidden 在找不到元素时也会通过，关键结果建议再用 ASSERT 核对。",
+    "errors": [
+      "WAIT_TIMEOUT / ACTION_TIMEOUT / TASK_TIMEOUT",
+      "LOCATOR_NOT_UNIQUE",
+      "ORIGIN_NOT_ALLOWED"
+    ],
+    "examples": [
+      {
+        "kind": "hidden"
+      },
+      {
+        "kind": "url_contains",
+        "expected": "/asset/device"
+      },
+      {
+        "kind": "fixed",
+        "duration_ms": 500
+      }
+    ]
+  },
+  "SELECT": {
+    "scenario": "从下拉框选一项，例如按名称选设备。",
+    "parameters": [
+      "按界面文字选时，by 选 label，option 填完整选项名。Element Plus 下拉框只支持这种方式。",
+      "需要先搜索才出现选项时，query 填搜索词（最多 200 字符），option 仍填完整名称。",
+      "原生下拉框还可以把 by 设为 value，option 填选项的内部值，例如字符串 \"1\"。option 不能为空，最多 4096 字符。"
+    ],
+    "elements": "选下拉框本身，选项内容在参数里填。",
+    "success": "找到唯一符合条件的选项，选中后复核名称或值与期望一致。",
+    "errors": [
+      "OPTION_NOT_FOUND",
+      "LOCATOR_NOT_UNIQUE",
+      "SELECT_FAILED",
+      "UNSUPPORTED_CONTROL",
+      "ACTION_TIMEOUT"
+    ],
+    "examples": [
+      {
+        "by": "label",
+        "query": "显微",
+        "option": "生物显微镜"
+      },
+      {
+        "by": "value",
+        "option": "1"
+      }
+    ]
+  },
+  "ASSERT": {
+    "scenario": "检查页面结果是否符合预期，例如确认借用状态已变成“已归还”。",
+    "parameters": [
+      "先选检查方式 kind。visible 检查元素出现，hidden 检查元素隐藏或不存在，两者都不填 expected。",
+      "检查表格当前页时，row_count 核对数据行数。用 key_field 指定定位列，key_value 填完整编号。row_exists 要求唯一一行，row_missing 要求没有匹配行。",
+      "检查同一行的字段时，column 填表头，cell_equals 要求内容等于 expected，cell_contains 检查是否包含。跨页数据需要先筛选或翻页。",
+      "检查文字时，text_equals 要求全文相同，text_contains 只要求包含 expected。例如“状态：已归还”包含“已归还”。比较时忽略首尾空白，连续空白合成一个空格，区分大小写。",
+      "检查输入框用 value_equals，expected 填完整输入值。检查地址用 url_contains，expected 填地址片段，元素留空。",
+      "检查格式用 text_matches，pattern 填正则表达式（最多 256 字符）。例如 ^DEV- 表示文字以 DEV- 开头。",
+      "检查数字用 number_equals，expected 填数字，tolerance 可指定允许误差。检查匹配到几个元素用 count_equals，expected 填非负整数。",
+      "检查范围用 number_between（数字）或 count_between（数量），填 min 和 max，包含两端。例如 1～5 行就填 1 和 5。"
+    ],
+    "elements": "检查地址时留空，其他方式选要检查的元素。敏感元素不能用明文核对文字或输入值。",
+    "success": "在步骤超时前满足所选条件。若一直不符，可在执行证据中对照实际值和期望值。",
+    "errors": [
+      "ASSERTION_FAILED",
+      "LOCATOR_NOT_UNIQUE",
+      "PRECONDITION_FAILED / POSTCONDITION_FAILED",
+      "STEP_TIMEOUT / TASK_TIMEOUT"
+    ],
+    "examples": [
+      {
+        "kind": "text_equals",
+        "expected": "已归还"
+      },
+      {
+        "kind": "text_matches",
+        "pattern": "^DEV-"
+      },
+      {
+        "kind": "count_between",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "kind": "number_equals",
+        "expected": 100,
+        "tolerance": 0.01
+      }
+    ]
+  },
+  "HOVER": {
+    "scenario": "把鼠标移到目标上，例如展开“更多”菜单。",
+    "parameters": [
+      "选会触发菜单的“更多”按钮，参数留空。用 JSON 编排时写 {}。",
+      "这一步只移动鼠标。如果要选菜单里的“详情”，等它出现后再用 CLICK 点击。"
+    ],
+    "elements": "选鼠标要移到的元素。",
+    "success": "鼠标已移到目标上。要验证菜单是否展开，用 ASSERT 检查菜单项是否可见。",
+    "errors": [
+      "ELEMENT_NOT_FOUND / ELEMENT_NOT_VISIBLE",
+      "LOCATOR_NOT_UNIQUE",
+      "ACTION_TIMEOUT"
+    ],
+    "examples": [
+      {}
+    ]
+  },
+  "SCROLL": {
+    "scenario": "滚动页面，例如把表单底部的“保存”按钮移到视野内。",
+    "parameters": [
+      "知道目标时，mode 选 element，再选“保存”按钮。只想回到页首选 top，去页尾选 bottom。",
+      "按距离滚动时选 delta，delta_y 填像素数，范围为 -20000～20000。例如 600 向下滚，-600 向上滚。"
+    ],
+    "elements": "仅 element 模式需要选元素。",
+    "success": "平台已执行滚动。要检查目标是否出现，可再用 ASSERT。",
+    "errors": [
+      "ELEMENT_NOT_FOUND（mode=element 时）",
+      "ACTION_TIMEOUT"
+    ],
+    "examples": [
+      {
+        "mode": "element"
+      },
+      {
+        "mode": "bottom"
+      },
+      {
+        "mode": "delta",
+        "delta_y": 600
+      }
+    ]
+  },
+  "UPLOAD": {
+    "scenario": "给文件选择框指定文件，例如选择设备导入表。",
+    "parameters": [
+      "先把文件放到平台配置的上传目录。files 填 1～10 个相对路径，例如 samples/device.xlsx，不写盘符或上级目录。",
+      "选实际的文件输入框（input[type=file]）。控件只支持单选时只填一个文件。设置文件会替换原选择，无需另填 clear。"
+    ],
+    "elements": "选文件输入框，别选外层的“上传”按钮。",
+    "success": "文件已选入控件。若页面还需要点“导入”，请接 CLICK，再检查导入结果。",
+    "errors": [
+      "UPLOAD_DISABLED：本次执行没有配置上传根目录",
+      "UPLOAD_PATH_REJECTED：绝对路径或越界路径",
+      "UPLOAD_FILE_MISSING：文件不存在"
+    ],
+    "examples": [
+      {
+        "files": [
+          "samples/device.xlsx"
+        ]
+      }
+    ]
+  },
+  "FRAME": {
+    "scenario": "切换到网页内嵌的另一个页面，例如操作报表预览里的按钮。",
+    "parameters": [
+      "action 选 enter。知道内嵌页地址时，by 选 url，value 填能唯一识别它的地址片段。知道框架名称时选 name，value 填名称。",
+      "操作完成后另加一步 FRAME，action 选 main，回到主页面。普通弹窗请用 SCOPE。"
+    ],
+    "elements": "元素留空。",
+    "success": "后续步骤会在切换后的页面内查找元素。",
+    "errors": [
+      "FRAME_NOT_FOUND：3 秒内找不到匹配的 iframe"
+    ],
+    "examples": [
+      {
+        "action": "enter",
+        "by": "url",
+        "value": "/report/preview"
+      },
+      {
+        "action": "main"
+      }
+    ]
+  },
+  "WAIT_NETWORK": {
+    "scenario": "等设备列表接口返回，或给页面一点时间完成后台加载。",
+    "parameters": [
+      "需要等特定接口时，kind 选 response，url_contains 填地址片段。可加 status 限定 HTTP 状态码（100～599）。已有匹配记录时会直接通过。",
+      "只想等网络安静时选 idle。timeout_ms 填毫秒数（0～60000），省略或填 0 时按 5000 毫秒处理。"
+    ],
+    "elements": "元素留空。",
+    "success": "response 要等到匹配的响应。idle 即使等到上限仍有网络活动也会继续，检查业务结果请用 ASSERT_RESPONSE。",
+    "errors": [
+      "ACTION_TIMEOUT：等到步骤预算耗尽仍未出现目标响应"
+    ],
+    "examples": [
+      {
+        "kind": "response",
+        "url_contains": "/asset/device/list",
+        "status": 200
+      },
+      {
+        "kind": "idle"
+      }
+    ]
+  },
+  "REQUEST": {
+    "scenario": "从当前页面发一次接口请求，例如查询设备列表并保存返回内容。",
+    "parameters": [
+      "method 选 GET、POST、PUT、PATCH 或 DELETE。url 填以 / 开头的本站路径，包含实际代理前缀，例如 /dev-api。",
+      "var 填变量名，例如 DEVICES。用 2～32 位大写字母、数字或下划线，以大写字母开头。响应存入 DEVICES，HTTP 状态码存入 DEVICES_STATUS。",
+      "需要提交数据时，body 填合法的 JSON 文本（最多 8000 字符）。可用 headers 添加最多 10 条“名称=值”。"
+    ],
+    "elements": "元素留空。",
+    "success": "收到响应就算请求完成，即使状态码是 403。要检查接口是否成功，请再用 ASSERT_RESPONSE 核对状态码和业务字段。",
+    "errors": [
+      "REQUEST_BODY_INVALID：body 不是合法 JSON",
+      "REQUEST_FAILED：页面上下文无法发出请求（会话失效、跨域被拦等）"
+    ],
+    "examples": [
+      {
+        "method": "GET",
+        "url": "/dev-api/asset/device/list",
+        "var": "DEVICES"
+      }
+    ]
+  },
+  "ASSERT_RESPONSE": {
+    "scenario": "检查页面已经发出的请求，例如核对设备列表是否查询成功。",
+    "parameters": [
+      "url_contains 填接口地址片段。可用 method 限定请求方法。平台检查最近一条匹配的响应，不会重新发送请求。",
+      "status 检查 HTTP 状态码（100～599）。要检查返回内容，body_path 填 JSON 字段路径，equals 填期望文字。例如 code 对应业务码，rows.0.id 对应第一行的 id。",
+      "还没有匹配记录时，within_ms 可让平台再等 0～60000 毫秒。默认立即检查，已有记录时不会等下一条。"
+    ],
+    "elements": "元素留空。",
+    "success": "找到响应并满足所有已填条件。示例同时检查 HTTP 状态码和正文里的 code。",
+    "errors": [
+      "RESPONSE_NOT_FOUND：没有等到匹配地址的响应",
+      "RESPONSE_STATUS_MISMATCH：HTTP 状态不符",
+      "RESPONSE_BODY_UNAVAILABLE：响应体已不可读（页面已导航）",
+      "RESPONSE_NOT_JSON：响应体不是 JSON",
+      "RESPONSE_VALUE_MISMATCH：字段值不符"
+    ],
+    "examples": [
+      {
+        "url_contains": "/asset/device/list",
+        "method": "GET",
+        "status": 200,
+        "body_path": "code",
+        "equals": "200",
+        "within_ms": 3000
+      }
+    ]
+  },
+  "ASSERT_DB": {
+    "scenario": "检查操作是否已写入数据库，例如确认指定借用单已归还。",
+    "parameters": [
+      "先配置项目只读数据源。sql 只填一条 SELECT。用 :CODE 留出条件位置，params 填 CODE=LOAN_CODE，把前面保存的单号传进去。不要在 SQL 中拼接 ${LOAN_CODE}。",
+      "expect_rows 检查返回行数（0～100）。expect 按“列名=期望值”检查第一行。要核对某一张单据，建议同时要求只返回 1 行。",
+      "数据可能延迟写入时，within_ms 填最多等待的毫秒数（0～60000）。如果改用 invariants=true，就只执行项目预设的全部数据库检查规则。"
+    ],
+    "elements": "元素留空。",
+    "success": "查询结果满足所填行数和字段条件，或项目预设规则全部通过。",
+    "errors": [
+      "DATASOURCE_MISSING / DATASOURCE_INCOMPLETE：项目未配置只读数据源",
+      "SQL_NOT_SELECT / SQL_FORBIDDEN：SQL 不是单条 SELECT",
+      "SQL_ERROR / SQL_TOO_MANY_ROWS / DATASOURCE_UNREACHABLE",
+      "DB_ASSERT_MISMATCH：条件不成立（附实际行）",
+      "INVARIANT_FAILED：一条或多条不变量不成立"
+    ],
+    "examples": [
+      {
+        "sql": "SELECT loan_status FROM asset_loan WHERE loan_code = :CODE",
+        "params": [
+          "CODE=LOAN_CODE"
+        ],
+        "expect_rows": 1,
+        "expect": [
+          "loan_status=RETURNED"
+        ],
+        "within_ms": 8000
+      },
+      {
+        "invariants": true
+      }
+    ]
+  },
+  "PICK_DATA": {
+    "scenario": "从数据库选一条已有设备记录，把编号交给下一步使用。",
+    "parameters": [
+      "先配置项目只读数据源。sql 填一条 SELECT。只取第一行，建议用 ORDER BY 指定顺序，再用 LIMIT 1 限定一行。",
+      "into 填 1～10 条“变量名=查询列名”。例如 DEVICE_CODE=asset_code 表示把 asset_code 列存入 DEVICE_CODE，后面用 ${DEVICE_CODE} 读取。",
+      "需要按已有变量查询时，在 SQL 中写 :CODE，params 填 CODE=DEVICE_CODE。等号左边对应占位符，右边对应已有变量。"
+    ],
+    "elements": "元素留空。",
+    "success": "查到至少一行，并把指定的列存入变量。查不到数据时请检查筛选条件和当前测试环境。",
+    "errors": [
+      "PICK_DATA_EMPTY：没有满足条件的数据（检查数据准备或环境快照）",
+      "PICK_DATA_COLUMN_UNKNOWN：into 里的列名不在结果里",
+      "SQL_ERROR / DATASOURCE_UNREACHABLE"
+    ],
+    "examples": [
+      {
+        "sql": "SELECT asset_code FROM asset_device ORDER BY device_id DESC LIMIT 1",
+        "into": [
+          "DEVICE_CODE=asset_code"
+        ]
+      }
+    ]
+  },
+  "REPEAT_REQUEST": {
+    "scenario": "连续发送相同请求，检查重复操作会成功几次。每次都会真实发出请求，示例用只读查询演示。",
+    "parameters": [
+      "method 选 GET、POST、PUT、PATCH 或 DELETE。url 填以 / 开头的本站路径。可选的 body 填 JSON 文本，headers 按“名称=值”填写。",
+      "times 填 2～5 次。interval_ms 填两次请求间隔（0～5000 毫秒），默认 0。var 填结果变量名，例如 CHECK_LIST，成功次数存入 CHECK_LIST_SUCCESS。",
+      "默认 HTTP 200～299 算成功。按业务结果统计时，同时填 success_path 和 success_value，例如检查 code 是否为 200。"
+    ],
+    "elements": "元素留空。",
+    "success": "填了 expect_success 才核对成功次数。例如查询两次都要成功填 2，验证重复提交只能成功一次填 1。",
+    "errors": [
+      "REPEAT_NOT_IDEMPOTENT：成功次数不符（附每一轮的状态码）",
+      "REQUEST_BODY_INVALID / REQUEST_FAILED"
+    ],
+    "examples": [
+      {
+        "method": "GET",
+        "url": "/dev-api/asset/device/list",
+        "times": 2,
+        "var": "CHECK_LIST",
+        "success_path": "code",
+        "success_value": "200",
+        "expect_success": 2
+      }
+    ]
+  },
+  "SCOPE": {
+    "scenario": "让后续步骤只在指定区域内找元素，例如只点“新增设备”弹窗里的“确定”。",
+    "parameters": [
+      "mode 选 dialog 限定弹窗，选 drawer 限定侧边抽屉。可在 title_contains 填标题中的几个字，区分同时打开的窗口。",
+      "只操作表格某一行时，选 css，在 value 填定位这一行的 CSS 选择器。匹配多个目标时可填 index（0～20），0 代表第一个，1 代表第二个。",
+      "操作结束后再加一步 SCOPE，mode 选 main，清除所有区域限制。切换内嵌页面请用 FRAME。"
+    ],
+    "elements": "元素留空。",
+    "success": "找到指定区域，后续操作只在这个范围内查找元素。若匹配多个区域且未指定 index，这一步会失败。",
+    "errors": [
+      "SCOPE_NOT_FOUND：等不到目标（弹窗没打开 / 标题写错）",
+      "SCOPE_AMBIGUOUS：匹配到多个可见目标（加标题或指定 index）"
+    ],
+    "examples": [
+      {
+        "mode": "dialog",
+        "title_contains": "新增设备"
+      },
+      {
+        "mode": "css",
+        "value": ".el-table__row:has-text('DEV-2017-0004')"
+      },
+      {
+        "mode": "main"
+      }
+    ]
+  }
+}

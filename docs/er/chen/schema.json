@@ -1,0 +1,1235 @@
+{
+  "role": {
+    "columns": {
+      "code": "角色编码",
+      "name": "角色名称"
+    },
+    "fk": {},
+    "name": "角色"
+  },
+  "user": {
+    "columns": {
+      "id": "用户编号",
+      "username": "用户名",
+      "password_hash": "密码哈希",
+      "role": "角色编码",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "role": [
+        "role",
+        "code",
+        false
+      ]
+    },
+    "name": "用户"
+  },
+  "auth_session": {
+    "columns": {
+      "id": "会话编号",
+      "user_id": "用户编号",
+      "refresh_jti_hash": "刷新令牌标识哈希",
+      "revoked": "是否撤销",
+      "created_at": "创建时间",
+      "expires_at": "过期时间"
+    },
+    "fk": {
+      "user_id": [
+        "user",
+        "id",
+        false
+      ]
+    },
+    "name": "登录会话"
+  },
+  "project": {
+    "columns": {
+      "id": "项目编号",
+      "owner_id": "负责人编号",
+      "name": "项目名称",
+      "description": "项目描述",
+      "enabled": "是否启用",
+      "sut_key": "被测系统标识",
+      "env_code": "环境编码",
+      "archived_at": "归档时间",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "owner_id": [
+        "user",
+        "id",
+        false
+      ]
+    },
+    "name": "测试项目"
+  },
+  "project_member": {
+    "columns": {
+      "id": "成员编号",
+      "project_id": "项目编号",
+      "user_id": "用户编号",
+      "role": "项目角色",
+      "added_by": "添加人编号",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "user_id": [
+        "user",
+        "id",
+        false
+      ],
+      "added_by": [
+        "user",
+        "id",
+        false
+      ]
+    },
+    "name": "项目成员"
+  },
+  "environment_config": {
+    "columns": {
+      "id": "配置编号",
+      "project_id": "项目编号",
+      "base_url": "基础网址",
+      "allowed_origins": "允许来源",
+      "description": "描述",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        true
+      ]
+    },
+    "name": "环境配置"
+  },
+  "platform_execution_config": {
+    "columns": {
+      "id": "配置编号",
+      "config": "执行参数"
+    },
+    "fk": {},
+    "name": "全局执行配置"
+  },
+  "page": {
+    "columns": {
+      "id": "页面编号",
+      "project_id": "项目编号",
+      "name": "页面名称",
+      "page_key": "页面标识",
+      "purpose": "页面用途",
+      "path": "页面路径",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "页面"
+  },
+  "project_profile": {
+    "columns": {
+      "id": "档案编号",
+      "project_id": "项目编号",
+      "variant_code": "变体编码",
+      "org_depth": "组织层级",
+      "login_strategy": "登录策略",
+      "locator_strategy": "定位策略",
+      "capabilities": "能力清单",
+      "variables": "变量",
+      "quality_gate": "质量门禁",
+      "inspector_cfg": "检查器配置",
+      "datasource": "数据源",
+      "invariants": "数据不变条件",
+      "cleanup": "清理规则",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        true
+      ]
+    },
+    "name": "项目档案"
+  },
+  "term": {
+    "columns": {
+      "id": "术语编号",
+      "project_id": "项目编号",
+      "term_key": "术语键",
+      "term_value": "术语值",
+      "remark": "备注",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "项目术语"
+  },
+  "role_binding": {
+    "columns": {
+      "id": "绑定编号",
+      "project_id": "项目编号",
+      "role_key": "角色标识",
+      "secret_name": "密钥名称",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "角色绑定"
+  },
+  "element_locator": {
+    "columns": {
+      "id": "定位器编号",
+      "element_id": "元素编号",
+      "priority": "优先级",
+      "kind": "定位类型",
+      "value": "定位值",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "element_id": [
+        "element",
+        "id",
+        false
+      ]
+    },
+    "name": "元素定位器"
+  },
+  "page_state": {
+    "columns": {
+      "id": "状态编号",
+      "project_id": "项目编号",
+      "page_id": "页面编号",
+      "code": "状态编码",
+      "name": "状态名称",
+      "purpose": "用途",
+      "rule": "判定规则",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "page_id": [
+        "page",
+        "id",
+        false
+      ],
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "页面状态"
+  },
+  "element": {
+    "columns": {
+      "id": "元素编号",
+      "project_id": "项目编号",
+      "page_id": "页面编号",
+      "name": "元素名称",
+      "element_key": "元素标识",
+      "purpose": "用途",
+      "control_type": "控件类型",
+      "locator_type": "定位类型",
+      "locator_value": "定位值",
+      "allowed_actions": "允许操作",
+      "input_constraints": "输入约束",
+      "sensitive": "是否敏感",
+      "required": "是否必填",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "page_id": [
+        "page",
+        "id",
+        false
+      ],
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "页面元素"
+  },
+  "keyword": {
+    "columns": {
+      "code": "关键字编码",
+      "description": "描述",
+      "version": "版本",
+      "enabled": "是否启用"
+    },
+    "fk": {},
+    "name": "关键字"
+  },
+  "test_case": {
+    "columns": {
+      "id": "用例编号",
+      "project_id": "项目编号",
+      "name": "用例名称",
+      "description": "用例描述",
+      "requires": "所需能力",
+      "mutates": "是否修改数据",
+      "snapshot_code": "快照编码",
+      "dataset_id": "数据集编号",
+      "fixture_code": "夹具编码",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "dataset_id": [
+        "dataset",
+        "id",
+        false
+      ],
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "测试用例"
+  },
+  "case_version": {
+    "columns": {
+      "id": "版本编号",
+      "project_id": "项目编号",
+      "case_id": "用例编号",
+      "reason": "变更原因",
+      "created_by": "创建人编号",
+      "payload": "版本内容",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ],
+      "created_by": [
+        "user",
+        "id",
+        false
+      ]
+    },
+    "name": "用例版本"
+  },
+  "dataset": {
+    "columns": {
+      "id": "数据集编号",
+      "project_id": "项目编号",
+      "code": "数据集编码",
+      "name": "数据集名称",
+      "columns": "列定义",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "数据集"
+  },
+  "dataset_row": {
+    "columns": {
+      "id": "数据行编号",
+      "dataset_id": "数据集编号",
+      "row_no": "行号",
+      "values_json": "行数据",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "dataset_id": [
+        "dataset",
+        "id",
+        false
+      ]
+    },
+    "name": "数据行"
+  },
+  "suite": {
+    "columns": {
+      "id": "套件编号",
+      "project_id": "项目编号",
+      "code": "套件编码",
+      "name": "套件名称",
+      "description": "描述",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "测试套件"
+  },
+  "suite_case": {
+    "columns": {
+      "id": "关联编号",
+      "suite_id": "套件编号",
+      "case_id": "用例编号",
+      "sort_no": "排序号",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "suite_id": [
+        "suite",
+        "id",
+        false
+      ],
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ]
+    },
+    "name": "套件用例"
+  },
+  "case_dependency": {
+    "columns": {
+      "id": "依赖编号",
+      "case_id": "用例编号",
+      "depends_on": "前置用例编号",
+      "var_name": "变量名",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ],
+      "depends_on": [
+        "test_case",
+        "id",
+        false
+      ]
+    },
+    "name": "用例依赖"
+  },
+  "test_case_step": {
+    "columns": {
+      "id": "步骤编号",
+      "case_id": "用例编号",
+      "step_no": "步骤序号",
+      "keyword_code": "关键字编码",
+      "session": "会话标识",
+      "section": "分段名称",
+      "element_id": "元素编号",
+      "params": "参数",
+      "precondition_state_id": "前置状态编号",
+      "expected_state_id": "预期状态编号",
+      "timeout_ms": "超时毫秒数",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ],
+      "element_id": [
+        "element",
+        "id",
+        false
+      ],
+      "expected_state_id": [
+        "page_state",
+        "id",
+        false
+      ],
+      "keyword_code": [
+        "keyword",
+        "code",
+        false
+      ],
+      "precondition_state_id": [
+        "page_state",
+        "id",
+        false
+      ]
+    },
+    "name": "用例步骤"
+  },
+  "step_template": {
+    "columns": {
+      "id": "模板编号",
+      "project_id": "项目编号",
+      "name": "模板名称",
+      "description": "描述",
+      "steps": "步骤列表",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "步骤模板"
+  },
+  "secret_config": {
+    "columns": {
+      "id": "密钥编号",
+      "project_id": "项目编号",
+      "name": "密钥名称",
+      "ciphertext": "密文",
+      "key_version": "密钥版本",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "密钥配置"
+  },
+  "task": {
+    "columns": {
+      "id": "任务编号",
+      "project_id": "项目编号",
+      "created_by": "创建人编号",
+      "operation": "操作",
+      "idempotency_key": "幂等键",
+      "request_hash": "请求哈希",
+      "kind": "任务类型",
+      "repeat_count": "重复次数",
+      "status": "状态",
+      "case_ids": "用例编号列表",
+      "run_id": "运行标识",
+      "snapshot": "任务快照",
+      "probe_result": "探测结果",
+      "matrix": "执行矩阵",
+      "quality_status": "质量状态",
+      "quality_summary": "质量摘要",
+      "cleanup": "清理结果",
+      "worker_id": "执行器标识",
+      "last_heartbeat": "最近心跳",
+      "submitted_at": "提交时间",
+      "started_at": "开始时间",
+      "finished_at": "结束时间",
+      "interrupted_at": "中断时间",
+      "interrupted_reason": "中断原因",
+      "cancel_requested_at": "取消请求时间",
+      "cancel_reason": "取消原因",
+      "error_code": "错误码",
+      "message": "消息",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "created_by": [
+        "user",
+        "id",
+        false
+      ],
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "执行任务"
+  },
+  "task_case": {
+    "columns": {
+      "id": "任务用例编号",
+      "task_id": "任务编号",
+      "case_id": "用例编号",
+      "case_no": "用例序号",
+      "repeat_no": "重复序号",
+      "case_run_id": "用例运行标识",
+      "dataset_row_no": "数据行号",
+      "browser": "浏览器",
+      "viewport": "视口",
+      "snapshot": "执行快照",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "任务用例"
+  },
+  "case_result": {
+    "columns": {
+      "id": "结果编号",
+      "task_id": "任务编号",
+      "task_case_id": "任务用例编号",
+      "case_name": "用例名称",
+      "status": "状态",
+      "dataset_row_no": "数据行号",
+      "repeat_no": "重复序号",
+      "browser": "浏览器",
+      "viewport": "视口",
+      "started_at": "开始时间",
+      "finished_at": "结束时间",
+      "duration_ms": "耗时毫秒数",
+      "error_code": "错误码",
+      "message": "消息",
+      "skip_reason": "跳过原因",
+      "failure_category": "失败类别",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "task_case_id": [
+        "task_case",
+        "id",
+        true
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "用例结果"
+  },
+  "step_result": {
+    "columns": {
+      "id": "步骤结果编号",
+      "task_id": "任务编号",
+      "case_result_id": "用例结果编号",
+      "step_no": "步骤序号",
+      "keyword_code": "关键字编码",
+      "session": "会话标识",
+      "section": "分段名称",
+      "snapshot": "步骤快照",
+      "status": "状态",
+      "started_at": "开始时间",
+      "finished_at": "结束时间",
+      "duration_ms": "耗时毫秒数",
+      "error_code": "错误码",
+      "message": "消息",
+      "current_url": "当前网址",
+      "evidence": "证据",
+      "locator_level": "定位层级",
+      "resolved_locator": "实际定位器",
+      "screenshot_status": "截图状态",
+      "screenshot_reason": "截图原因",
+      "artifact_id": "产物编号",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "artifact_id": [
+        "artifact",
+        "id",
+        false
+      ],
+      "case_result_id": [
+        "case_result",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "步骤结果"
+  },
+  "artifact": {
+    "columns": {
+      "id": "产物编号",
+      "project_id": "项目编号",
+      "task_id": "任务编号",
+      "step_result_id": "步骤结果编号",
+      "relative_path": "相对路径",
+      "media_type": "媒体类型",
+      "size_bytes": "字节数",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "step_result_id": [
+        "step_result",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "执行产物"
+  },
+  "finding": {
+    "columns": {
+      "id": "发现编号",
+      "project_id": "项目编号",
+      "task_id": "任务编号",
+      "case_id": "用例编号",
+      "case_result_id": "用例结果编号",
+      "step_result_id": "步骤结果编号",
+      "dimension": "检测维度",
+      "rule_id": "规则标识",
+      "severity": "严重程度",
+      "target_key": "目标标识",
+      "fingerprint": "指纹",
+      "status": "状态",
+      "title": "标题",
+      "detail": "详情",
+      "occurrences": "出现次数",
+      "first_seen_at": "首次发现时间",
+      "last_seen_at": "最近发现时间",
+      "defect_id": "缺陷编号",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ],
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ],
+      "case_result_id": [
+        "case_result",
+        "id",
+        false
+      ],
+      "step_result_id": [
+        "step_result",
+        "id",
+        false
+      ]
+    },
+    "name": "质量发现"
+  },
+  "visual_baseline": {
+    "columns": {
+      "id": "基线编号",
+      "project_id": "项目编号",
+      "baseline_key": "基线标识",
+      "shot_name": "截图名称",
+      "page_key": "页面标识",
+      "viewport": "视口",
+      "browser": "浏览器",
+      "artifact_id": "产物编号",
+      "checksum": "校验和",
+      "width": "宽度",
+      "height": "高度",
+      "version": "版本",
+      "enabled": "是否启用",
+      "approved_by": "审批人编号",
+      "approved_at": "审批时间",
+      "note": "备注",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "artifact_id": [
+        "artifact",
+        "id",
+        false
+      ],
+      "approved_by": [
+        "user",
+        "id",
+        false
+      ]
+    },
+    "name": "视觉基线"
+  },
+  "visual_diff": {
+    "columns": {
+      "id": "差异编号",
+      "project_id": "项目编号",
+      "task_id": "任务编号",
+      "case_result_id": "用例结果编号",
+      "step_result_id": "步骤结果编号",
+      "baseline_id": "基线编号",
+      "actual_artifact_id": "实际图产物编号",
+      "diff_artifact_id": "差异图产物编号",
+      "pixel_total": "总像素数",
+      "pixel_diff": "差异像素数",
+      "diff_ratio": "差异比例",
+      "max_region_px": "最大区域像素数",
+      "regions": "差异区域",
+      "threshold": "阈值",
+      "passed": "是否通过",
+      "reason": "原因",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ],
+      "case_result_id": [
+        "case_result",
+        "id",
+        false
+      ],
+      "step_result_id": [
+        "step_result",
+        "id",
+        false
+      ],
+      "baseline_id": [
+        "visual_baseline",
+        "id",
+        false
+      ],
+      "actual_artifact_id": [
+        "artifact",
+        "id",
+        false
+      ],
+      "diff_artifact_id": [
+        "artifact",
+        "id",
+        false
+      ]
+    },
+    "name": "视觉差异"
+  },
+  "perf_sample": {
+    "columns": {
+      "id": "采样编号",
+      "project_id": "项目编号",
+      "task_id": "任务编号",
+      "case_result_id": "用例结果编号",
+      "step_result_id": "步骤结果编号",
+      "page_key": "页面标识",
+      "viewport": "视口",
+      "browser": "浏览器",
+      "url_path": "网址路径",
+      "ttfb_ms": "首字节耗时",
+      "dom_ms": "DOM耗时",
+      "load_ms": "加载耗时",
+      "fp_ms": "首次绘制耗时",
+      "fcp_ms": "首次内容绘制耗时",
+      "lcp_ms": "最大内容绘制耗时",
+      "cls": "累积布局偏移",
+      "tbt_ms": "总阻塞时长",
+      "long_tasks": "长任务数",
+      "request_count": "请求数",
+      "transfer_bytes": "传输字节数",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ],
+      "case_result_id": [
+        "case_result",
+        "id",
+        false
+      ],
+      "step_result_id": [
+        "step_result",
+        "id",
+        false
+      ]
+    },
+    "name": "性能采样"
+  },
+  "defect": {
+    "columns": {
+      "id": "缺陷编号",
+      "project_id": "项目编号",
+      "code": "缺陷编码",
+      "title": "标题",
+      "description": "描述",
+      "dimension": "检测维度",
+      "severity": "严重程度",
+      "status": "状态",
+      "fingerprint": "指纹",
+      "source_finding_id": "来源发现编号",
+      "case_id": "用例编号",
+      "assignee_id": "经办人编号",
+      "created_by": "创建人编号",
+      "confirmed_at": "确认时间",
+      "fixed_at": "修复时间",
+      "verified_at": "验证时间",
+      "closed_at": "关闭时间",
+      "verified_task_id": "验证任务编号",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "source_finding_id": [
+        "finding",
+        "id",
+        false
+      ],
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ],
+      "assignee_id": [
+        "user",
+        "id",
+        false
+      ],
+      "created_by": [
+        "user",
+        "id",
+        false
+      ],
+      "verified_task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "缺陷"
+  },
+  "regression_schedule": {
+    "columns": {
+      "id": "计划编号",
+      "project_id": "项目编号",
+      "name": "计划名称",
+      "case_ids": "用例编号列表",
+      "viewports": "视口列表",
+      "repeat_count": "重复次数",
+      "interval_seconds": "间隔秒数",
+      "enabled": "是否启用",
+      "next_run_at": "下次运行时间",
+      "last_task_id": "最近任务编号",
+      "last_fired_at": "最近触发时间",
+      "skipped_count": "跳过次数",
+      "created_by": "创建人编号",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ],
+      "last_task_id": [
+        "task",
+        "id",
+        false
+      ],
+      "created_by": [
+        "user",
+        "id",
+        false
+      ]
+    },
+    "name": "回归计划"
+  },
+  "regression_run": {
+    "columns": {
+      "id": "运行编号",
+      "schedule_id": "计划编号",
+      "task_id": "任务编号",
+      "status": "状态",
+      "fired_at": "触发时间",
+      "finished_at": "结束时间",
+      "open_slot": "活动槽位",
+      "trigger": "触发方式",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "schedule_id": [
+        "regression_schedule",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "回归运行"
+  },
+  "run_log": {
+    "columns": {
+      "id": "日志编号",
+      "source": "来源",
+      "actor_id": "操作人编号",
+      "task_id": "任务编号",
+      "case_result_id": "用例结果编号",
+      "step_result_id": "步骤结果编号",
+      "request_id": "请求标识",
+      "level": "日志级别",
+      "event": "事件",
+      "message": "消息",
+      "details": "详情",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "actor_id": [
+        "user",
+        "id",
+        false
+      ],
+      "case_result_id": [
+        "case_result",
+        "id",
+        false
+      ],
+      "step_result_id": [
+        "step_result",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "运行日志"
+  },
+  "worker_status": {
+    "columns": {
+      "id": "状态编号",
+      "worker_id": "执行器标识",
+      "pid": "进程号",
+      "last_heartbeat": "最近心跳"
+    },
+    "fk": {},
+    "name": "执行器状态"
+  },
+  "snapshot": {
+    "columns": {
+      "id": "快照编号",
+      "code": "快照编码",
+      "schema_version": "结构版本",
+      "seed_version": "种子版本",
+      "dump_path": "备份路径",
+      "checksum": "校验和",
+      "row_counts": "各表行数",
+      "auto_increment": "自增值",
+      "enabled": "是否启用",
+      "created_at": "创建时间"
+    },
+    "fk": {},
+    "name": "数据快照"
+  },
+  "environment": {
+    "columns": {
+      "id": "环境编号",
+      "project_id": "项目编号",
+      "code": "环境编码",
+      "db_name": "数据库名",
+      "redis_db": "缓存库编号",
+      "backend_url": "后端地址",
+      "frontend_url": "前端地址",
+      "upload_dir": "上传目录",
+      "snapshot_code": "快照编码",
+      "status": "状态",
+      "last_ready_at": "最近就绪时间",
+      "note": "备注",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "测试环境"
+  },
+  "environment_lease": {
+    "columns": {
+      "id": "租约编号",
+      "environment_id": "环境编号",
+      "task_id": "任务编号",
+      "purpose": "用途",
+      "snapshot_code": "快照编码",
+      "started_at": "开始时间",
+      "ready_at": "就绪时间",
+      "released_at": "释放时间",
+      "restore_ms": "恢复耗时毫秒数",
+      "result": "恢复结果",
+      "fingerprint": "指纹",
+      "detail": "详情",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "environment_id": [
+        "environment",
+        "id",
+        false
+      ],
+      "task_id": [
+        "task",
+        "id",
+        false
+      ]
+    },
+    "name": "环境租约"
+  },
+  "authz_endpoint": {
+    "columns": {
+      "id": "接口编号",
+      "project_id": "项目编号",
+      "method": "请求方法",
+      "path": "接口路径",
+      "perm": "权限标识",
+      "mutating": "是否写入",
+      "enabled": "是否启用",
+      "updated_at": "更新时间",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "鉴权接口"
+  },
+  "requirement": {
+    "columns": {
+      "id": "需求编号",
+      "project_id": "项目编号",
+      "code": "需求编码",
+      "domain": "业务域",
+      "title": "标题",
+      "role": "角色",
+      "precondition": "前置条件",
+      "action": "操作",
+      "expect_ui": "界面预期",
+      "expect_code": "预期状态码",
+      "expect_db": "数据库预期",
+      "priority": "优先级",
+      "enabled": "是否启用",
+      "updated_at": "更新时间",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "测试需求"
+  },
+  "case_requirement": {
+    "columns": {
+      "id": "关联编号",
+      "case_id": "用例编号",
+      "requirement_id": "需求编号",
+      "created_at": "创建时间"
+    },
+    "fk": {
+      "case_id": [
+        "test_case",
+        "id",
+        false
+      ],
+      "requirement_id": [
+        "requirement",
+        "id",
+        false
+      ]
+    },
+    "name": "用例需求"
+  },
+  "fixture": {
+    "columns": {
+      "id": "夹具编号",
+      "created_at": "项目编号",
+      "project_id": "夹具编码",
+      "code": "类型",
+      "kind": "初始化操作",
+      "setup": "清理操作",
+      "cleanup": "描述",
+      "description": "是否启用",
+      "enabled": "创建时间"
+    },
+    "fk": {
+      "project_id": [
+        "project",
+        "id",
+        false
+      ]
+    },
+    "name": "测试夹具"
+  }
+}

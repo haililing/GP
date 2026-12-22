@@ -62,7 +62,11 @@ def main():
         "findings": findings,
         "scope": "Git tracked and unignored candidate text files; image masking verified separately",
     }
-    (ROOT / "docs/evidence/secret-scan-p1.json").write_text(
+    # 目录不存在就直接建：空目录不进 Git，clone 下来一定没有它；
+    # 之前这里是裸 write_text，交付门禁在干净检出上直接 FileNotFoundError（不是"发现秘密"，是"跑不起来"）。
+    report = ROOT / "docs/evidence/secret-scan-p1.json"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"Release secret check: {count} text files, {len(findings)} findings (values never printed)")

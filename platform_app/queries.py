@@ -1,3 +1,6 @@
+# queries.py　列表接口的查询参数处理。
+# 把浏览器传来的字符串解析为筛选条件和时间范围。
+
 """Validated filters shared by project history and administrator monitoring."""
 
 from datetime import datetime, timezone
@@ -29,6 +32,7 @@ def enum_arg(name, allowed):
     return value
 
 
+# 先统一解析起止时间，再交给数据库查询，避免各页面使用不同的边界规则。
 def time_range(query, column):
     bounds = []
     for name in ["created_from", "created_to"]:
@@ -53,6 +57,7 @@ def time_range(query, column):
     return query
 
 
+# 任务列表和监控页共享筛选条件。用户有权查看哪些项目仍由接口层决定。
 def task_filters(query):
     tid, cid = positive_arg("task_id"), positive_arg("case_id")
     status = enum_arg(
@@ -60,10 +65,14 @@ def task_filters(query):
     )
     result = enum_arg("result_status", {"PENDING", "RUNNING", "PASS", "FAIL", "SKIPPED", "INTERRUPTED"})
     exceptional = enum_arg("exceptional", {"true", "false"})
+    active = enum_arg("active", {"true", "false"})
     if tid:
         query = query.where(Task.id == tid)
     if status:
         query = query.where(Task.status == status)
+    if active is not None:
+        active_states = Task.status.in_(["QUEUED", "RUNNING"])
+        query = query.where(active_states if active == "true" else ~active_states)
     if cid:
         query = query.where(
             or_(

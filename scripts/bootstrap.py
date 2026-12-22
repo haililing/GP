@@ -24,11 +24,17 @@ def main():
     data = yaml.safe_load(source.read_text(encoding="utf-8"))
     master = data["spring"]["datasource"]["druid"]["master"]
     address = re.search(r"jdbc:mysql://([^:/]+)(?::(\d+))?/", master["url"])
+    patch_password = None
+    patch_creds = local / "ruoyi-db-credentials.json"
+    if patch_creds.exists():
+        patch_data = json.loads(patch_creds.read_text(encoding="utf-8"))
+        if patch_data.get("user") == master["username"]:
+            patch_password = patch_data.get("password")
     connection = pymysql.connect(
         host=address[1],
         port=int(address[2] or 3306),
         user=master["username"],
-        password=str(master["password"]),
+        password=str(patch_password or master["password"]),
         charset="utf8mb4",
         autocommit=True,
     )

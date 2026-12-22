@@ -58,6 +58,28 @@ def validate_report(report):
     ).validate(report)
 
 
+def test_report_uses_frozen_step_sessions_for_new_and_existing_tasks(app, assets):
+    call = assets["call"]
+    case_id = setup_case(assets, [
+        {"keyword_code": "OPEN", "session": "student", "params": {"path": "/"}},
+        {"keyword_code": "OPEN", "session": "reviewer", "params": {"path": "/"}},
+    ])
+    task = call("POST", "/tasks", {"project_id": assets["project"]["id"], "case_ids": [case_id]},
+                201, {"Idempotency-Key": secrets.token_hex(16)})
+    call("POST", f"/tasks/{task['id']}/submit", {}, 202)
+
+    with app.app_context():
+        rows = db.session.scalars(
+            db.select(StepResult).where(StepResult.task_id == task["id"]).order_by(StepResult.step_no)
+        ).all()
+        assert [row.session for row in rows] == ["student", "reviewer"]
+        rows[0].session = "default"
+        db.session.commit()
+
+    report = call("GET", f"/tasks/{task['id']}/results")
+    assert [row["session"] for row in report["cases"][0]["steps"]] == ["student", "reviewer"]
+
+
 def test_diagnostic_validation_permissions_and_atomicity(app, client, assets, auth):
     eid = assets["element"]["id"]
     url = f"/api/v1/elements/{eid}/validate"

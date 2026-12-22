@@ -1,0 +1,1029 @@
+{
+  "project_id": 17,
+  "project_name": "高校实验室资产与维修平台 · 全业务UI测试",
+  "phase": "PHASE2_BATCH1_RESERVATION_USAGE_DOCUMENT_TRANSFER",
+  "task_submission": "NOT_PERFORMED",
+  "ruoyi_database_write": "NOT_PERFORMED",
+  "service_start": "NOT_PERFORMED",
+  "pages": [
+    {
+      "name": "可用设备查询",
+      "path": "/asset/available-assets",
+      "state_code": "PHASE2_AVAILABLE_ASSETS_READY",
+      "root_hook": "phase2-available-assets-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "设备预约",
+      "path": "/asset/reservations",
+      "state_code": "PHASE2_RESERVATIONS_READY",
+      "root_hook": "phase2-reservations-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "预约详情",
+      "path": "/asset/reservations/detail",
+      "state_code": "PHASE2_RESERVATION_DETAIL_READY",
+      "root_hook": "phase2-reservation-detail-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "预约审批",
+      "path": "/asset/reservations/review",
+      "state_code": "PHASE2_RESERVATION_REVIEW_READY",
+      "root_hook": "phase2-reservation-review-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "使用记录",
+      "path": "/asset/usage-records",
+      "state_code": "PHASE2_USAGE_RECORDS_READY",
+      "root_hook": "phase2-usage-records-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "设备技术档案",
+      "path": "/asset/technical",
+      "state_code": "PHASE2_TECHNICAL_FILE_READY",
+      "root_hook": "phase2-technical-file-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "设备附件档案",
+      "path": "/asset/accessories",
+      "state_code": "PHASE2_ACCESSORIES_READY",
+      "root_hook": "phase2-accessories-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "设备调拨",
+      "path": "/asset/transfer",
+      "state_code": "PHASE2_TRANSFERS_READY",
+      "root_hook": "phase2-transfers-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "设备调拨详情",
+      "path": "/asset/transfer/detail",
+      "state_code": "PHASE2_TRANSFER_DETAIL_READY",
+      "root_hook": "phase2-transfer-detail-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "调拨历史",
+      "path": "/asset/transfer/history",
+      "state_code": "PHASE2_TRANSFER_HISTORY_READY",
+      "root_hook": "phase2-transfer-history-page",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    }
+  ],
+  "elements": [
+    {
+      "page": "可用设备查询",
+      "name": "可用设备页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "可用设备查询",
+      "name": "设备筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "可用设备查询",
+      "name": "查询可用设备",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "可用设备查询",
+      "name": "可用设备列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "可用设备查询",
+      "name": "精确可用设备行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-table\"] tbody tr:only-child",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "可用设备查询",
+      "name": "可用设备编号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-table\"] tbody tr:only-child[data-testid=\"phase2-asset-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "可用设备查询",
+      "name": "设备可用状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-table\"] tbody tr:only-child[data-testid=\"phase2-asset-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "可用设备查询",
+      "name": "打开预约表单",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-available-assets-table\"] tbody tr:only-child[data-testid=\"phase2-open-reservation\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "设备预约页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservations-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约单号筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "查询预约",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservations-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "精确预约行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservations-table\"] tbody tr:only-child",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservations-table\"] tbody tr:only-child[data-testid=\"phase2-reservation-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservations-table\"] tbody tr:only-child[data-testid=\"phase2-reservation-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约设备编号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservations-table\"] tbody tr:only-child[data-testid=\"phase2-reservation-asset-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约用途",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-purpose\"] [data-testid=\"phase2-reservation-purpose-value\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约开始时间",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-start\"] [data-testid=\"phase2-reservation-start-value\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约结束时间",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-end\"] [data-testid=\"phase2-reservation-end-value\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "提交预约",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-submit\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "预约提交结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约详情",
+      "name": "预约详情页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-detail-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约详情",
+      "name": "预约详情状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-detail-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约详情",
+      "name": "预约详情时间段",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-detail-time\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约详情",
+      "name": "取消本人待处理预约",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-cancel\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "预约审批页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-review-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "待审批预约筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-review-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "查询待审批预约",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-review-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "待审批预约列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-review-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "精确待审批行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-review-table\"] tbody tr:only-child",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "待审批单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-review-table\"] tbody tr:only-child[data-testid=\"phase2-review-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "待审批状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-review-table\"] tbody tr:only-child[data-testid=\"phase2-review-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "打开审批详情",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-review-table\"] tbody tr:only-child[data-testid=\"phase2-review-open\"] ",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "审批意见",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-review-remark\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "通过预约",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-review-approve\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "拒绝预约",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-review-reject\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "预约审批",
+      "name": "审批结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-review-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备预约",
+      "name": "冲突提示",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-reservation-conflict\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "使用记录页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "使用记录筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-record-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "查询使用记录",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-record-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "使用记录列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "精确使用记录行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "使用记录预约单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child[data-testid=\"phase2-usage-reservation-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "计划使用开始",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child[data-testid=\"phase2-planned-start\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "计划使用结束",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child[data-testid=\"phase2-planned-end\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "实际使用开始",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child[data-testid=\"phase2-actual-start\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "实际使用结束",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child[data-testid=\"phase2-actual-end\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "完成时间",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child[data-testid=\"phase2-completed-at\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "使用记录",
+      "name": "使用记录状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-usage-records-table\"] tbody tr:only-child[data-testid=\"phase2-usage-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术档案页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-technical-file-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术档案设备编号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-technical-asset-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术资料列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-technical-documents-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术资料类型",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-type\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术资料名称",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-name\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术资料大小",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-size\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术资料哈希",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-hash\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术资料说明",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-description\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "新增技术资料",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-add\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "保存技术资料",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-save\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备技术档案",
+      "name": "技术资料结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-document-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "附件档案页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessories-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "附件列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessories-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "附件名称",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessory-name\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "附件数量",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessory-quantity\"]",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "附件说明",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessory-description\"]",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "新增附件清单",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessory-add\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "保存附件清单",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessory-save\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备附件档案",
+      "name": "附件结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-accessory-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "设备调拨页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfers-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "调拨单号筛选",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-filter\"] input",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "查询调拨",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-search\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "调拨列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfers-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "精确调拨行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfers-table\"] tbody tr:only-child",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "调拨单号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfers-table\"] tbody tr:only-child[data-testid=\"phase2-transfer-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "调拨状态",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfers-table\"] tbody tr:only-child[data-testid=\"phase2-transfer-status\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "调拨设备编号",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfers-table\"] tbody tr:only-child[data-testid=\"phase2-transfer-asset-code\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "打开调拨表单",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-open\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "目标实验室",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-to-lab\"]",
+      "control_type": "element_select",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "目标位置",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-to-location\"]",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "目标保管人",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-to-keeper\"]",
+      "control_type": "element_select",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "调拨原因",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-reason\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "提交调拨",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-submit\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨",
+      "name": "调拨提交结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "调拨详情页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-detail-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "调拨审批意见",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-review-remark\"] textarea",
+      "control_type": "input",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "批准调拨",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-approve\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "拒绝调拨",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-reject\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "执行调拨",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-complete\"]",
+      "control_type": "button",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "调拨执行结果",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-complete-result\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "当前实验室",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-current-lab\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "当前位置",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-current-location\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "设备调拨详情",
+      "name": "当前保管人",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-current-keeper\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "调拨历史页面",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-page\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "调拨历史列表",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-table\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "精确调拨历史行",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-table\"] tbody tr:only-child",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "历史原实验室",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-table\"] tbody tr:only-child[data-testid=\"phase2-history-from-lab\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "历史目标实验室",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-table\"] tbody tr:only-child[data-testid=\"phase2-history-to-lab\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "历史原位置",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-table\"] tbody tr:only-child[data-testid=\"phase2-history-from-location\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "历史目标位置",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-table\"] tbody tr:only-child[data-testid=\"phase2-history-to-location\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "page": "调拨历史",
+      "name": "历史完成时间",
+      "locator_type": "css",
+      "locator_value": "[data-testid=\"phase2-transfer-history-table\"] tbody tr:only-child[data-testid=\"phase2-history-completed-at\"]",
+      "control_type": "text",
+      "sensitive": false,
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    }
+  ],
+  "cases": [
+    {
+      "name": "第二阶段第一批·可用设备与预约提交",
+      "description": "查询可用设备、填写用途和预约时间段并提交预约。未真实运行验证：第二阶段第一批后端接口与页面已写入并完成静态对齐，本资产只登记路由、选择器和用例步骤，未提交任务、未启动服务、未写被测库。",
+      "assertion_status": "SUBMITTED",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "第二阶段第一批·预约审批与冲突拒绝",
+      "description": "审批预约后提交同设备重叠时间段，核验冲突提示和拒绝结果。未真实运行验证：第二阶段第一批后端接口与页面已写入并完成静态对齐，本资产只登记路由、选择器和用例步骤，未提交任务、未启动服务、未写被测库。",
+      "assertion_status": "APPROVED",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "第二阶段第一批·我的预约与使用记录",
+      "description": "查看本人预约状态、实际使用起止时间和使用记录。未真实运行验证：第二阶段第一批后端接口与页面已写入并完成静态对齐，本资产只登记路由、选择器和用例步骤，未提交任务、未启动服务、未写被测库。",
+      "assertion_status": "COMPLETED",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "第二阶段第一批·技术档案与附件清单",
+      "description": "查看技术资料元数据并维护附件名称、数量和说明清单。未真实运行验证：第二阶段第一批后端接口与页面已写入并完成静态对齐，本资产只登记路由、选择器和用例步骤，未提交任务、未启动服务、未写被测库。",
+      "assertion_status": "ENABLED",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "第二阶段第一批·调拨审批与执行",
+      "description": "提交调拨、审批并执行，核验设备当前实验室、位置和保管人。未真实运行验证：第二阶段第一批后端接口与页面已写入并完成静态对齐，本资产只登记路由、选择器和用例步骤，未提交任务、未启动服务、未写被测库。",
+      "assertion_status": "COMPLETED",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    },
+    {
+      "name": "第二阶段第一批·调拨历史留痕",
+      "description": "查看调拨历史，核验原值、目标值和完成时间均保留。未真实运行验证：第二阶段第一批后端接口与页面已写入并完成静态对齐，本资产只登记路由、选择器和用例步骤，未提交任务、未启动服务、未写被测库。",
+      "assertion_status": "COMPLETED",
+      "verification": "STATIC_ALIGNED_RUNTIME_PENDING"
+    }
+  ]
+}

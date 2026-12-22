@@ -32,6 +32,11 @@ def app():
                 db.session.add(Keyword(code=code, description=desc))
         if not db.session.get(PlatformExecutionConfig, 1):
             db.session.add(PlatformExecutionConfig(id=1, config=ExecutionInput().model_dump()))
+        # 测试库是沙箱：每轮开始清掉环境池与租约，避免上一轮残留把执行导到不存在的实例。
+        from platform_app.models import Environment, EnvironmentLease
+
+        db.session.execute(db.delete(EnvironmentLease))
+        db.session.execute(db.delete(Environment))
         db.session.commit()
     yield app
 

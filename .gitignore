@@ -14,3 +14,9 @@ frontend/coverage/
 *.pyc
 test-results/
 playwright-report/
+
+# 每次 Verify 都重写（含 verified_at），提交只会制造噪声；目录本身用 .gitkeep 保住
+docs/evidence/secret-scan-p1.json
+
+# IDE
+.idea/

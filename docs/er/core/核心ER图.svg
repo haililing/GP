@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6160" height="4416" viewBox="0 0 1540 1104" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle"><rect width="100%" height="100%" fill="#f6f2e9"/>
+<path d="M158 110L105 50" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M262 110L315 50" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M158 174L105 234" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M718 110L665 50" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M822 110L875 50" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M718 174L665 234" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M822 174L875 234" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1278 110L1225 50" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1382 110L1435 50" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1278 174L1225 234" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M158 520L105 460" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M262 520L315 460" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M158 584L105 644" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M718 520L665 460" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M822 520L875 460" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M718 584L665 644" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M822 584L875 644" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1278 520L1225 460" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1382 520L1435 460" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1278 584L1225 644" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M158 930L105 870" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M262 930L315 870" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M158 994L105 1054" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M262 994L315 1054" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M718 930L665 870" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M822 930L875 870" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M718 994L665 1054" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M822 994L875 1054" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1278 930L1225 870" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1382 930L1435 870" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1278 994L1225 1054" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M1382 994L1435 1054" stroke="#a3adaa" stroke-width="2.2" fill="none"/>
+<path d="M210 520L210 174" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M298 142L682 142" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M298 552L682 552" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M858 552L1242 552" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M1350 174L1350 520" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M770 174L770 411" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M770 411L1310 411" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M1310 411L1310 520" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M210 584L210 930" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M298 962L682 962" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M770 584L770 930" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<path d="M858 962L1242 962" stroke="#9fa9a7" stroke-width="2.2" fill="none"/>
+<rect x="122" y="110" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="210" y="151.1" fill="#193648" font-size="26" font-weight="700">页面</text>
+<ellipse cx="105" cy="50" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="105" y="57.35" fill="#193648" font-size="21" font-weight="400">页面编号</text>
+<path d="M63.0 61.34h84.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="315" cy="50" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="315" y="57.35" fill="#193648" font-size="21" font-weight="400">页面名称</text>
+<ellipse cx="105" cy="234" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="105" y="241.35" fill="#193648" font-size="21" font-weight="400">页面路径</text>
+<rect x="682" y="110" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="770" y="151.1" fill="#193648" font-size="26" font-weight="700">页面元素</text>
+<ellipse cx="665" cy="50" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="665" y="57.35" fill="#193648" font-size="21" font-weight="400">元素编号</text>
+<path d="M623.0 61.34h84.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="875" cy="50" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="875" y="57.35" fill="#193648" font-size="21" font-weight="400">元素名称</text>
+<ellipse cx="665" cy="234" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="665" y="241.35" fill="#193648" font-size="21" font-weight="400">定位类型</text>
+<ellipse cx="875" cy="234" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="875" y="241.35" fill="#193648" font-size="21" font-weight="400">定位值</text>
+<rect x="1242" y="110" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="1330" y="151.1" fill="#193648" font-size="26" font-weight="700">关键字</text>
+<ellipse cx="1225" cy="50" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1225" y="57.35" fill="#193648" font-size="21" font-weight="400">关键字编码</text>
+<path d="M1172.5 61.34h105.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="1435" cy="50" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1435" y="57.35" fill="#193648" font-size="21" font-weight="400">功能说明</text>
+<ellipse cx="1225" cy="234" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1225" y="241.35" fill="#193648" font-size="21" font-weight="400">版本</text>
+<rect x="122" y="520" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="210" y="561.1" fill="#193648" font-size="26" font-weight="700">测试项目</text>
+<ellipse cx="105" cy="460" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="105" y="467.35" fill="#193648" font-size="21" font-weight="400">项目编号</text>
+<path d="M63.0 471.34h84.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="315" cy="460" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="315" y="467.35" fill="#193648" font-size="21" font-weight="400">项目名称</text>
+<ellipse cx="105" cy="644" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="105" y="651.35" fill="#193648" font-size="21" font-weight="400">项目描述</text>
+<rect x="682" y="520" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="770" y="561.1" fill="#193648" font-size="26" font-weight="700">测试用例</text>
+<ellipse cx="665" cy="460" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="665" y="467.35" fill="#193648" font-size="21" font-weight="400">用例编号</text>
+<path d="M623.0 471.34h84.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="875" cy="460" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="875" y="467.35" fill="#193648" font-size="21" font-weight="400">用例名称</text>
+<ellipse cx="665" cy="644" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="665" y="651.35" fill="#193648" font-size="21" font-weight="400">用例描述</text>
+<ellipse cx="875" cy="644" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="875" y="651.35" fill="#193648" font-size="21" font-weight="400">是否启用</text>
+<rect x="1242" y="520" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="1330" y="561.1" fill="#193648" font-size="26" font-weight="700">用例步骤</text>
+<ellipse cx="1225" cy="460" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1225" y="467.35" fill="#193648" font-size="21" font-weight="400">步骤编号</text>
+<path d="M1183.0 471.34h84.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="1435" cy="460" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1435" y="467.35" fill="#193648" font-size="21" font-weight="400">步骤序号</text>
+<ellipse cx="1225" cy="644" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1225" y="651.35" fill="#193648" font-size="21" font-weight="400">操作参数</text>
+<rect x="122" y="930" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="210" y="971.1" fill="#193648" font-size="26" font-weight="700">执行任务</text>
+<ellipse cx="105" cy="870" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="105" y="877.35" fill="#193648" font-size="21" font-weight="400">任务编号</text>
+<path d="M63.0 881.34h84.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="315" cy="870" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="315" y="877.35" fill="#193648" font-size="21" font-weight="400">任务类型</text>
+<ellipse cx="105" cy="1054" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="105" y="1061.35" fill="#193648" font-size="21" font-weight="400">任务状态</text>
+<ellipse cx="315" cy="1054" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="315" y="1061.35" fill="#193648" font-size="21" font-weight="400">提交时间</text>
+<rect x="682" y="930" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="770" y="970.4" fill="#193648" font-size="24" font-weight="700">用例执行记录</text>
+<ellipse cx="665" cy="870" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="665" y="877.35" fill="#193648" font-size="21" font-weight="400">执行编号</text>
+<path d="M623.0 881.34h84.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="875" cy="870" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="875" y="877.35" fill="#193648" font-size="21" font-weight="400">执行序号</text>
+<ellipse cx="665" cy="1054" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="665" y="1061.35" fill="#193648" font-size="21" font-weight="400">执行状态</text>
+<ellipse cx="875" cy="1054" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="875" y="1061.35" fill="#193648" font-size="21" font-weight="400">执行耗时</text>
+<rect x="1242" y="930" width="176" height="64" rx="2" fill="#fffcf6" stroke="#193648" stroke-width="2.7"/>
+<text x="1330" y="971.1" fill="#193648" font-size="26" font-weight="700">步骤结果</text>
+<ellipse cx="1225" cy="870" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1225" y="877.35" fill="#193648" font-size="21" font-weight="400">步骤结果编号</text>
+<path d="M1162.0 881.34h126.0" stroke="#193648" stroke-width="1.6"/>
+<ellipse cx="1435" cy="870" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1435" y="877.35" fill="#193648" font-size="21" font-weight="400">步骤序号</text>
+<ellipse cx="1225" cy="1054" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1225" y="1061.35" fill="#193648" font-size="21" font-weight="400">步骤状态</text>
+<ellipse cx="1435" cy="1054" rx="75" ry="25" fill="#fffcf6" stroke="#193648" stroke-width="2.4"/>
+<text x="1435" y="1061.35" fill="#193648" font-size="21" font-weight="400">错误码</text>
+<polygon points="142.0,347.0 210.0,308.0 278.0,347.0 210.0,386.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="210.0" y="354.7" fill="#c74928" font-size="22" font-weight="700">管理</text>
+<text x="230.0" y="427.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="230.0" y="283.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="422.0,142.0 490.0,103.0 558.0,142.0 490.0,181.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="490.0" y="149.7" fill="#c74928" font-size="22" font-weight="700">包含</text>
+<text x="385.0" y="128.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="595.0" y="128.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="422.0,552.0 490.0,513.0 558.0,552.0 490.0,591.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="490.0" y="559.7" fill="#c74928" font-size="22" font-weight="700">组织</text>
+<text x="385.0" y="538.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="595.0" y="538.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="982.0,552.0 1050.0,513.0 1118.0,552.0 1050.0,591.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="1050.0" y="559.7" fill="#c74928" font-size="22" font-weight="700">包含</text>
+<text x="945.0" y="538.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="1155.0" y="538.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="1282.0,347.0 1350.0,308.0 1418.0,347.0 1350.0,386.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="1350.0" y="354.7" fill="#c74928" font-size="22" font-weight="700">使用</text>
+<text x="1370.0" y="283.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="1370.0" y="427.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="972.0,411.0 1040.0,372.0 1108.0,411.0 1040.0,450.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="1040.0" y="418.7" fill="#c74928" font-size="22" font-weight="700">操作</text>
+<text x="935.0" y="397.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="1145.0" y="397.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="142.0,757.0 210.0,718.0 278.0,757.0 210.0,796.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="210.0" y="764.7" fill="#c74928" font-size="22" font-weight="700">创建</text>
+<text x="230.0" y="693.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="230.0" y="837.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="422.0,962.0 490.0,923.0 558.0,962.0 490.0,1001.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="490.0" y="969.7" fill="#c74928" font-size="22" font-weight="700">生成</text>
+<text x="385.0" y="948.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="595.0" y="948.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="702.0,757.0 770.0,718.0 838.0,757.0 770.0,796.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="770.0" y="764.7" fill="#c74928" font-size="22" font-weight="700">产生</text>
+<text x="790.0" y="693.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="790.0" y="837.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+<polygon points="982.0,962.0 1050.0,923.0 1118.0,962.0 1050.0,1001.0" fill="#fbe9df" stroke="#c74928" stroke-width="2.6"/>
+<text x="1050.0" y="969.7" fill="#c74928" font-size="22" font-weight="700">包含</text>
+<text x="945.0" y="948.4" fill="#c74928" font-size="24" font-weight="700">1</text>
+<text x="1155.0" y="948.4" fill="#c74928" font-size="24" font-weight="700">N</text>
+</svg>

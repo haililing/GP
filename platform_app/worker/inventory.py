@@ -1,3 +1,6 @@
+# inventory.py　历史页面盘点工具。
+# 单独启动浏览器收集页面信息，正式用例的执行入口在 runtime。
+
 import json
 
 from playwright.sync_api import sync_playwright
@@ -13,6 +16,7 @@ def inventory():
         page = context.new_page()
         network = []
 
+        # 将网络事件的观察逻辑放在回调中，后面的页面操作发生时才会收到响应。
         def track(res):
             if "/dev-api/" in res.url:
                 try:

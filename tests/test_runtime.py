@@ -1,11 +1,15 @@
 import subprocess
 import threading
 import time
+import uuid
+from pathlib import Path
 
+import pytest
 from test_engine import fixture_site  # noqa: F401
 
 from platform_app.factory import ROOT
-from platform_app.models import CaseResult, StepResult, Task, db
+from platform_app.models import Artifact, CaseResult, StepResult, Task, db
+from platform_app.worker.evidence import image_stats
 from platform_app.worker.runtime import ProcessLock, Worker
 
 
@@ -24,7 +28,64 @@ def test_single_process_lock_rejects_second_process(tmp_path):
         pass
 
 
-@__import__("pytest").mark.usefixtures("fixture_site")
+@pytest.mark.usefixtures("fixture_site")
+def test_step_evidence_comes_from_the_session_page(app, assets):
+    """命名会话页上的步骤，current_url 与截图必须来自那张页。
+
+    旧实现拿 runtime 的默认页取证：步骤 `session != default` 时 engine 会新建 context+page，
+    默认页从头到尾停在 `about:blank`，于是 current_url 全是 about:blank、产物是一张纯白 PNG
+    （P6 的 483 步全中）。这条用例用真浏览器把两件事一起钉住：地址是夹具站，产物有像素。
+    """
+    call = assets["call"]
+    pid = assets["project"]["id"]
+    case = call("POST", "/test-cases", {"project_id": pid, "name": "named session evidence"}, 201)
+    steps = [
+        {"keyword_code": "OPEN", "params": {"path": "/"}, "session": "alt"},
+        {
+            "keyword_code": "ASSERT",
+            "element_id": assets["element"]["id"],
+            "params": {"kind": "value_equals", "expected": "not present"},
+            "session": "alt",
+            "timeout_ms": 300,
+        },
+    ]
+    for index, step in enumerate(steps, 1):
+        step["step_no"] = index
+    call("PUT", f"/test-cases/{case['id']}/steps", {"steps": steps})
+    task = call(
+        "POST",
+        "/tasks",
+        {"project_id": pid, "case_ids": [case["id"]]},
+        201,
+        {"Idempotency-Key": str(uuid.uuid4())},
+    )
+    call("POST", f"/tasks/{task['id']}/submit", {}, 202)
+    Worker(app).run(once=True)
+
+    with app.app_context():
+        result = db.session.scalar(
+            db.select(CaseResult).where(CaseResult.task_id == task["id"])
+        )
+        rows = db.session.scalars(
+            db.select(StepResult)
+            .where(StepResult.case_result_id == result.id)
+            .order_by(StepResult.step_no)
+        ).all()
+        opened, failed = rows
+        assert opened.current_url == "http://127.0.0.1:5199/", "证据必须取活动会话页的地址"
+        assert failed.status == "FAIL"
+        assert failed.current_url == "http://127.0.0.1:5199/"
+        assert failed.screenshot_status == "CAPTURED", failed.screenshot_reason
+        artifact = db.session.get(Artifact, failed.artifact_id)
+        assert artifact is not None and artifact.size_bytes > 0
+        path = Path(app.config["STORAGE_ROOT"], artifact.relative_path)
+        assert path.is_file()
+        stats = image_stats(path)
+        if stats is not None:  # Pillow 在就算这一道：纯白帧的方差是 0
+            assert stats["variance"] > 1, f"产物不该是纯白帧：{stats}"
+
+
+@pytest.mark.usefixtures("fixture_site")
 def test_worker_heartbeat_serial_results_and_evidence(app, assets):
     call = assets["call"]
     pid = assets["project"]["id"]

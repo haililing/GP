@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Users.vue　平台用户管理页。
+// 用户与权限管理共用账号表单。新增、编辑角色和重置密码分别提交允许变更的字段，启停账号由 toggle 处理。
+
 import { onMounted, ref } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import { api, errorMessage } from "../api";
@@ -20,6 +23,7 @@ const form = ref<any>({
   role: "tester",
   enabled: true,
 });
+// 搜索和翻页复用同一查询，分页总数取服务端返回的 total。
 async function load() {
   try {
     const data = await api(
@@ -33,6 +37,7 @@ async function load() {
   }
 }
 onMounted(load);
+// 按操作类型初始化表单，新增和编辑不能沿用上次打开弹窗时的内容。
 function open(action: string, row?: any) {
   mode.value = action;
   selected.value = row;
@@ -44,6 +49,7 @@ function open(action: string, row?: any) {
   };
   dialog.value = true;
 }
+// 按操作类型限制提交字段。普通编辑不携带密码，重置密码也不修改账号角色。
 async function save() {
   busy.value = true;
   try {
@@ -84,6 +90,7 @@ async function save() {
     busy.value = false;
   }
 }
+// 切换账号启用状态并保留历史记录。状态变化后服务端会撤销旧会话。
 async function toggle(row: any) {
   try {
     await ElMessageBox.confirm(

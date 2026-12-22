@@ -1,3 +1,6 @@
+/* style.css　全局样式。 */
+/* 先定义颜色和基础排版，再处理工作台布局、组件细节和不同窗口宽度下的展示。 */
+
 :root {
   font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
   color: #252430;
@@ -153,6 +156,7 @@ p {
   margin-left: 216px;
   width: calc(100% - 216px);
 }
+/* 顶部工具区承载导航与当前用户信息，调整高度时需要一起核对页面内容的位置。 */
 .topbar {
   height: 76px;
   display: flex;
@@ -200,76 +204,14 @@ main {
   color: #908b9d;
   margin-top: 8px;
 }
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .title-dot {
   color: #a593e5;
   margin-left: 3px;
-}
-.workspace-grid {
-  display: grid;
-  grid-template-columns: 212px minmax(0, 1fr);
-  gap: 22px;
-}
-.project-rail {
-  background: #fff;
-  border: 1px solid #eae8ef;
-  border-radius: 12px;
-  padding: 17px 11px;
-  align-self: start;
-  min-height: 440px;
-}
-.rail-heading {
-  font-size: 12px;
-  font-weight: 650;
-  display: flex;
-  justify-content: space-between;
-  padding: 6px 10px 20px;
-  color: #777184;
-}
-.rail-heading span {
-  font-size: 10px;
-  background: #f2f0f7;
-  padding: 1px 6px;
-  border-radius: 4px;
-  color: #9b90b1;
-}
-.project-item {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-  border: 0;
-  text-align: left;
-  padding: 14px 10px;
-  margin: 5px 0;
-  background: transparent;
-  border-radius: 7px;
-  cursor: pointer;
-  color: #635c70;
-}
-.project-item.active {
-  background: #f3f0fb;
-  color: #624db0;
-}
-.project-icon {
-  width: 31px;
-  height: 33px;
-  border-radius: 7px;
-  background: #ece7f5;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  flex-shrink: 0;
-}
-.project-item strong {
-  font-size: 12px;
-  line-height: 1.6;
-  display: block;
-  word-break: break-word;
-}
-.project-item small {
-  display: block;
-  font-size: 9px;
-  color: #a59bb8;
-  margin-top: 3px;
 }
 .work-content,
 .panel {
@@ -280,20 +222,51 @@ main {
   min-width: 0;
   min-height: 570px;
 }
-.project-heading {
+.workspace-context,
+.project-switcher,
+.workspace-actions {
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+/* 项目选择区用于确认当前工作范围，需要为较长的项目名称保留空间。 */
+.workspace-context {
   justify-content: space-between;
-  margin-bottom: 22px;
-  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
 }
-.project-heading h2 {
+.project-switcher {
+  min-width: 0;
+}
+.project-switcher label {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.project-switcher .el-select {
+  width: clamp(180px, 36vw, 435px);
+  min-width: 0;
+}
+.workspace-actions {
+  flex-wrap: wrap;
+}
+.workspace-nav {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.case-filters {
   display: flex;
-  align-items: center;
-  gap: 9px;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.project-heading p {
-  margin-top: 9px;
+.case-filters > .el-input {
+  width: min(240px, 100%);
+}
+.case-filters > .el-select {
+  width: 112px;
+}
+.workbench .section-toolbar:has(.case-filters) {
+  flex-wrap: wrap;
 }
 .el-tabs__item {
   font-size: 12px;
@@ -302,6 +275,72 @@ main {
 .el-tabs__nav-wrap:after {
   height: 1px;
 }
+.stage-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eeeaf6;
+}
+.stage-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #6b6478;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.stage-pill:hover {
+  background: #f4f1fb;
+  color: var(--el-color-primary);
+}
+.stage-pill.active {
+  background: var(--el-color-primary);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(106, 87, 216, 0.28);
+}
+.stage-spacer {
+  flex: 1;
+}
+
+/* 资源库抽屉的顶部条：切换资源类型 + 搜索 + 关闭，一行内解决。 */
+.drawer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #eeeaf6;
+}
+
+/* 舞台内的二级分段（如 环境 / 数据源与清理 / 凭据）：同一件事的三段，不是三个页面。 */.stage-subnav {
+  display: flex;
+  gap: 6px;
+  margin: 2px 0 14px;
+}
+.stage-subnav button {
+  appearance: none;
+  border: 1px solid #e4e0f0;
+  background: #fff;
+  color: #6b6478;
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.stage-subnav button.active {
+  border-color: var(--el-color-primary);
+  background: var(--el-color-primary-light-9);
+  color: var(--el-color-primary);
+  font-weight: 600;
+}
+
 .section-toolbar {
   display: flex;
   align-items: center;
@@ -347,6 +386,7 @@ main {
 .el-alert {
   margin: 15px 0;
 }
+/* 表单字段的网格布局，字段变多时按可用宽度组织。 */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -423,14 +463,36 @@ main {
   border-radius: 9px;
   padding: 20px;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(105px, 170px) auto;
   gap: 14px;
+  align-items: start;
 }
-.run-box > div:first-child {
+.run-box > div:first-child,
+.selected-case-order,
+.run-readiness {
   grid-column: 1/-1;
 }
 .run-box p {
   margin-top: 5px;
+}
+.selected-case-order {
+  margin: 0;
+  padding-left: 23px;
+  color: #514961;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.selected-case-order li + li {
+  margin-top: 3px;
+}
+.selected-case-order .el-tag {
+  margin-left: 8px;
+}
+.workspace-task-history {
+  margin-top: 24px;
+}
+.workspace-task-history h3 {
+  margin-bottom: 12px;
 }
 .result-meta {
   display: flex;
@@ -453,6 +515,22 @@ main {
   border-radius: 8px;
   margin-top: 14px;
   font-size: 12px;
+}
+/* 板块头：把几十步切成业务阶段。报告要答的是"第 3 个板块卡住"，
+   而不是"第 23 步失败"——前者让人知道去哪一页看。 */
+.result-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 7px 12px;
+  border-left: 3px solid #b9a7e6;
+  background: #f4f0fb;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.result-block + .result-step {
+  margin-top: 8px;
 }
 .result-step p {
   margin: 8px 0;
@@ -593,15 +671,8 @@ pre {
   main {
     padding: 25px 20px;
   }
-  .workspace-grid {
-    grid-template-columns: 160px minmax(0, 1fr);
-    gap: 14px;
-  }
   .work-content {
     padding: 18px;
-  }
-  .project-heading {
-    align-items: flex-start;
   }
   .settings-layout {
     grid-template-columns: 1fr;
@@ -650,25 +721,25 @@ pre {
   .topbar > span {
     display: none;
   }
-  .workspace-grid {
-    grid-template-columns: 1fr;
+  .workbench {
+    padding: 15px;
   }
-  .project-rail {
-    min-height: 0;
-    display: flex;
-    overflow: auto;
-    gap: 8px;
+  .project-switcher {
+    flex: 1 1 100%;
   }
-  .rail-heading {
-    display: none;
-  }
-  .project-item {
+  .project-switcher .el-select {
+    flex: 1;
     width: auto;
-    min-width: 140px;
   }
-  .project-heading {
-    flex-direction: column;
-    gap: 6px;
+  .workspace-nav .stage-pill {
+    padding: 7px 10px;
+  }
+  .run-box {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 14px;
+  }
+  .run-box > .el-select:not(.viewport-select) {
+    grid-column: 1/-1;
   }
   .page-heading {
     gap: 15px;
@@ -760,6 +831,7 @@ pre {
   border-radius: 12px;
   margin-top: 18px;
 }
+/* 任务报告里的结构化证据可能很长，查看时要兼顾缩进和换行。 */
 .task-report pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -796,6 +868,12 @@ pre {
 }
 .el-pagination {
   margin-top: 20px;
+}
+.reference-list .el-message-box__message {
+  white-space: pre-line;
+  max-height: 55vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
 }
 .keyword-card pre {
   white-space: pre-wrap;

@@ -1,3 +1,6 @@
+# factory.py　Flask 应用工厂。
+# 集中装配配置、数据库、路由和错误处理，供网站进程和 Worker 复用。
+
 import base64
 import json
 import logging
@@ -20,6 +23,7 @@ from .models import db
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# 应用工厂供 HTTP 服务和 Worker 复用。测试可通过 overrides 替换配置，避免依赖开发环境的默认值。
 def create_app(overrides=None):
     app = Flask(__name__, static_folder=None)
     local_path = Path(os.environ.get("GP_CONFIG", ROOT / ".local/config.json"))
@@ -53,6 +57,8 @@ def create_app(overrides=None):
         HEARTBEAT_INTERVAL=10,
         HEARTBEAT_LOST=60,
     )
+
+    # 先加载通用配置，再应用调用方提供的覆盖值。测试可以在自己的进程中传入独立配置。
     if overrides:
         app.config.update(overrides)
     if not app.config["JWT_SECRET_KEY"]:
@@ -71,8 +77,11 @@ def create_app(overrides=None):
         lambda h, p: response(status=401, code="SESSION_REVOKED", message="登录会话已撤销")
     )
 
+    # 为每次请求分配独立的追踪编号，同一次请求产生的接口日志和审计事件都能按此编号关联。
+    # 每次请求进入业务路由前先处理通用请求上下文。
     @app.before_request
     def before():
+        # 给请求分配可追踪的编号。在页面看到一次错误后，可以用它将日志与这次请求对应起来。
         g.request_id = str(uuid.uuid4())
         origin = request.headers.get("Origin")
         if origin and origin not in app.config["ALLOWED_ORIGINS"]:
@@ -88,6 +97,8 @@ def create_app(overrides=None):
         res.headers["X-Content-Type-Options"] = "nosniff"
         res.headers["Referrer-Policy"] = "no-referrer"
         res.headers["X-Frame-Options"] = "DENY"
+
+        # 浏览器请求可能来自独立的开发服务器。只有允许的来源才能得到相应的跨域响应头。
         origin = request.headers.get("Origin")
         if origin in app.config["ALLOWED_ORIGINS"]:
             res.headers["Access-Control-Allow-Origin"] = origin
@@ -126,14 +137,19 @@ def create_app(overrides=None):
                 app.logger.error("request=%s system_log_persistence_unavailable", g.request_id)
         return res
 
+    # 发生业务异常时先放弃本次会话中的待写入内容，再把错误码与可展示的原因返回给客户端。
     @app.errorhandler(AppError)
     def app_error(e):
+        # 业务函数可能在写入一半时发现输入问题。回滚尚未提交的事务，再返回用户能理解的错误说明。
         db.session.rollback()
         return response(e.data, e.status, e.code, e.message)
 
+    # 输入模型校验失败时统一组织响应，页面才能展示可读的字段错误。
     @app.errorhandler(ValidationError)
     def validation_error(e):
         db.session.rollback()
+
+        # 将校验器返回的错误按字段整理，前端可以指出具体哪项输入不符合要求。
         fields = {
             ".".join(map(str, item["loc"])): item["type"]
             for item in e.errors(include_input=False, include_url=False)
@@ -179,14 +195,19 @@ def create_app(overrides=None):
 
     app.register_blueprint(api, url_prefix="/api/v1")
 
+    # 前端页面路由与后端接口共用服务入口，浏览器刷新深层页面时也需要返回前端资源。
     @app.get("/")
     @app.get("/<path:path>")
     def frontend(path="index.html"):
+        # 后端接口路径写错时应报告接口不存在，不能回退到网页首页掩盖错误。
         if path.startswith("api/"):
             raise AppError("NOT_FOUND", "接口不存在", 404)
         root = ROOT / "frontend/dist"
         if not (root / "index.html").exists():
             return "前端尚未构建，请运行 npm run build", 503
+
+        # 浏览器请求可能指向静态资源，也可能是 Vue 的页面路由。先查真实构建文件，
+        # 再处理页面入口。
         file = (root / path).resolve()
         if file.is_relative_to(root.resolve()) and file.is_file():
             return send_from_directory(root, path)

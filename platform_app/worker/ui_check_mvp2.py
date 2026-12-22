@@ -1,3 +1,6 @@
+# ui_check_mvp2.py　历史阶段的界面回归检查。
+# 覆盖报告展示与定位诊断等交互。
+
 """Real platform UI report/locator verification, confined to Worker harness."""
 
 import json
@@ -12,6 +15,7 @@ from scripts.mvp2_client import Client
 from .verification import browser_page
 
 
+# 由专门的验证入口启动，按预设场景检查界面。正式项目任务走运行器。
 def ui_check_mvp2():
     base = os.environ.get("GP_UI_BASE", "http://127.0.0.1:5100")
     if base not in {"http://127.0.0.1:5100", "http://127.0.0.1:5180"}:

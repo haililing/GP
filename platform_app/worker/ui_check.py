@@ -1,3 +1,6 @@
+# ui_check.py　平台界面专项验收脚本。
+# 通过浏览器走页面交互，供 Worker 验证模式调用。
+
 """Real browser verification of the platform UI, through the Worker test harness."""
 
 import json
@@ -24,6 +27,7 @@ def ui_check():
     errors = []
     with browser_page() as page:
 
+        # 验收过程中发生异常时保留诊断信息，方便回到具体界面排查。
         def capture_error(error):
             message = str(error).splitlines()[0][:300]
             for value in creds.values():

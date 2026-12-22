@@ -16,6 +16,11 @@ def fixture_site():
     app = Flask("worker-fixture")
     app.add_url_rule("/", "fixture", view_func=lambda: HTML)
     app.add_url_rule("/redirect", "redirect", view_func=lambda: redirect("http://127.0.0.1:5198/"))
+    app.add_url_rule("/login", "login", view_func=lambda: """
+        <form class="login-form">
+          <input placeholder="账号"><input placeholder="密码" type="password">
+          <button type="button" onclick="history.pushState({},'', '/index?from=login')">登录</button>
+        </form>""")
     app.add_url_rule("/login-redirect", "login_redirect", view_func=lambda: redirect("/"))
     app.add_url_rule(
         "/delayed-login-redirect",
@@ -24,6 +29,15 @@ def fixture_site():
             "<html><body><script>setTimeout(()=>location.replace('/'),200)</script></body></html>"
         ),
     )
+    app.add_url_rule(
+        "/delayed-route",
+        "delayed_route",
+        view_func=lambda: (
+            "<html><body><button id='delayed-nav' "
+            "onclick=\"setTimeout(()=>location.replace('/target'),200)\">go</button></body></html>"
+        ),
+    )
+    app.add_url_rule("/target", "target", view_func=lambda: "<html><body><h1>target</h1></body></html>")
     server = make_server("127.0.0.1", 5199, app, threaded=True)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -83,6 +97,15 @@ def step(code, params, element=None, **extra):
 def test_keyword_success(engine, code, params, element):
     evidence = engine.execute(step(code, params, element), 1000)
     assert evidence["precondition"]["checked"] is False
+
+
+def test_click_waits_for_async_validation_and_submits_once(engine):
+    engine.page.set_content(
+        '<button id="save" disabled onclick="this.textContent+=1">save</button>'
+        '<script>setTimeout(() => document.querySelector("button").disabled=false, 350)</script>'
+    )
+    engine.execute(step("CLICK", {}, el("save", control="button"), timeout_ms=2500), 2500)
+    assert engine.page.locator("#save").inner_text() == "save1"
 
 
 @pytest.mark.parametrize(
@@ -157,6 +180,39 @@ def test_state_failures_any_uniqueness_and_budget(engine):
         with pytest.raises(Fault) as err:
             engine.execute(step("WAIT", {"kind": "fixed", "duration_ms": 0}, **{phase: state}), 1000)
         assert err.value.code == code and time.monotonic() - started < 1.3
+
+
+@pytest.mark.parametrize("destination", ["/index", "/wrong"])
+def test_ruoyi_login_without_resources(engine, destination):
+    cfg = dict(role="student", page_path="/login", success_path=destination,
+               username_secret={"id": 1}, password_secret={"id": 2})
+    action = step("LOGIN", {"role": "student"}, login=cfg, timeout_ms=1200)
+    if destination == "/index":
+        assert engine.execute(action, 1200)["success_path"] == destination
+    else:
+        with pytest.raises(Fault) as fault:
+            engine.execute(action, 1200)
+        assert fault.value.code == "LOGIN_PATH_MISMATCH"
+        assert engine.current_role is None
+
+
+def test_wait_url_contains_observes_delayed_navigation(engine):
+    engine.page.goto("http://127.0.0.1:5199/delayed-route")
+    engine.execute(step("CLICK", {}, el("delayed-nav", control="button")), 1000)
+
+    evidence = engine.execute(
+        step("WAIT", {"kind": "url_contains", "expected": "/target"}),
+        1000,
+    )
+
+    assert engine.page.url.endswith("/target")
+    assert evidence["wait"] == {
+        "kind": "url_contains",
+        "expected": "/target",
+        "actual": "http://127.0.0.1:5199/target",
+        "passed": True,
+        "match_count": None,
+    }
 
 
 def test_locator_wait_and_redirect(engine):

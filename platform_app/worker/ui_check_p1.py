@@ -1,3 +1,6 @@
+# ui_check_p1.py　早期功能界面验收流程。
+# 集中检查多项界面操作并保存验收证据。
+
 """Real platform P1 UI acceptance, entered only through the Worker verification harness."""
 
 import json
@@ -28,6 +31,7 @@ def ui_check_p1():
     result = {"origin": base, "verified_at": datetime.now(timezone.utc).isoformat(), "passed": False}
     evidence_path = ROOT / f"docs/evidence/platform-p1-ui{suffix}.json"
 
+    # 把当前页面的证据保存动作封装在同一处，便于各检查点复用。
     def save():
         result.update({"checks": checks, "browser_errors": errors, "managed_user_id": user_id})
         serialized = json.dumps(result, ensure_ascii=False, indent=2)

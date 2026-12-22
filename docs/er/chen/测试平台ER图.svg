@@ -1,0 +1,1487 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="9680" height="5360" viewBox="0 0 484 268" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<rect width="100%" height="100%" fill="#f6f2ea"/>
+<text x="50" y="5.628" font-size="2.65" font-weight="700" fill="#17354a">Web 自动化测试平台  ·  实体联系图</text>
+<text x="239" y="5.277" font-size="1.65" font-weight="400" fill="#17354a">46 个实体     /     89 条外键联系     /     4 条逻辑联系</text>
+<text x="416" y="5.218" font-size="1.48" font-weight="400" fill="#17354a">下划线表示主键     实线表示外键     虚线表示业务联系     1 和 N 表示最大基数</text>
+<g class="edge role user" data-a="role" data-b="user"><title>角色 · 授予 · 用户  user.role</title>
+<polyline points="392,28 392,64" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="392,28 392,64" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="387.3,46 392,43.54 396.7,46 392,48.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="392" y="46.522" font-size="1.49" font-weight="700" fill="#bf4525">授予</text>
+<text x="393.3" y="42.928" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="393.3" y="50.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project term" data-a="project" data-b="term"><title>测试项目 · 定义 · 项目术语  term.project_id</title>
+<polyline points="212,108 212,72" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="212,108 212,72" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="207.3,90 212,87.54 216.7,90 212,92.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="212" y="90.522" font-size="1.49" font-weight="700" fill="#bf4525">定义</text>
+<text x="213.3" y="94.228" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="213.3" y="86.927" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge element element_locator" data-a="element" data-b="element_locator"><title>页面元素 · 定位 · 元素定位器  element_locator.element_id</title>
+<polyline points="32,64 32,28" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="32,64 32,28" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="27.3,46 32,43.54 36.7,46 32,48.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="32" y="46.522" font-size="1.49" font-weight="700" fill="#bf4525">定位</text>
+<text x="33.3" y="50.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="33.3" y="42.928" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge dataset test_case" data-a="dataset" data-b="test_case"><title>数据集 · 驱动 · 测试用例  test_case.dataset_id</title>
+<polyline points="92,116 92,152" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="92,116 92,152" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="87.3,134 92,131.54 96.7,134 92,136.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="92" y="134.522" font-size="1.49" font-weight="700" fill="#bf4525">驱动</text>
+<text x="93.3" y="130.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="93.3" y="138.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case suite_case" data-a="test_case" data-b="suite_case"><title>测试用例 · 入选 · 套件用例  suite_case.case_id</title>
+<polyline points="92,160 92,196" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="92,160 92,196" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="87.3,178 92,175.54 96.7,178 92,180.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="92" y="178.522" font-size="1.49" font-weight="700" fill="#bf4525">入选</text>
+<text x="93.3" y="174.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="93.3" y="182.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge element test_case_step" data-a="element" data-b="test_case_step"><title>页面元素 · 操作目标 · 用例步骤  test_case_step.element_id</title>
+<polyline points="32,72 32,108" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="32,72 32,108" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="27.3,90 32,87.54 36.7,90 32,92.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="32" y="90.522" font-size="1.49" font-weight="700" fill="#bf4525">操作目标</text>
+<text x="33.3" y="86.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="33.3" y="94.228" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task task_case" data-a="task" data-b="task_case"><title>执行任务 · 编排 · 任务用例  task_case.task_id</title>
+<polyline points="272,160 272,196" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="272,160 272,196" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="267.3,178 272,175.54 276.7,178 272,180.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="272" y="178.522" font-size="1.49" font-weight="700" fill="#bf4525">编排</text>
+<text x="273.3" y="174.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="273.3" y="182.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge artifact visual_baseline" data-a="artifact" data-b="visual_baseline"><title>执行产物 · 作为基准 · 视觉基线  visual_baseline.artifact_id</title>
+<polyline points="452,204 452,240" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="452,204 452,240" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="447.3,222 452,219.54 456.7,222 452,224.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="452" y="222.522" font-size="1.49" font-weight="700" fill="#bf4525">作为基准</text>
+<text x="453.3" y="218.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="453.3" y="226.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge step_result visual_diff" data-a="step_result" data-b="visual_diff"><title>步骤结果 · 产生 · 视觉差异  visual_diff.step_result_id</title>
+<polyline points="392,204 392,240" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="392,204 392,240" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="387.3,222 392,219.54 396.7,222 392,224.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="392" y="222.522" font-size="1.49" font-weight="700" fill="#bf4525">产生</text>
+<text x="393.3" y="218.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="393.3" y="226.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge case_result perf_sample" data-a="case_result" data-b="perf_sample"><title>用例结果 · 关联 · 性能采样  perf_sample.case_result_id</title>
+<polyline points="332,204 332,240" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="332,204 332,240" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="327.3,222 332,219.54 336.7,222 332,224.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="332" y="222.522" font-size="1.49" font-weight="700" fill="#bf4525">关联</text>
+<text x="333.3" y="218.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="333.3" y="226.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge regression_schedule regression_run" data-a="regression_schedule" data-b="regression_run"><title>回归计划 · 触发 · 回归运行  regression_run.schedule_id</title>
+<polyline points="452,72 452,108" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="452,72 452,108" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="447.3,90 452,87.54 456.7,90 452,92.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="452" y="90.522" font-size="1.49" font-weight="700" fill="#bf4525">触发</text>
+<text x="453.3" y="86.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="453.3" y="94.228" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user run_log" data-a="user" data-b="run_log"><title>用户 · 操作 · 运行日志  run_log.actor_id</title>
+<polyline points="392,72 392,108" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="392,72 392,108" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="387.3,90 392,87.54 396.7,90 392,92.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="392" y="90.522" font-size="1.49" font-weight="700" fill="#bf4525">操作</text>
+<text x="393.3" y="86.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="393.3" y="94.228" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project environment" data-a="project" data-b="environment"><title>测试项目 · 分配 · 测试环境  environment.project_id</title>
+<polyline points="212,116 212,152" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="212,116 212,152" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="207.3,134 212,131.54 216.7,134 212,136.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="212" y="134.522" font-size="1.49" font-weight="700" fill="#bf4525">分配</text>
+<text x="213.3" y="130.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="213.3" y="138.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge environment environment_lease" data-a="environment" data-b="environment_lease"><title>测试环境 · 出租 · 环境租约  environment_lease.environment_id</title>
+<polyline points="212,160 212,196" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="212,160 212,196" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="207.3,178 212,175.54 216.7,178 212,180.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="212" y="178.522" font-size="1.49" font-weight="700" fill="#bf4525">出租</text>
+<text x="213.3" y="174.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="213.3" y="182.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user project_member" data-a="user" data-b="project_member"><title>用户 · 加入 · 项目成员  project_member.user_id</title>
+<polyline points="384,68 340,68" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="384,68 340,68" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="357.3,68 362,65.54 366.7,68 362,70.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="362" y="68.522" font-size="1.49" font-weight="700" fill="#bf4525">加入</text>
+<text x="367.8" y="67.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="356.2" y="67.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user project_member" data-a="user" data-b="project_member"><title>用户 · 添加 · 项目成员  project_member.added_by</title>
+<polyline points="389,64 389,57 335,57 335,64" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="389,64 389,57 335,57 335,64" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="357.3,57 362,54.54 366.7,57 362,59.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="362" y="57.522" font-size="1.49" font-weight="700" fill="#bf4525">添加</text>
+<text x="367.8" y="56.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="356.2" y="56.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project environment_config" data-a="project" data-b="environment_config"><title>测试项目 · 配置 · 环境配置  environment_config.project_id</title>
+<polyline points="220,112 264,112" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="220,112 264,112" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="237.3,112 242,109.54 246.7,112 242,114.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="242" y="112.522" font-size="1.49" font-weight="700" fill="#bf4525">配置</text>
+<text x="236.2" y="111.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="247.8" y="111.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+</g>
+<g class="edge page page_state" data-a="page" data-b="page_state"><title>页面 · 呈现 · 页面状态  page_state.page_id</title>
+<polyline points="144,68 100,68" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="144,68 100,68" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="117.3,68 122,65.54 126.7,68 122,70.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="122" y="68.522" font-size="1.49" font-weight="700" fill="#bf4525">呈现</text>
+<text x="127.8" y="67.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="116.2" y="67.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case case_version" data-a="test_case" data-b="case_version"><title>测试用例 · 形成 · 用例版本  case_version.case_id</title>
+<polyline points="100,156 144,156" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="100,156 144,156" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="117.3,156 122,153.54 126.7,156 122,158.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="122" y="156.522" font-size="1.49" font-weight="700" fill="#bf4525">形成</text>
+<text x="116.2" y="155.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="127.8" y="155.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project suite" data-a="project" data-b="suite"><title>测试项目 · 组织 · 测试套件  suite.project_id</title>
+<polyline points="204,112 160,112" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="204,112 160,112" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="177.3,112 182,109.54 186.7,112 182,114.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="182" y="112.522" font-size="1.49" font-weight="700" fill="#bf4525">组织</text>
+<text x="187.8" y="111.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="176.2" y="111.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case case_dependency" data-a="test_case" data-b="case_dependency"><title>测试用例 · 后置 · 用例依赖  case_dependency.case_id</title>
+<polyline points="84,156 40,156" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="84,156 40,156" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="57.3,156 62,153.54 66.7,156 62,158.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="62" y="156.522" font-size="1.49" font-weight="700" fill="#bf4525">后置</text>
+<text x="67.8" y="155.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="56.2" y="155.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case case_dependency" data-a="test_case" data-b="case_dependency"><title>测试用例 · 前置 · 用例依赖  case_dependency.depends_on</title>
+<polyline points="89,152 89,145 35,145 35,152" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="89,152 89,145 35,145 35,152" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="57.3,145 62,142.54 66.7,145 62,147.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="62" y="145.522" font-size="1.49" font-weight="700" fill="#bf4525">前置</text>
+<text x="67.8" y="144.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="56.2" y="144.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task_case case_result" data-a="task_case" data-b="case_result"><title>任务用例 · 产出 · 用例结果  case_result.task_case_id</title>
+<polyline points="280,200 324,200" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="280,200 324,200" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="297.3,200 302,197.54 306.7,200 302,202.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="302" y="200.522" font-size="1.49" font-weight="700" fill="#bf4525">产出</text>
+<text x="296.2" y="199.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="307.8" y="199.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+</g>
+<g class="edge artifact step_result" data-a="artifact" data-b="step_result"><title>执行产物 · 截图引用 · 步骤结果  step_result.artifact_id</title>
+<polyline points="444,200 400,200" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="444,200 400,200" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="417.3,200 422,197.54 426.7,200 422,202.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="422" y="200.522" font-size="1.49" font-weight="700" fill="#bf4525">截图引用</text>
+<text x="427.8" y="199.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="416.2" y="199.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge case_result step_result" data-a="case_result" data-b="step_result"><title>用例结果 · 包含 · 步骤结果  step_result.case_result_id</title>
+<polyline points="340,200 384,200" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="340,200 384,200" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="357.3,200 362,197.54 366.7,200 362,202.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="362" y="200.522" font-size="1.49" font-weight="700" fill="#bf4525">包含</text>
+<text x="356.2" y="199.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="367.8" y="199.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge step_result artifact" data-a="step_result" data-b="artifact"><title>步骤结果 · 留证 · 执行产物  artifact.step_result_id</title>
+<polyline points="395,196 395,189 449,189 449,196" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="395,196 395,189 449,189 449,196" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="417.3,189 422,186.54 426.7,189 422,191.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="422" y="189.522" font-size="1.49" font-weight="700" fill="#bf4525">留证</text>
+<text x="416.2" y="188.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="427.8" y="188.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge visual_baseline visual_diff" data-a="visual_baseline" data-b="visual_diff"><title>视觉基线 · 对照 · 视觉差异  visual_diff.baseline_id</title>
+<polyline points="444,244 400,244" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="444,244 400,244" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="417.3,244 422,241.54 426.7,244 422,246.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="422" y="244.522" font-size="1.49" font-weight="700" fill="#bf4525">对照</text>
+<text x="427.8" y="243.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="416.2" y="243.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge finding defect" data-a="finding" data-b="defect"><title>质量发现 · 转为 · 缺陷  defect.source_finding_id</title>
+<polyline points="264,244 220,244" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="264,244 220,244" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="237.3,244 242,241.54 246.7,244 242,246.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="242" y="244.522" font-size="1.49" font-weight="700" fill="#bf4525">转为</text>
+<text x="247.8" y="243.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="236.2" y="243.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user regression_schedule" data-a="user" data-b="regression_schedule"><title>用户 · 创建 · 回归计划  regression_schedule.created_by</title>
+<polyline points="400,68 444,68" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="400,68 444,68" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="417.3,68 422,65.54 426.7,68 422,70.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="422" y="68.522" font-size="1.49" font-weight="700" fill="#bf4525">创建</text>
+<text x="416.2" y="67.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="427.8" y="67.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge worker_status task" data-a="worker_status" data-b="task"><title>执行器状态 · 认领 · 执行任务  业务联系</title>
+<polyline points="324,156 280,156" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="324,156 280,156" stroke="#b46542" stroke-width=".155" fill="none" stroke-dasharray=".7 .48"/>
+<polygon points="297.3,156 302,153.54 306.7,156 302,158.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="302" y="156.522" font-size="1.49" font-weight="700" fill="#bf4525">认领</text>
+<text x="307.8" y="155.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="296.2" y="155.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task finding" data-a="task" data-b="finding"><title>执行任务 · 检出 · 质量发现  finding.task_id</title>
+<polyline points="264,159 254,159 254,241 264,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="264,159 254,159 254,241 264,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="249.3,216 254,213.54 258.7,216 254,218.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="254" y="216.522" font-size="1.49" font-weight="700" fill="#bf4525">检出</text>
+<text x="255.3" y="212.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="255.3" y="220.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge step_result run_log" data-a="step_result" data-b="run_log"><title>步骤结果 · 留痕 · 运行日志  run_log.step_result_id</title>
+<polyline points="384,197 374,197 374,115 384,115" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="384,197 374,197 374,115 384,115" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="369.3,140 374,137.54 378.7,140 374,142.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="374" y="140.522" font-size="1.49" font-weight="700" fill="#bf4525">留痕</text>
+<text x="375.3" y="144.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="375.3" y="136.927" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project fixture" data-a="project" data-b="fixture"><title>测试项目 · 预置 · 测试夹具  fixture.project_id</title>
+<polyline points="204,109 194,109 194,27 204,27" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="204,109 194,109 194,27 204,27" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="189.3,52 194,49.54 198.7,52 194,54.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="194" y="52.522" font-size="1.49" font-weight="700" fill="#bf4525">预置</text>
+<text x="195.3" y="56.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="195.3" y="48.928" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user auth_session" data-a="user" data-b="auth_session"><title>用户 · 登录 · 登录会话  auth_session.user_id</title>
+<polyline points="395,64 395,52 434,52 434,27 444,27" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="395,64 395,52 434,52 434,27 444,27" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="421.3,52 426,49.54 430.7,52 426,54.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="426" y="52.522" font-size="1.49" font-weight="700" fill="#bf4525">登录</text>
+<text x="420.2" y="51.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="431.8" y="51.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project page" data-a="project" data-b="page"><title>测试项目 · 收录 · 页面  page.project_id</title>
+<polyline points="204,110 190,110 190,71 160,71" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="204,110 190,110 190,71 160,71" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="178.3,71 183,68.54 187.7,71 183,73.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="183" y="71.522" font-size="1.49" font-weight="700" fill="#bf4525">收录</text>
+<text x="188.8" y="70.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="177.2" y="70.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project project_profile" data-a="project" data-b="project_profile"><title>测试项目 · 建档 · 项目档案  project_profile.project_id</title>
+<polyline points="215,108 215,96 254,96 254,71 264,71" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="215,108 215,96 254,96 254,71 264,71" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="241.3,96 246,93.54 250.7,96 246,98.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="246" y="96.522" font-size="1.49" font-weight="700" fill="#bf4525">建档</text>
+<text x="240.2" y="95.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="251.8" y="95.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+</g>
+<g class="edge project case_version" data-a="project" data-b="case_version"><title>测试项目 · 留存 · 用例版本  case_version.project_id</title>
+<polyline points="209,116 209,128 170,128 170,153 160,153" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="209,116 209,128 170,128 170,153 160,153" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="173.3,128 178,125.54 182.7,128 178,130.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="178" y="128.522" font-size="1.49" font-weight="700" fill="#bf4525">留存</text>
+<text x="183.8" y="127.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="172.2" y="127.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case test_case_step" data-a="test_case" data-b="test_case_step"><title>测试用例 · 包含 · 用例步骤  test_case_step.case_id</title>
+<polyline points="90,152 90,140 50,140 50,115 40,115" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="90,152 90,140 50,140 50,115 40,115" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="45.3,135 50,132.54 54.7,135 50,137.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="50" y="135.522" font-size="1.49" font-weight="700" fill="#bf4525">包含</text>
+<text x="51.3" y="139.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="51.3" y="131.927" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge page_state test_case_step" data-a="page_state" data-b="test_case_step"><title>页面状态 · 预期状态 · 用例步骤  test_case_step.expected_state_id</title>
+<polyline points="84,71 50,71 50,109 40,109" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="84,71 50,71 50,109 40,109" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="45.3,84 50,81.54 54.7,84 50,86.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="50" y="84.522" font-size="1.49" font-weight="700" fill="#bf4525">预期状态</text>
+<text x="51.3" y="80.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="51.3" y="88.228" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge page_state test_case_step" data-a="page_state" data-b="test_case_step"><title>页面状态 · 前置状态 · 用例步骤  test_case_step.precondition_state_id</title>
+<polyline points="89,72 89,101 51,101 51,110 40,110" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="89,72 89,101 51,101 51,110 40,110" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="62.3,101 67,98.54 71.7,101 67,103.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="67" y="101.522" font-size="1.49" font-weight="700" fill="#bf4525">前置状态</text>
+<text x="72.8" y="100.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="61.2" y="100.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project task" data-a="project" data-b="task"><title>测试项目 · 创建 · 执行任务  task.project_id</title>
+<polyline points="215,116 215,128 254,128 254,153 264,153" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="215,116 215,128 254,128 254,153 264,153" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="241.3,128 246,125.54 250.7,128 246,130.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="246" y="128.522" font-size="1.49" font-weight="700" fill="#bf4525">创建</text>
+<text x="240.2" y="127.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="251.8" y="127.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task case_result" data-a="task" data-b="case_result"><title>执行任务 · 汇总 · 用例结果  case_result.task_id</title>
+<polyline points="275,160 275,172 314,172 314,197 324,197" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="275,160 275,172 314,172 314,197 324,197" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="301.3,172 306,169.54 310.7,172 306,174.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="306" y="172.522" font-size="1.49" font-weight="700" fill="#bf4525">汇总</text>
+<text x="300.2" y="171.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="311.8" y="171.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge case_result finding" data-a="case_result" data-b="finding"><title>用例结果 · 定位 · 质量发现  finding.case_result_id</title>
+<polyline points="329,204 329,216 290,216 290,241 280,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="329,204 329,216 290,216 290,241 280,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="293.3,216 298,213.54 302.7,216 298,218.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="298" y="216.522" font-size="1.49" font-weight="700" fill="#bf4525">定位</text>
+<text x="303.8" y="215.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="292.2" y="215.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge case_result visual_diff" data-a="case_result" data-b="visual_diff"><title>用例结果 · 关联 · 视觉差异  visual_diff.case_result_id</title>
+<polyline points="335,204 335,216 374,216 374,241 384,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="335,204 335,216 374,216 374,241 384,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="361.3,216 366,213.54 370.7,216 366,218.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="366" y="216.522" font-size="1.49" font-weight="700" fill="#bf4525">关联</text>
+<text x="360.2" y="215.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="371.8" y="215.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge artifact visual_diff" data-a="artifact" data-b="visual_diff"><title>执行产物 · 提供实图 · 视觉差异  visual_diff.actual_artifact_id</title>
+<polyline points="449,204 449,216 410,216 410,241 400,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="449,204 449,216 410,216 410,241 400,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="413.3,216 418,213.54 422.7,216 418,218.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="418" y="216.522" font-size="1.49" font-weight="700" fill="#bf4525">提供实图</text>
+<text x="423.8" y="215.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="412.2" y="215.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge artifact visual_diff" data-a="artifact" data-b="visual_diff"><title>执行产物 · 提供差图 · 视觉差异  visual_diff.diff_artifact_id</title>
+<polyline points="444,203 432,203 432,240 411,240 411,242 400,242" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="444,203 432,203 432,240 411,240 411,242 400,242" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="427.3,228 432,225.54 436.7,228 432,230.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="432" y="228.522" font-size="1.49" font-weight="700" fill="#bf4525">提供差图</text>
+<text x="433.3" y="224.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="433.3" y="232.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge step_result perf_sample" data-a="step_result" data-b="perf_sample"><title>步骤结果 · 记录 · 性能采样  perf_sample.step_result_id</title>
+<polyline points="389,204 389,212 350,212 350,241 340,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="389,204 389,212 350,212 350,241 340,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="345.3,222 350,219.54 354.7,222 350,224.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="350" y="222.522" font-size="1.49" font-weight="700" fill="#bf4525">记录</text>
+<text x="351.3" y="218.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="351.3" y="226.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task environment_lease" data-a="task" data-b="environment_lease"><title>执行任务 · 占用 · 环境租约  environment_lease.task_id</title>
+<polyline points="264,158 230,158 230,197 220,197" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="264,158 230,158 230,197 220,197" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="225.3,172 230,169.54 234.7,172 230,174.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="230" y="172.522" font-size="1.49" font-weight="700" fill="#bf4525">占用</text>
+<text x="231.3" y="168.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="231.3" y="176.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case case_requirement" data-a="test_case" data-b="case_requirement"><title>测试用例 · 覆盖 · 用例需求  case_requirement.case_id</title>
+<polyline points="89,160 89,172 50,172 50,197 40,197" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="89,160 89,172 50,172 50,197 40,197" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="53.3,172 58,169.54 62.7,172 58,174.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="58" y="172.522" font-size="1.49" font-weight="700" fill="#bf4525">覆盖</text>
+<text x="63.8" y="171.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="52.2" y="171.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge snapshot environment_lease" data-a="snapshot" data-b="environment_lease"><title>数据快照 · 恢复依据 · 环境租约  业务联系</title>
+<polyline points="160,241 194,241 194,203 204,203" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="160,241 194,241 194,203 204,203" stroke="#b46542" stroke-width=".155" fill="none" stroke-dasharray=".7 .48"/>
+<polygon points="189.3,228 194,225.54 198.7,228 194,230.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="194" y="228.522" font-size="1.49" font-weight="700" fill="#bf4525">恢复依据</text>
+<text x="195.3" y="232.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="195.3" y="224.927" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge page element" data-a="page" data-b="element"><title>页面 · 包含 · 页面元素  element.page_id</title>
+<polyline points="149,64 149,57 50,57 50,65 40,65" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="149,64 149,57 50,57 50,65 40,65" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="112.3,57 117,54.54 121.7,57 117,59.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="117" y="57.522" font-size="1.49" font-weight="700" fill="#bf4525">包含</text>
+<text x="122.8" y="56.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="111.2" y="56.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project dataset" data-a="project" data-b="dataset"><title>测试项目 · 维护 · 数据集  dataset.project_id</title>
+<polyline points="204,115 190,115 190,123 110,123 110,115 100,115" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="204,115 190,115 190,123 110,123 110,115 100,115" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="122.3,123 127,120.54 131.7,123 127,125.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="127" y="123.522" font-size="1.49" font-weight="700" fill="#bf4525">维护</text>
+<text x="132.8" y="122.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="121.2" y="122.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project authz_endpoint" data-a="project" data-b="authz_endpoint"><title>测试项目 · 登记 · 鉴权接口  authz_endpoint.project_id</title>
+<polyline points="220,109 234,109 234,101 314,101 314,109 324,109" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="220,109 234,109 234,101 314,101 314,109 324,109" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="292.3,101 297,98.54 301.7,101 297,103.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="297" y="101.522" font-size="1.49" font-weight="700" fill="#bf4525">登记</text>
+<text x="291.2" y="100.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="302.8" y="100.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge requirement case_requirement" data-a="requirement" data-b="case_requirement"><title>测试需求 · 关联 · 用例需求  case_requirement.requirement_id</title>
+<polyline points="149,204 149,211 50,211 50,203 40,203" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="149,204 149,211 50,211 50,203 40,203" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="112.3,211 117,208.54 121.7,211 117,213.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="117" y="211.522" font-size="1.49" font-weight="700" fill="#bf4525">关联</text>
+<text x="122.8" y="210.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="111.2" y="210.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge platform_execution_config task" data-a="platform_execution_config" data-b="task"><title>全局执行配置 · 提供参数 · 执行任务  业务联系</title>
+<polyline points="389,160 389,167 290,167 290,159 280,159" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="389,160 389,167 290,167 290,159 280,159" stroke="#b46542" stroke-width=".155" fill="none" stroke-dasharray=".7 .48"/>
+<polygon points="352.3,167 357,164.54 361.7,167 357,169.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="357" y="167.522" font-size="1.49" font-weight="700" fill="#bf4525">提供参数</text>
+<text x="362.8" y="166.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="351.2" y="166.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project defect" data-a="project" data-b="defect"><title>测试项目 · 跟踪 · 缺陷  defect.project_id</title>
+<polyline points="220,115 234,115 234,166 236,166 236,240 230,240 230,241 220,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="220,115 234,115 234,166 236,166 236,240 230,240 230,241 220,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="231.3,183 236,180.54 240.7,183 236,185.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="236" y="183.522" font-size="1.49" font-weight="700" fill="#bf4525">跟踪</text>
+<text x="237.3" y="179.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="237.3" y="187.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge suite suite_case" data-a="suite" data-b="suite_case"><title>测试套件 · 编排 · 套件用例  suite_case.suite_id</title>
+<polyline points="144,115 111,115 111,197 100,197" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="144,115 111,115 111,197 100,197" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="106.3,140 111,137.54 115.7,140 111,142.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="111" y="140.522" font-size="1.49" font-weight="700" fill="#bf4525">编排</text>
+<text x="112.3" y="136.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="112.3" y="144.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge keyword test_case_step" data-a="keyword" data-b="test_case_step"><title>关键字 · 指定动作 · 用例步骤  test_case_step.keyword_code</title>
+<polyline points="84,27 56,27 56,111 40,111" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="84,27 56,27 56,111 40,111" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="51.3,63 56,60.54 60.7,63 56,65.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="56" y="63.522" font-size="1.49" font-weight="700" fill="#bf4525">指定动作</text>
+<text x="57.3" y="59.928" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="57.3" y="67.228" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project step_template" data-a="project" data-b="step_template"><title>测试项目 · 定义 · 步骤模板  step_template.project_id</title>
+<polyline points="204,111 191,111 191,58 170,58 170,27 160,27" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="204,111 191,111 191,58 170,58 170,27 160,27" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="176.3,58 181,55.54 185.7,58 181,60.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="181" y="58.522" font-size="1.49" font-weight="700" fill="#bf4525">定义</text>
+<text x="186.8" y="57.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="175.2" y="57.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project secret_config" data-a="project" data-b="secret_config"><title>测试项目 · 保存 · 密钥配置  secret_config.project_id</title>
+<polyline points="220,110 233,110 233,27 264,27" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="220,110 233,110 233,27 264,27" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="228.3,52 233,49.54 237.7,52 233,54.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="233" y="52.522" font-size="1.49" font-weight="700" fill="#bf4525">保存</text>
+<text x="234.3" y="56.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="234.3" y="48.928" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task perf_sample" data-a="task" data-b="perf_sample"><title>执行任务 · 采集 · 性能采样  perf_sample.task_id</title>
+<polyline points="280,158 294,158 294,212 314,212 314,241 324,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="280,158 294,158 294,212 314,212 314,241 324,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="289.3,184 294,181.54 298.7,184 294,186.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="294" y="184.522" font-size="1.49" font-weight="700" fill="#bf4525">采集</text>
+<text x="295.3" y="180.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="295.3" y="188.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task defect" data-a="task" data-b="defect"><title>执行任务 · 验证 · 缺陷  defect.verified_task_id</title>
+<polyline points="264,157 242,157 242,233 215,233 215,240" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="264,157 242,157 242,233 215,233 215,240" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="237.3,201 242,198.54 246.7,201 242,203.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="242" y="201.522" font-size="1.49" font-weight="700" fill="#bf4525">验证</text>
+<text x="243.3" y="197.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="243.3" y="205.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge case_result run_log" data-a="case_result" data-b="run_log"><title>用例结果 · 记录 · 运行日志  run_log.case_result_id</title>
+<polyline points="335,196 335,171 368,171 368,114 384,114" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="335,196 335,171 368,171 368,114 384,114" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="363.3,158 368,155.54 372.7,158 368,160.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="368" y="158.522" font-size="1.49" font-weight="700" fill="#bf4525">记录</text>
+<text x="369.3" y="162.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="369.3" y="154.927" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project requirement" data-a="project" data-b="requirement"><title>测试项目 · 定义 · 测试需求  requirement.project_id</title>
+<polyline points="204,114 191,114 191,197 160,197" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="204,114 191,114 191,197 160,197" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="186.3,172 191,169.54 195.7,172 191,174.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="191" y="172.522" font-size="1.49" font-weight="700" fill="#bf4525">定义</text>
+<text x="192.3" y="168.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="192.3" y="176.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge snapshot environment" data-a="snapshot" data-b="environment"><title>数据快照 · 默认快照 · 测试环境  业务联系</title>
+<polyline points="155,240 155,211 193,211 193,178 206,178 206,167 209,167 209,160" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="155,240 155,211 193,211 193,178 206,178 206,167 209,167 209,160" stroke="#b46542" stroke-width=".155" fill="none" stroke-dasharray=".7 .48"/>
+<polygon points="181.3,211 186,208.54 190.7,211 186,213.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="186" y="211.522" font-size="1.49" font-weight="700" fill="#bf4525">默认快照</text>
+<text x="180.2" y="210.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="191.8" y="210.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project project_member" data-a="project" data-b="project_member"><title>测试项目 · 吸纳 · 项目成员  project_member.project_id</title>
+<polyline points="214,108 214,100 289,100 289,79 314,79 314,71 324,71" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="214,108 214,100 289,100 289,79 314,79 314,71 324,71" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="284.3,92 289,89.54 293.7,92 289,94.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="289" y="92.522" font-size="1.49" font-weight="700" fill="#bf4525">吸纳</text>
+<text x="290.3" y="96.228" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="290.3" y="88.927" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project page_state" data-a="project" data-b="page_state"><title>测试项目 · 管理 · 页面状态  page_state.project_id</title>
+<polyline points="209,108 209,96 110,96 110,71 100,71" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="209,108 209,96 110,96 110,71 100,71" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="143.3,96 148,93.54 152.7,96 148,98.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="148" y="96.522" font-size="1.49" font-weight="700" fill="#bf4525">管理</text>
+<text x="153.8" y="95.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="142.2" y="95.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project test_case" data-a="project" data-b="test_case"><title>测试项目 · 编制 · 测试用例  test_case.project_id</title>
+<polyline points="210,116 210,124 135,124 135,145 117,145 117,152 110,152 110,153 100,153" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="210,116 210,124 135,124 135,145 117,145 117,152 110,152 110,153 100,153" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="130.3,132 135,129.54 139.7,132 135,134.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="135" y="132.522" font-size="1.49" font-weight="700" fill="#bf4525">编制</text>
+<text x="136.3" y="128.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="136.3" y="136.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task step_result" data-a="task" data-b="step_result"><title>执行任务 · 记录 · 步骤结果  step_result.task_id</title>
+<polyline points="274,160 274,168 349,168 349,189 373,189 373,198 384,198" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="274,160 274,168 349,168 349,189 373,189 373,198 384,198" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="344.3,177 349,174.54 353.7,177 349,179.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="349" y="177.522" font-size="1.49" font-weight="700" fill="#bf4525">记录</text>
+<text x="350.3" y="173.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="350.3" y="181.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge step_result finding" data-a="step_result" data-b="finding"><title>步骤结果 · 追溯 · 质量发现  finding.step_result_id</title>
+<polyline points="390,204 390,216 375,216 375,233 351,233 351,255 290,255 290,247 280,247" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="390,204 390,216 375,216 375,233 351,233 351,255 290,255 290,247 280,247" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="353.3,233 358,230.54 362.7,233 358,235.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="358" y="233.522" font-size="1.49" font-weight="700" fill="#bf4525">追溯</text>
+<text x="363.8" y="232.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="352.2" y="232.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task run_log" data-a="task" data-b="run_log"><title>执行任务 · 写入 · 运行日志  run_log.task_id</title>
+<polyline points="275,152 275,123 367,123 367,113 384,113" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="275,152 275,123 367,123 367,113 384,113" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="302.3,123 307,120.54 311.7,123 307,125.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="307" y="123.522" font-size="1.49" font-weight="700" fill="#bf4525">写入</text>
+<text x="301.2" y="122.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="312.8" y="122.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge dataset dataset_row" data-a="dataset" data-b="dataset_row"><title>数据集 · 包含 · 数据行  dataset_row.dataset_id</title>
+<polyline points="89,116 89,128 14,128 14,241 24,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="89,116 89,128 14,128 14,241 24,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="9.3,140 14,137.54 18.7,140 14,142.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="14" y="140.522" font-size="1.49" font-weight="700" fill="#bf4525">包含</text>
+<text x="15.3" y="136.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="15.3" y="144.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project finding" data-a="project" data-b="finding"><title>测试项目 · 收集 · 质量发现  finding.project_id</title>
+<polyline points="220,114 233,114 233,165 248,165 248,240 253,240 253,242 264,242" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="220,114 233,114 233,165 248,165 248,240 253,240 253,242 264,242" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="243.3,172 248,169.54 252.7,172 248,174.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="248" y="172.522" font-size="1.49" font-weight="700" fill="#bf4525">收集</text>
+<text x="249.3" y="168.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="249.3" y="176.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project role_binding" data-a="project" data-b="role_binding"><title>测试项目 · 绑定 · 角色绑定  role_binding.project_id</title>
+<polyline points="213,108 213,97 238,97 238,58 254,58 254,35 314,35 314,27 324,27" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="213,108 213,97 238,97 238,58 254,58 254,35 314,35 314,27 324,27" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="249.3,52 254,49.54 258.7,52 254,54.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="254" y="52.522" font-size="1.49" font-weight="700" fill="#bf4525">绑定</text>
+<text x="255.3" y="56.227" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="255.3" y="48.928" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user task" data-a="user" data-b="task"><title>用户 · 发起 · 执行任务  task.created_by</title>
+<polyline points="389,72 389,84 350,84 350,145 290,145 290,153 280,153" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="389,72 389,84 350,84 350,145 290,145 290,153 280,153" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="345.3,129 350,126.54 354.7,129 350,131.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="350" y="129.522" font-size="1.49" font-weight="700" fill="#bf4525">发起</text>
+<text x="351.3" y="125.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="351.3" y="133.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task visual_diff" data-a="task" data-b="visual_diff"><title>执行任务 · 检测 · 视觉差异  visual_diff.task_id</title>
+<polyline points="273,160 273,171 298,171 298,178 313,178 313,256 374,256 374,247 384,247" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="273,160 273,171 298,171 298,178 313,178 313,256 374,256 374,247 384,247" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="354.3,256 359,253.54 363.7,256 359,258.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="359" y="256.522" font-size="1.49" font-weight="700" fill="#bf4525">检测</text>
+<text x="353.2" y="255.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="364.8" y="255.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case defect" data-a="test_case" data-b="defect"><title>测试用例 · 涉及 · 缺陷  defect.case_id</title>
+<polyline points="95,160 95,172 134,172 134,255 194,255 194,247 204,247" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="95,160 95,172 134,172 134,255 194,255 194,247 204,247" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="129.3,227 134,224.54 138.7,227 134,229.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="134" y="227.522" font-size="1.49" font-weight="700" fill="#bf4525">涉及</text>
+<text x="135.3" y="223.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="135.3" y="231.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user project" data-a="user" data-b="project"><title>用户 · 拥有 · 测试项目  project.owner_id</title>
+<polyline points="384,71 370,71 370,83 206,83 206,101 210,101 210,108" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="384,71 370,71 370,83 206,83 206,101 210,101 210,108" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="276.3,83 281,80.54 285.7,83 281,85.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="281" y="83.522" font-size="1.49" font-weight="700" fill="#bf4525">拥有</text>
+<text x="286.8" y="82.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="275.2" y="82.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project element" data-a="project" data-b="element"><title>测试项目 · 登记 · 页面元素  element.project_id</title>
+<polyline points="211,108 211,100 75,100 75,79 57,79 57,70 40,70" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="211,108 211,100 75,100 75,79 57,79 57,70 40,70" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="112.3,100 117,97.54 121.7,100 117,102.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="117" y="100.522" font-size="1.49" font-weight="700" fill="#bf4525">登记</text>
+<text x="122.8" y="99.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="111.2" y="99.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case task_case" data-a="test_case" data-b="task_case"><title>测试用例 · 实例化 · 任务用例  task_case.case_id</title>
+<polyline points="100,159 114,159 114,171 185,171 185,189 269,189 269,196" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="100,159 114,159 114,171 185,171 185,189 269,189 269,196" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="180.3,183 185,180.54 189.7,183 185,185.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="185" y="183.522" font-size="1.49" font-weight="700" fill="#bf4525">实例化</text>
+<text x="186.3" y="179.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="186.3" y="187.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task artifact" data-a="task" data-b="artifact"><title>执行任务 · 生成 · 执行产物  artifact.task_id</title>
+<polyline points="274,152 274,135 367,135 367,134 434,134 434,197 444,197" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="274,152 274,135 367,135 367,134 434,134 434,197 444,197" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="382.3,134 387,131.54 391.7,134 387,136.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="387" y="134.522" font-size="1.49" font-weight="700" fill="#bf4525">生成</text>
+<text x="381.2" y="133.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="392.8" y="133.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task regression_run" data-a="task" data-b="regression_run"><title>执行任务 · 执行 · 回归运行  regression_run.task_id</title>
+<polyline points="280,154 294,154 294,136 366,136 366,124 434,124 434,115 444,115" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="280,154 294,154 294,136 366,136 366,124 434,124 434,115 444,115" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="412.3,124 417,121.54 421.7,124 417,126.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="417" y="124.522" font-size="1.49" font-weight="700" fill="#bf4525">执行</text>
+<text x="411.2" y="123.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="422.8" y="123.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user visual_baseline" data-a="user" data-b="visual_baseline"><title>用户 · 审批 · 视觉基线  visual_baseline.approved_by</title>
+<polyline points="395,72 395,84 470,84 470,241 460,241" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="395,72 395,84 470,84 470,241 460,241" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="465.3,128 470,125.54 474.7,128 470,130.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="470" y="128.522" font-size="1.49" font-weight="700" fill="#bf4525">审批</text>
+<text x="471.3" y="124.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="471.3" y="132.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project perf_sample" data-a="project" data-b="perf_sample"><title>测试项目 · 收集 · 性能采样  perf_sample.project_id</title>
+<polyline points="211,116 211,127 194,127 194,166 178,166 178,257 314,257 314,247 324,247" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="211,116 211,127 194,127 194,166 178,166 178,257 314,257 314,247 324,247" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="173.3,248 178,245.54 182.7,248 178,250.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="178" y="248.522" font-size="1.49" font-weight="700" fill="#bf4525">收集</text>
+<text x="179.3" y="244.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="179.3" y="252.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge test_case finding" data-a="test_case" data-b="finding"><title>测试用例 · 关联 · 质量发现  finding.case_id</title>
+<polyline points="84,159 74,159 74,256 254,256 254,247 264,247" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="84,159 74,159 74,256 254,256 254,247 264,247" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="115.3,256 120,253.54 124.7,256 120,258.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="120" y="256.522" font-size="1.49" font-weight="700" fill="#bf4525">关联</text>
+<text x="114.2" y="255.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="125.8" y="255.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge task regression_schedule" data-a="task" data-b="regression_schedule"><title>执行任务 · 最近执行 · 回归计划  regression_schedule.last_task_id</title>
+<polyline points="273,152 273,124 299,124 299,105 313,105 313,96 434,96 434,71 444,71" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="273,152 273,124 299,124 299,105 313,105 313,96 434,96 434,71 444,71" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="337.3,96 342,93.54 346.7,96 342,98.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="342" y="96.522" font-size="1.49" font-weight="700" fill="#bf4525">最近执行</text>
+<text x="336.2" y="95.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="347.8" y="95.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project regression_schedule" data-a="project" data-b="regression_schedule"><title>测试项目 · 制订 · 回归计划  regression_schedule.project_id</title>
+<polyline points="220,111 232,111 232,59 248,59 248,46 386,46 386,56 434,56 434,65 444,65" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="220,111 232,111 232,59 248,59 248,46 386,46 386,56 434,56 434,65 444,65" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="304.3,46 309,43.54 313.7,46 309,48.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="309" y="46.522" font-size="1.49" font-weight="700" fill="#bf4525">制订</text>
+<text x="303.2" y="45.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="314.8" y="45.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project visual_diff" data-a="project" data-b="visual_diff"><title>测试项目 · 保存 · 视觉差异  visual_diff.project_id</title>
+<polyline points="204,113 192,113 192,165 172,165 172,260 389,260 389,248" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="204,113 192,113 192,165 172,165 172,260 389,260 389,248" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="167.3,228 172,225.54 176.7,228 172,230.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="172" y="228.522" font-size="1.49" font-weight="700" fill="#bf4525">保存</text>
+<text x="173.3" y="224.927" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="173.3" y="232.227" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user case_version" data-a="user" data-b="case_version"><title>用户 · 编辑 · 用例版本  case_version.created_by</title>
+<polyline points="384,65 370,65 370,42 171,42 171,122 170,122 170,127 155,127 155,152" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="384,65 370,65 370,42 171,42 171,122 170,122 170,127 155,127 155,152" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="220.3,42 225,39.54 229.7,42 225,44.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="225" y="42.522" font-size="1.49" font-weight="700" fill="#bf4525">编辑</text>
+<text x="230.8" y="41.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="219.2" y="41.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project artifact" data-a="project" data-b="artifact"><title>测试项目 · 归档 · 执行产物  artifact.project_id</title>
+<polyline points="214,116 214,124 272,124 272,137 365,137 365,130 450,130 450,196" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="214,116 214,124 272,124 272,137 365,137 365,130 450,130 450,196" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="397.3,130 402,127.54 406.7,130 402,132.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="402" y="130.522" font-size="1.49" font-weight="700" fill="#bf4525">归档</text>
+<text x="396.2" y="129.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="407.8" y="129.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user defect" data-a="user" data-b="defect"><title>用户 · 经办 · 缺陷  defect.assignee_id</title>
+<polyline points="400,71 414,71 414,83 476,83 476,261 230,261 230,247 220,247" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="400,71 414,71 414,83 476,83 476,261 230,261 230,247 220,247" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="464.3,261 469,258.54 473.7,261 469,263.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="469" y="261.522" font-size="1.49" font-weight="700" fill="#bf4525">经办</text>
+<text x="474.8" y="260.298" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="463.2" y="260.298" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge user defect" data-a="user" data-b="defect"><title>用户 · 创建 · 缺陷  defect.created_by</title>
+<polyline points="400,65 414,65 414,57 477,57 477,265 215,265 215,248" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="400,65 414,65 414,57 477,57 477,265 215,265 215,248" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="449.3,265 454,262.54 458.7,265 454,267.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="454" y="265.522" font-size="1.49" font-weight="700" fill="#bf4525">创建</text>
+<text x="459.8" y="264.298" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="448.2" y="264.298" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="edge project visual_baseline" data-a="project" data-b="visual_baseline"><title>测试项目 · 维护 · 视觉基线  visual_baseline.project_id</title>
+<polyline points="220,113 231,113 231,60 247,60 247,40 478,40 478,242 460,242" stroke="#f6f2ea" stroke-width=".64" fill="none"/>
+<polyline class="wire" points="220,113 231,113 231,60 247,60 247,40 478,40 478,242 460,242" stroke="#778c96" stroke-width=".155" fill="none" />
+<polygon points="418.3,40 423,37.54 427.7,40 423,42.46" stroke="#bf4525" stroke-width=".2" fill="#fce9df"/>
+<text x="423" y="40.522" font-size="1.49" font-weight="700" fill="#bf4525">维护</text>
+<text x="417.2" y="39.297" font-size="1.65" font-weight="700" fill="#bf4525">1</text>
+<text x="428.8" y="39.297" font-size="1.65" font-weight="700" fill="#bf4525">N</text>
+</g>
+<g class="node element_locator" id="element_locator"><title>element_locator · 元素定位器(定位器编号,元素编号,优先级,定位类型,定位值,创建时间)</title>
+<path d="M26 20L21 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">定位器编号</text>
+<path d="M17.35 16.95L24.65 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M38 20L43 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">优先级</text>
+<path d="M26 28L21 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">定位类型</text>
+<path d="M38 28L43 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">定位值</text>
+<rect x="24" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="32" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">元素定位器</text>
+</g>
+<g class="node keyword" id="keyword"><title>keyword · 关键字(关键字编码,描述,版本,是否启用)</title>
+<path d="M86 20L81 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">关键字编码</text>
+<path d="M77.35 16.95L84.65 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M98 20L103 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">描述</text>
+<path d="M86 28L81 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">版本</text>
+<path d="M98 28L103 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">是否启用</text>
+<rect x="84" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="92" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">关键字</text>
+</g>
+<g class="node step_template" id="step_template"><title>step_template · 步骤模板(模板编号,项目编号,模板名称,描述,步骤列表,是否启用,创建时间)</title>
+<path d="M146 20L141 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">模板编号</text>
+<path d="M138.08 16.95L143.92 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M158 20L163 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">模板名称</text>
+<path d="M146 28L141 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">步骤列表</text>
+<rect x="144" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="152" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">步骤模板</text>
+</g>
+<g class="node fixture" id="fixture"><title>fixture · 测试夹具(夹具编号,项目编号,夹具编码,类型,初始化操作,清理操作,描述,是否启用,创建时间)</title>
+<path d="M206 20L201 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">夹具编号</text>
+<path d="M198.08 16.95L203.92 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M218 20L223 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">类型</text>
+<path d="M206 28L201 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">初始化操作</text>
+<path d="M218 28L223 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">创建时间</text>
+<rect x="204" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="212" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">测试夹具</text>
+</g>
+<g class="node secret_config" id="secret_config"><title>secret_config · 密钥配置(密钥编号,项目编号,密钥名称,密文,密钥版本,是否启用,创建时间)</title>
+<path d="M266 20L261 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">密钥编号</text>
+<path d="M258.08 16.95L263.92 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M278 20L283 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">密钥名称</text>
+<path d="M266 28L261 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">密钥版本</text>
+<rect x="264" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="272" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">密钥配置</text>
+</g>
+<g class="node role_binding" id="role_binding"><title>role_binding · 角色绑定(绑定编号,项目编号,角色标识,密钥名称,创建时间)</title>
+<path d="M326 20L321 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">绑定编号</text>
+<path d="M318.08 16.95L323.92 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M338 20L343 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">角色标识</text>
+<path d="M326 28L321 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">密钥名称</text>
+<rect x="324" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="332" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">角色绑定</text>
+</g>
+<g class="node role" id="role"><title>role · 角色(角色编码,角色名称)</title>
+<path d="M386 20L381 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">角色编码</text>
+<path d="M378.08 16.95L383.92 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M398 20L403 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">角色名称</text>
+<rect x="384" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="392" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">角色</text>
+</g>
+<g class="node auth_session" id="auth_session"><title>auth_session · 登录会话(会话编号,用户编号,刷新令牌标识哈希,是否撤销,创建时间,过期时间)</title>
+<path d="M446 20L441 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">会话编号</text>
+<path d="M438.08 16.95L443.92 16.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M458 20L463 16" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="16" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="16.511" font-size="1.46" font-weight="400" fill="#17354a">过期时间</text>
+<path d="M446 28L441 32" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="32" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="32.511" font-size="1.46" font-weight="400" fill="#17354a">是否撤销</text>
+<rect x="444" y="20" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="452" y="24.714" font-size="2.04" font-weight="700" fill="#17354a">登录会话</text>
+</g>
+<g class="node element" id="element"><title>element · 页面元素(元素编号,项目编号,页面编号,元素名称,元素标识,用途,控件类型,定位类型,定位值,允许操作,输入约束,是否敏感,是否必填,是否启用,创建时间)</title>
+<path d="M26 64L21 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">元素编号</text>
+<path d="M18.08 60.95L23.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M38 64L43 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">元素名称</text>
+<path d="M26 72L21 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">控件类型</text>
+<path d="M38 72L43 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">定位值</text>
+<rect x="24" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="32" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">页面元素</text>
+</g>
+<g class="node page_state" id="page_state"><title>page_state · 页面状态(状态编号,项目编号,页面编号,状态编码,状态名称,用途,判定规则,是否启用,创建时间)</title>
+<path d="M86 64L81 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">状态编号</text>
+<path d="M78.08 60.95L83.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M98 64L103 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">状态名称</text>
+<path d="M86 72L81 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">状态编码</text>
+<path d="M98 72L103 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">判定规则</text>
+<rect x="84" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="92" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">页面状态</text>
+</g>
+<g class="node page" id="page"><title>page · 页面(页面编号,项目编号,页面名称,页面标识,页面用途,页面路径,是否启用,创建时间)</title>
+<path d="M146 64L141 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">页面编号</text>
+<path d="M138.08 60.95L143.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M158 64L163 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">页面名称</text>
+<path d="M146 72L141 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">页面路径</text>
+<path d="M158 72L163 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">页面用途</text>
+<rect x="144" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="152" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">页面</text>
+</g>
+<g class="node term" id="term"><title>term · 项目术语(术语编号,项目编号,术语键,术语值,备注,创建时间)</title>
+<path d="M206 64L201 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">术语编号</text>
+<path d="M198.08 60.95L203.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M218 64L223 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">术语键</text>
+<path d="M206 72L201 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">术语值</text>
+<rect x="204" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="212" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">项目术语</text>
+</g>
+<g class="node project_profile" id="project_profile"><title>project_profile · 项目档案(档案编号,项目编号,变体编码,组织层级,登录策略,定位策略,能力清单,变量,质量门禁,检查器配置,数据源,数据不变条件,清理规则,创建时间)</title>
+<path d="M266 64L261 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">档案编号</text>
+<path d="M258.08 60.95L263.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M278 64L283 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">变体编码</text>
+<path d="M266 72L261 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">登录策略</text>
+<path d="M278 72L283 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">定位策略</text>
+<rect x="264" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="272" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">项目档案</text>
+</g>
+<g class="node project_member" id="project_member"><title>project_member · 项目成员(成员编号,项目编号,用户编号,项目角色,添加人编号,创建时间)</title>
+<path d="M326 64L321 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">成员编号</text>
+<path d="M318.08 60.95L323.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M338 64L343 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">项目角色</text>
+<path d="M326 72L321 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">添加人编号</text>
+<rect x="324" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="332" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">项目成员</text>
+</g>
+<g class="node user" id="user"><title>user · 用户(用户编号,用户名,密码哈希,角色编码,是否启用,创建时间)</title>
+<path d="M386 64L381 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">用户编号</text>
+<path d="M378.08 60.95L383.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M398 64L403 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">用户名</text>
+<path d="M386 72L381 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">角色编码</text>
+<path d="M398 72L403 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">是否启用</text>
+<rect x="384" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="392" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">用户</text>
+</g>
+<g class="node regression_schedule" id="regression_schedule"><title>regression_schedule · 回归计划(计划编号,项目编号,计划名称,用例编号列表,视口列表,重复次数,间隔秒数,是否启用,下次运行时间,最近任务编号,最近触发时间,跳过次数,创建人编号,创建时间)</title>
+<path d="M446 64L441 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">计划编号</text>
+<path d="M438.08 60.95L443.92 60.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M458 64L463 60" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="60" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="60.511" font-size="1.46" font-weight="400" fill="#17354a">计划名称</text>
+<path d="M446 72L441 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">间隔秒数</text>
+<path d="M458 72L463 76" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="76" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="76.511" font-size="1.46" font-weight="400" fill="#17354a">是否启用</text>
+<rect x="444" y="64" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="452" y="68.714" font-size="2.04" font-weight="700" fill="#17354a">回归计划</text>
+</g>
+<g class="node test_case_step" id="test_case_step"><title>test_case_step · 用例步骤(步骤编号,用例编号,步骤序号,关键字编码,会话标识,分段名称,元素编号,参数,前置状态编号,预期状态编号,超时毫秒数,是否启用,创建时间)</title>
+<path d="M26 108L21 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">步骤编号</text>
+<path d="M18.08 104.95L23.92 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M38 108L43 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">步骤序号</text>
+<path d="M26 116L21 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">关键字编码</text>
+<path d="M38 116L43 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">参数</text>
+<rect x="24" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="32" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">用例步骤</text>
+</g>
+<g class="node dataset" id="dataset"><title>dataset · 数据集(数据集编号,项目编号,数据集编码,数据集名称,列定义,是否启用,创建时间)</title>
+<path d="M86 108L81 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">数据集编号</text>
+<path d="M77.35 104.95L84.65 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M98 108L103 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">数据集名称</text>
+<path d="M86 116L81 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">数据集编码</text>
+<path d="M98 116L103 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">列定义</text>
+<rect x="84" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="92" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">数据集</text>
+</g>
+<g class="node suite" id="suite"><title>suite · 测试套件(套件编号,项目编号,套件编码,套件名称,描述,是否启用,创建时间)</title>
+<path d="M146 108L141 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">套件编号</text>
+<path d="M138.08 104.95L143.92 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M158 108L163 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">套件名称</text>
+<path d="M146 116L141 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">套件编码</text>
+<path d="M158 116L163 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">是否启用</text>
+<rect x="144" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="152" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">测试套件</text>
+</g>
+<g class="node project" id="project"><title>project · 测试项目(项目编号,负责人编号,项目名称,项目描述,是否启用,被测系统标识,环境编码,归档时间,创建时间)</title>
+<path d="M206 108L201 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">项目编号</text>
+<path d="M198.08 104.95L203.92 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M218 108L223 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">项目名称</text>
+<path d="M206 116L201 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">被测系统标识</text>
+<path d="M218 116L223 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">环境编码</text>
+<rect x="204" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="212" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">测试项目</text>
+</g>
+<g class="node environment_config" id="environment_config"><title>environment_config · 环境配置(配置编号,项目编号,基础网址,允许来源,描述,创建时间)</title>
+<path d="M266 108L261 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">配置编号</text>
+<path d="M258.08 104.95L263.92 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M278 108L283 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">基础网址</text>
+<path d="M266 116L261 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">描述</text>
+<rect x="264" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="272" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">环境配置</text>
+</g>
+<g class="node authz_endpoint" id="authz_endpoint"><title>authz_endpoint · 鉴权接口(接口编号,项目编号,请求方法,接口路径,权限标识,是否写入,是否启用,更新时间,创建时间)</title>
+<path d="M326 108L321 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">接口编号</text>
+<path d="M318.08 104.95L323.92 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M338 108L343 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">请求方法</text>
+<path d="M326 116L321 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">接口路径</text>
+<path d="M338 116L343 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">权限标识</text>
+<rect x="324" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="332" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">鉴权接口</text>
+</g>
+<g class="node run_log" id="run_log"><title>run_log · 运行日志(日志编号,来源,操作人编号,任务编号,用例结果编号,步骤结果编号,请求标识,日志级别,事件,消息,详情,创建时间)</title>
+<path d="M386 108L381 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">日志编号</text>
+<path d="M378.08 104.95L383.92 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M398 108L403 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">事件</text>
+<path d="M386 116L381 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">日志级别</text>
+<path d="M398 116L403 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">来源</text>
+<rect x="384" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="392" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">运行日志</text>
+</g>
+<g class="node regression_run" id="regression_run"><title>regression_run · 回归运行(运行编号,计划编号,任务编号,状态,触发时间,结束时间,活动槽位,触发方式,创建时间)</title>
+<path d="M446 108L441 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">运行编号</text>
+<path d="M438.08 104.95L443.92 104.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M458 108L463 104" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="104" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="104.511" font-size="1.46" font-weight="400" fill="#17354a">状态</text>
+<path d="M446 116L441 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">触发时间</text>
+<path d="M458 116L463 120" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="120" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="120.511" font-size="1.46" font-weight="400" fill="#17354a">触发方式</text>
+<rect x="444" y="108" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="452" y="112.714" font-size="2.04" font-weight="700" fill="#17354a">回归运行</text>
+</g>
+<g class="node case_dependency" id="case_dependency"><title>case_dependency · 用例依赖(依赖编号,用例编号,前置用例编号,变量名,创建时间)</title>
+<path d="M26 152L21 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">依赖编号</text>
+<path d="M18.08 148.95L23.92 148.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M38 152L43 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">变量名</text>
+<path d="M26 160L21 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">前置用例编号</text>
+<rect x="24" y="152" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="32" y="156.714" font-size="2.04" font-weight="700" fill="#17354a">用例依赖</text>
+</g>
+<g class="node test_case" id="test_case"><title>test_case · 测试用例(用例编号,项目编号,用例名称,用例描述,所需能力,是否修改数据,快照编码,数据集编号,夹具编码,是否启用,创建时间)</title>
+<path d="M86 152L81 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">用例编号</text>
+<path d="M78.08 148.95L83.92 148.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M98 152L103 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">用例名称</text>
+<path d="M86 160L81 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">所需能力</text>
+<path d="M98 160L103 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">是否启用</text>
+<rect x="84" y="152" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="92" y="156.714" font-size="2.04" font-weight="700" fill="#17354a">测试用例</text>
+</g>
+<g class="node case_version" id="case_version"><title>case_version · 用例版本(版本编号,项目编号,用例编号,变更原因,创建人编号,版本内容,创建时间)</title>
+<path d="M146 152L141 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">版本编号</text>
+<path d="M138.08 148.95L143.92 148.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M158 152L163 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">变更原因</text>
+<path d="M146 160L141 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">创建人编号</text>
+<rect x="144" y="152" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="152" y="156.714" font-size="2.04" font-weight="700" fill="#17354a">用例版本</text>
+</g>
+<g class="node environment" id="environment"><title>environment · 测试环境(环境编号,项目编号,环境编码,数据库名,缓存库编号,后端地址,前端地址,上传目录,快照编码,状态,最近就绪时间,备注,创建时间)</title>
+<path d="M206 152L201 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">环境编号</text>
+<path d="M198.08 148.95L203.92 148.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M218 152L223 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">环境编码</text>
+<path d="M206 160L201 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">状态</text>
+<path d="M218 160L223 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">快照编码</text>
+<rect x="204" y="152" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="212" y="156.714" font-size="2.04" font-weight="700" fill="#17354a">测试环境</text>
+</g>
+<g class="node task" id="task"><title>task · 执行任务(任务编号,项目编号,创建人编号,操作,幂等键,请求哈希,任务类型,重复次数,状态,用例编号列表,运行标识,任务快照,探测结果,执行矩阵,质量状态,质量摘要,清理结果,执行器标识,最近心跳,提交时间,开始时间,结束时间,中断时间,中断原因,取消请求时间,取消原因,错误码,消息,创建时间)</title>
+<path d="M266 152L261 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">任务编号</text>
+<path d="M258.08 148.95L263.92 148.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M278 152L283 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">运行标识</text>
+<path d="M266 160L261 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">任务类型</text>
+<path d="M278 160L283 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">状态</text>
+<rect x="264" y="152" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="272" y="156.714" font-size="2.04" font-weight="700" fill="#17354a">执行任务</text>
+</g>
+<g class="node worker_status" id="worker_status"><title>worker_status · 执行器状态(状态编号,执行器标识,进程号,最近心跳)</title>
+<path d="M326 152L321 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">状态编号</text>
+<path d="M318.08 148.95L323.92 148.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M338 152L343 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">执行器标识</text>
+<path d="M326 160L321 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">进程号</text>
+<path d="M338 160L343 164" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="164" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="164.511" font-size="1.46" font-weight="400" fill="#17354a">最近心跳</text>
+<rect x="324" y="152" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="332" y="156.714" font-size="2.04" font-weight="700" fill="#17354a">执行器状态</text>
+</g>
+<g class="node platform_execution_config" id="platform_execution_config"><title>platform_execution_config · 全局执行配置(配置编号,执行参数)</title>
+<path d="M386 152L381 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">配置编号</text>
+<path d="M378.08 148.95L383.92 148.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M398 152L403 148" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="148" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="148.511" font-size="1.46" font-weight="400" fill="#17354a">执行参数</text>
+<rect x="384" y="152" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="392" y="156.714" font-size="2.04" font-weight="700" fill="#17354a">全局执行配置</text>
+</g>
+<g class="node case_requirement" id="case_requirement"><title>case_requirement · 用例需求(关联编号,用例编号,需求编号,创建时间)</title>
+<path d="M26 196L21 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">关联编号</text>
+<path d="M18.08 192.95L23.92 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M38 196L43 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">用例编号</text>
+<path d="M26 204L21 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">需求编号</text>
+<path d="M38 204L43 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">创建时间</text>
+<rect x="24" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="32" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">用例需求</text>
+</g>
+<g class="node suite_case" id="suite_case"><title>suite_case · 套件用例(关联编号,套件编号,用例编号,排序号,创建时间)</title>
+<path d="M86 196L81 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">关联编号</text>
+<path d="M78.08 192.95L83.92 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M98 196L103 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="103" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="103" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">排序号</text>
+<path d="M86 204L81 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="81" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="81" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">用例编号</text>
+<rect x="84" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="92" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">套件用例</text>
+</g>
+<g class="node requirement" id="requirement"><title>requirement · 测试需求(需求编号,项目编号,需求编码,业务域,标题,角色,前置条件,操作,界面预期,预期状态码,数据库预期,优先级,是否启用,更新时间,创建时间)</title>
+<path d="M146 196L141 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">需求编号</text>
+<path d="M138.08 192.95L143.92 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M158 196L163 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">需求编码</text>
+<path d="M146 204L141 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">标题</text>
+<path d="M158 204L163 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">优先级</text>
+<rect x="144" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="152" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">测试需求</text>
+</g>
+<g class="node environment_lease" id="environment_lease"><title>environment_lease · 环境租约(租约编号,环境编号,任务编号,用途,快照编码,开始时间,就绪时间,释放时间,恢复耗时毫秒数,恢复结果,指纹,详情,创建时间)</title>
+<path d="M206 196L201 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">租约编号</text>
+<path d="M198.08 192.95L203.92 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M218 196L223 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">用途</text>
+<path d="M206 204L201 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">开始时间</text>
+<path d="M218 204L223 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">恢复结果</text>
+<rect x="204" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="212" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">环境租约</text>
+</g>
+<g class="node task_case" id="task_case"><title>task_case · 任务用例(任务用例编号,任务编号,用例编号,用例序号,重复序号,用例运行标识,数据行号,浏览器,视口,执行快照,创建时间)</title>
+<path d="M266 196L261 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">任务用例编号</text>
+<path d="M256.62 192.95L265.38 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M278 196L283 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">用例序号</text>
+<path d="M266 204L261 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">重复序号</text>
+<path d="M278 204L283 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">浏览器</text>
+<rect x="264" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="272" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">任务用例</text>
+</g>
+<g class="node case_result" id="case_result"><title>case_result · 用例结果(结果编号,任务编号,任务用例编号,用例名称,状态,数据行号,重复序号,浏览器,视口,开始时间,结束时间,耗时毫秒数,错误码,消息,跳过原因,失败类别,创建时间)</title>
+<path d="M326 196L321 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">结果编号</text>
+<path d="M318.08 192.95L323.92 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M338 196L343 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">用例名称</text>
+<path d="M326 204L321 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">状态</text>
+<path d="M338 204L343 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">耗时毫秒数</text>
+<rect x="324" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="332" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">用例结果</text>
+</g>
+<g class="node step_result" id="step_result"><title>step_result · 步骤结果(步骤结果编号,任务编号,用例结果编号,步骤序号,关键字编码,会话标识,分段名称,步骤快照,状态,开始时间,结束时间,耗时毫秒数,错误码,消息,当前网址,证据,定位层级,实际定位器,截图状态,截图原因,产物编号,创建时间)</title>
+<path d="M386 196L381 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">步骤结果编号</text>
+<path d="M376.62 192.95L385.38 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M398 196L403 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">步骤序号</text>
+<path d="M386 204L381 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">状态</text>
+<path d="M398 204L403 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">截图状态</text>
+<rect x="384" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="392" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">步骤结果</text>
+</g>
+<g class="node artifact" id="artifact"><title>artifact · 执行产物(产物编号,项目编号,任务编号,步骤结果编号,相对路径,媒体类型,字节数,创建时间)</title>
+<path d="M446 196L441 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">产物编号</text>
+<path d="M438.08 192.95L443.92 192.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M458 196L463 192" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="192" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="192.511" font-size="1.46" font-weight="400" fill="#17354a">相对路径</text>
+<path d="M446 204L441 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">媒体类型</text>
+<path d="M458 204L463 208" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="208" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="208.511" font-size="1.46" font-weight="400" fill="#17354a">字节数</text>
+<rect x="444" y="196" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="452" y="200.714" font-size="2.04" font-weight="700" fill="#17354a">执行产物</text>
+</g>
+<g class="node dataset_row" id="dataset_row"><title>dataset_row · 数据行(数据行编号,数据集编号,行号,行数据,是否启用,创建时间)</title>
+<path d="M26 240L21 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">数据行编号</text>
+<path d="M17.35 236.95L24.65 236.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M38 240L43 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="43" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="43" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">行号</text>
+<path d="M26 248L21 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="21" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="21" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">行数据</text>
+<rect x="24" y="240" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="32" y="244.714" font-size="2.04" font-weight="700" fill="#17354a">数据行</text>
+</g>
+<g class="node snapshot" id="snapshot"><title>snapshot · 数据快照(快照编号,快照编码,结构版本,种子版本,备份路径,校验和,各表行数,自增值,是否启用,创建时间)</title>
+<path d="M146 240L141 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">快照编号</text>
+<path d="M138.08 236.95L143.92 236.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M158 240L163 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">快照编码</text>
+<path d="M146 248L141 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="141" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="141" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">结构版本</text>
+<path d="M158 248L163 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="163" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="163" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">种子版本</text>
+<rect x="144" y="240" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="152" y="244.714" font-size="2.04" font-weight="700" fill="#17354a">数据快照</text>
+</g>
+<g class="node defect" id="defect"><title>defect · 缺陷(缺陷编号,项目编号,缺陷编码,标题,描述,检测维度,严重程度,状态,指纹,来源发现编号,用例编号,经办人编号,创建人编号,确认时间,修复时间,验证时间,关闭时间,验证任务编号,创建时间)</title>
+<path d="M206 240L201 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">缺陷编号</text>
+<path d="M198.08 236.95L203.92 236.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M218 240L223 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">标题</text>
+<path d="M206 248L201 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="201" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="201" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">状态</text>
+<path d="M218 248L223 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="223" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="223" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">严重程度</text>
+<rect x="204" y="240" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="212" y="244.714" font-size="2.04" font-weight="700" fill="#17354a">缺陷</text>
+</g>
+<g class="node finding" id="finding"><title>finding · 质量发现(发现编号,项目编号,任务编号,用例编号,用例结果编号,步骤结果编号,检测维度,规则标识,严重程度,目标标识,指纹,状态,标题,详情,出现次数,首次发现时间,最近发现时间,缺陷编号,创建时间)</title>
+<path d="M266 240L261 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">发现编号</text>
+<path d="M258.08 236.95L263.92 236.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M278 240L283 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">标题</text>
+<path d="M266 248L261 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="261" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="261" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">严重程度</text>
+<path d="M278 248L283 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="283" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="283" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">状态</text>
+<rect x="264" y="240" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="272" y="244.714" font-size="2.04" font-weight="700" fill="#17354a">质量发现</text>
+</g>
+<g class="node perf_sample" id="perf_sample"><title>perf_sample · 性能采样(采样编号,项目编号,任务编号,用例结果编号,步骤结果编号,页面标识,视口,浏览器,网址路径,首字节耗时,DOM耗时,加载耗时,首次绘制耗时,首次内容绘制耗时,最大内容绘制耗时,累积布局偏移,总阻塞时长,长任务数,请求数,传输字节数,创建时间)</title>
+<path d="M326 240L321 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">采样编号</text>
+<path d="M318.08 236.95L323.92 236.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M338 240L343 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">页面标识</text>
+<path d="M326 248L321 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="321" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="321" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">加载耗时</text>
+<path d="M338 248L343 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="343" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="343" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">请求数</text>
+<rect x="324" y="240" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="332" y="244.714" font-size="2.04" font-weight="700" fill="#17354a">性能采样</text>
+</g>
+<g class="node visual_diff" id="visual_diff"><title>visual_diff · 视觉差异(差异编号,项目编号,任务编号,用例结果编号,步骤结果编号,基线编号,实际图产物编号,差异图产物编号,总像素数,差异像素数,差异比例,最大区域像素数,差异区域,阈值,是否通过,原因,创建时间)</title>
+<path d="M386 240L381 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">差异编号</text>
+<path d="M378.08 236.95L383.92 236.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M398 240L403 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">差异比例</text>
+<path d="M386 248L381 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="381" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="381" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">阈值</text>
+<path d="M398 248L403 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="403" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="403" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">是否通过</text>
+<rect x="384" y="240" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="392" y="244.714" font-size="2.04" font-weight="700" fill="#17354a">视觉差异</text>
+</g>
+<g class="node visual_baseline" id="visual_baseline"><title>visual_baseline · 视觉基线(基线编号,项目编号,基线标识,截图名称,页面标识,视口,浏览器,产物编号,校验和,宽度,高度,版本,是否启用,审批人编号,审批时间,备注,创建时间)</title>
+<path d="M446 240L441 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">基线编号</text>
+<path d="M438.08 236.95L443.92 236.95" stroke="#17354a" stroke-width="0.1"/>
+<path d="M458 240L463 236" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="236" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="236.511" font-size="1.46" font-weight="400" fill="#17354a">基线标识</text>
+<path d="M446 248L441 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="441" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="441" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">版本</text>
+<path d="M458 248L463 252" stroke="#a6aca9" stroke-width="0.16"/>
+<ellipse cx="463" cy="252" rx="5.68" ry="1.92" fill="#fffdf8" stroke="#17354a" stroke-width=".19"/>
+<text x="463" y="252.511" font-size="1.46" font-weight="400" fill="#17354a">视口</text>
+<rect x="444" y="240" width="16" height="8" rx=".22" stroke="#17354a" stroke-width=".23" fill="#fffcf6"/>
+<text x="452" y="244.714" font-size="2.04" font-weight="700" fill="#17354a">视觉基线</text>
+</g>
+</svg>
